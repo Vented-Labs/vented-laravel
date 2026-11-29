@@ -12,6 +12,7 @@ final readonly class ResourceTelemetry
         public string $health,
         public TelemetryMetric $memory,
         public ?TelemetryNetwork $network,
+        public ?TelemetryRequests $requests,
         public string $sampled_at,
         public string $source,
     ) {}
@@ -27,6 +28,7 @@ final readonly class ResourceTelemetry
             health: (string) $data['health'],
             memory: TelemetryMetric::fromArray(self::objectValue($data['memory'])),
             network: $data['network'] === null ? null : TelemetryNetwork::fromArray(self::objectValue($data['network'])),
+            requests: $data['requests'] === null ? null : TelemetryRequests::fromArray(self::objectValue($data['requests'])),
             sampled_at: (string) $data['sampled_at'],
             source: (string) $data['source'],
         );
@@ -43,6 +45,7 @@ final readonly class ResourceTelemetry
         $data['health'] = $this->health;
         $data['memory'] = $this->memory->toArray();
         $data['network'] = $this->network === null ? null : $this->network->toArray();
+        $data['requests'] = $this->requests === null ? null : $this->requests->toArray();
         $data['sampled_at'] = $this->sampled_at;
         $data['source'] = $this->source;
 

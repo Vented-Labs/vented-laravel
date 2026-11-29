@@ -6,9 +6,13 @@ namespace Vented\Data;
 
 final readonly class AppBindingsForAppIndexMeta
 {
+    /**
+     * @param  list<TelemetryRequestDomain>|null  $requests
+     */
     public function __construct(
         public ?FormOption $current_app,
         public AppBindingsForAppIndexMetaFormOptions $form_options,
+        public ?array $requests,
         public ?AppDomainRoutingMeta $routing,
     ) {}
 
@@ -20,6 +24,7 @@ final readonly class AppBindingsForAppIndexMeta
         return new self(
             current_app: $data['current_app'] === null ? null : FormOption::fromArray(self::objectValue($data['current_app'])),
             form_options: AppBindingsForAppIndexMetaFormOptions::fromArray(self::objectValue($data['form_options'])),
+            requests: $data['requests'] === null ? null : array_map(static fn (mixed $value): TelemetryRequestDomain => TelemetryRequestDomain::fromArray(self::objectValue($value)), self::listValue($data['requests'])),
             routing: $data['routing'] === null ? null : AppDomainRoutingMeta::fromArray(self::objectValue($data['routing'])),
         );
     }
@@ -32,6 +37,7 @@ final readonly class AppBindingsForAppIndexMeta
         $data = [];
         $data['current_app'] = $this->current_app === null ? null : $this->current_app->toArray();
         $data['form_options'] = $this->form_options->toArray();
+        $data['requests'] = $this->requests === null ? null : array_map(static fn (TelemetryRequestDomain $value) => $value->toArray(), $this->requests);
         $data['routing'] = $this->routing === null ? null : $this->routing->toArray();
 
         return $data;
@@ -48,5 +54,17 @@ final readonly class AppBindingsForAppIndexMeta
 
         /** @var array<string, mixed> $value */
         return $value;
+    }
+
+    /**
+     * @return list<mixed>
+     */
+    private static function listValue(mixed $value): array
+    {
+        if (! is_array($value)) {
+            throw new \InvalidArgumentException('Expected an array value.');
+        }
+
+        return array_values($value);
     }
 }

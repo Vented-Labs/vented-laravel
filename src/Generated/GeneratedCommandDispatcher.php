@@ -353,6 +353,12 @@ final class GeneratedCommandDispatcher
                 app: self::stringPath($path, 'app'),
                 query: $query,
             ),
+            'projects.apps.sleep' => $client->apps()->sleep(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                app: self::stringPath($path, 'app'),
+                query: $query,
+            ),
             'projects.apps.start' => $client->apps()->start(
                 project: self::stringPath($path, 'project'),
                 environment: self::stringPath($path, 'environment'),
@@ -390,6 +396,12 @@ final class GeneratedCommandDispatcher
                 environment: self::stringPath($path, 'environment'),
                 app: self::stringPath($path, 'app'),
                 data: UpdateAppData::fromArray($data),
+                query: $query,
+            ),
+            'projects.apps.wake' => $client->apps()->wake(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                app: self::stringPath($path, 'app'),
                 query: $query,
             ),
             'projects.backups.destroy' => $client->backups()->delete(

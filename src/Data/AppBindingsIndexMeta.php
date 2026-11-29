@@ -8,10 +8,12 @@ final readonly class AppBindingsIndexMeta
 {
     /**
      * @param  list<AppBindingMeta>  $bindings
+     * @param  list<TelemetryRequestDomain>|null  $requests
      */
     public function __construct(
         public array $bindings,
         public AppBindingsIndexMetaFormOptions $form_options,
+        public ?array $requests,
     ) {}
 
     /**
@@ -22,6 +24,7 @@ final readonly class AppBindingsIndexMeta
         return new self(
             bindings: array_map(static fn (mixed $value): AppBindingMeta => AppBindingMeta::fromArray(self::objectValue($value)), self::listValue($data['bindings'])),
             form_options: AppBindingsIndexMetaFormOptions::fromArray(self::objectValue($data['form_options'])),
+            requests: $data['requests'] === null ? null : array_map(static fn (mixed $value): TelemetryRequestDomain => TelemetryRequestDomain::fromArray(self::objectValue($value)), self::listValue($data['requests'])),
         );
     }
 
@@ -33,6 +36,7 @@ final readonly class AppBindingsIndexMeta
         $data = [];
         $data['bindings'] = array_map(static fn (AppBindingMeta $value) => $value->toArray(), $this->bindings);
         $data['form_options'] = $this->form_options->toArray();
+        $data['requests'] = $this->requests === null ? null : array_map(static fn (TelemetryRequestDomain $value) => $value->toArray(), $this->requests);
 
         return $data;
     }

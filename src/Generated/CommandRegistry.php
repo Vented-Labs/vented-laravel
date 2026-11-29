@@ -65,12 +65,14 @@ use Vented\Commands\ProjectsAppsLogsCommand;
 use Vented\Commands\ProjectsAppsRestartCommand;
 use Vented\Commands\ProjectsAppsSetupCommand;
 use Vented\Commands\ProjectsAppsShowCommand;
+use Vented\Commands\ProjectsAppsSleepCommand;
 use Vented\Commands\ProjectsAppsStartCommand;
 use Vented\Commands\ProjectsAppsStopCommand;
 use Vented\Commands\ProjectsAppsStorageCommand;
 use Vented\Commands\ProjectsAppsStoreCommand;
 use Vented\Commands\ProjectsAppsTerminalCommand;
 use Vented\Commands\ProjectsAppsUpdateCommand;
+use Vented\Commands\ProjectsAppsWakeCommand;
 use Vented\Commands\ProjectsBackupsDestroyCommand;
 use Vented\Commands\ProjectsBackupsIndexCommand;
 use Vented\Commands\ProjectsBackupsStoreCommand;
@@ -291,12 +293,14 @@ final class CommandRegistry
         ProjectsAppsRestartCommand::class,
         ProjectsAppsSetupCommand::class,
         ProjectsAppsShowCommand::class,
+        ProjectsAppsSleepCommand::class,
         ProjectsAppsStartCommand::class,
         ProjectsAppsStopCommand::class,
         ProjectsAppsStorageCommand::class,
         ProjectsAppsStoreCommand::class,
         ProjectsAppsTerminalCommand::class,
         ProjectsAppsUpdateCommand::class,
+        ProjectsAppsWakeCommand::class,
         ProjectsBackupsDestroyCommand::class,
         ProjectsBackupsIndexCommand::class,
         ProjectsBackupsStoreCommand::class,

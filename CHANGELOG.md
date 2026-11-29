@@ -2,6 +2,12 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.69.0 - 2026-11-28
+
+- New `TelemetryRequests`, `TelemetryRequestPoint` and `TelemetryRequestDomain` for request counts: `ResourceTelemetry` gains `requests` (the last hour, a four-hour history in five-minute buckets and a per-domain breakdown), the project overview's usage gains `requests`, and the app and zone domain lists carry each domain's requests in the last hour in `meta.requests`.
+- Apps of an environment that is asleep report the status `sleeping`; the environment and the app overview's meta gain `asleep_since`.
+- `PlanLimitsData` gains `idle_minutes`, the plan's idle threshold before an environment sleeps (`0` = never).
+
 ## 0.68.0 - 2026-11-26
 
 - `AccountTwoFactorMeta` gains `confirm_with`, the proof a change to the two-factor setup asks for, and `AccountTwoFactorMetaTrustedDevice` gains `current`, whether the device is the browser asking.

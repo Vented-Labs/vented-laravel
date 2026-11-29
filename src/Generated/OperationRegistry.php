@@ -65,12 +65,14 @@ use Vented\Commands\ProjectsAppsLogsCommand;
 use Vented\Commands\ProjectsAppsRestartCommand;
 use Vented\Commands\ProjectsAppsSetupCommand;
 use Vented\Commands\ProjectsAppsShowCommand;
+use Vented\Commands\ProjectsAppsSleepCommand;
 use Vented\Commands\ProjectsAppsStartCommand;
 use Vented\Commands\ProjectsAppsStopCommand;
 use Vented\Commands\ProjectsAppsStorageCommand;
 use Vented\Commands\ProjectsAppsStoreCommand;
 use Vented\Commands\ProjectsAppsTerminalCommand;
 use Vented\Commands\ProjectsAppsUpdateCommand;
+use Vented\Commands\ProjectsAppsWakeCommand;
 use Vented\Commands\ProjectsBackupsDestroyCommand;
 use Vented\Commands\ProjectsBackupsIndexCommand;
 use Vented\Commands\ProjectsBackupsStoreCommand;
@@ -891,6 +893,17 @@ final class OperationRegistry
             'destructive' => false,
             'binary' => false,
         ],
+        'projects.apps.sleep' => [
+            'operationId' => 'projects.apps.sleep',
+            'resource' => 'apps',
+            'action' => 'sleep',
+            'commandName' => 'vented:apps:sleep',
+            'commandClass' => ProjectsAppsSleepCommand::class,
+            'pathParameters' => ['project', 'environment', 'app'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
         'projects.apps.start' => [
             'operationId' => 'projects.apps.start',
             'resource' => 'apps',
@@ -954,6 +967,17 @@ final class OperationRegistry
             'commandClass' => ProjectsAppsUpdateCommand::class,
             'pathParameters' => ['project', 'environment', 'app'],
             'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.apps.wake' => [
+            'operationId' => 'projects.apps.wake',
+            'resource' => 'apps',
+            'action' => 'wake',
+            'commandName' => 'vented:apps:wake',
+            'commandClass' => ProjectsAppsWakeCommand::class,
+            'pathParameters' => ['project', 'environment', 'app'],
+            'hasBody' => false,
             'destructive' => false,
             'binary' => false,
         ],

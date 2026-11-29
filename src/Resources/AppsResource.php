@@ -149,6 +149,23 @@ final readonly class AppsResource
     }
 
     /**
+     * Put an app's environment to sleep
+     *
+     * Operation: projects.apps.sleep
+     *
+     * @param  array<string, mixed>  $query
+     * @return ResourceResult<AppData>
+     */
+    public function sleep(string $project, string $environment, string $app, array $query = []): ResourceResult
+    {
+        $operation = $this->client->operation('POST', '/projects/{project}/{environment}/apps/{app}/sleep')
+            ->withPathParameters(['project' => $project, 'environment' => $environment, 'app' => $app])
+            ->withQuery($query);
+
+        return $operation->resource(static fn (array $resource): AppData => AppData::fromArray(self::attributes($resource, true)));
+    }
+
+    /**
      * Start an app
      *
      * Operation: projects.apps.start
@@ -246,6 +263,23 @@ final readonly class AppsResource
                     'attributes' => $data->toArray(),
                 ],
             ])
+            ->withQuery($query);
+
+        return $operation->resource(static fn (array $resource): AppData => AppData::fromArray(self::attributes($resource, true)));
+    }
+
+    /**
+     * Wake an app's environment
+     *
+     * Operation: projects.apps.wake
+     *
+     * @param  array<string, mixed>  $query
+     * @return ResourceResult<AppData>
+     */
+    public function wake(string $project, string $environment, string $app, array $query = []): ResourceResult
+    {
+        $operation = $this->client->operation('POST', '/projects/{project}/{environment}/apps/{app}/wake')
+            ->withPathParameters(['project' => $project, 'environment' => $environment, 'app' => $app])
             ->withQuery($query);
 
         return $operation->resource(static fn (array $resource): AppData => AppData::fromArray(self::attributes($resource, true)));

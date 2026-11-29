@@ -9,8 +9,10 @@ final readonly class AppActions
     public function __construct(
         public bool $delete,
         public bool $restart,
+        public bool $sleep,
         public bool $start,
         public bool $stop,
+        public bool $wake,
     ) {}
 
     /**
@@ -21,8 +23,10 @@ final readonly class AppActions
         return new self(
             delete: (bool) $data['delete'],
             restart: (bool) $data['restart'],
+            sleep: (bool) $data['sleep'],
             start: (bool) $data['start'],
             stop: (bool) $data['stop'],
+            wake: (bool) $data['wake'],
         );
     }
 
@@ -34,8 +38,10 @@ final readonly class AppActions
         $data = [];
         $data['delete'] = $this->delete;
         $data['restart'] = $this->restart;
+        $data['sleep'] = $this->sleep;
         $data['start'] = $this->start;
         $data['stop'] = $this->stop;
+        $data['wake'] = $this->wake;
 
         return $data;
     }
