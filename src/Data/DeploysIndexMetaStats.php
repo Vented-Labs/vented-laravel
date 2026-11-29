@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Vented\Data;
 
+use Vented\Enums\StatusTone;
+
 final readonly class DeploysIndexMetaStats
 {
     /**
@@ -14,6 +16,8 @@ final readonly class DeploysIndexMetaStats
         public array $daily_counts,
         public array $daily_median_seconds,
         public int $failed,
+        public string $failed_label,
+        public ?StatusTone $failed_tone,
         public ?int $median_change_seconds,
         public ?int $median_seconds,
         public int $succeeded,
@@ -31,6 +35,8 @@ final readonly class DeploysIndexMetaStats
             daily_counts: array_map(static fn (mixed $value): int => (int) $value, self::listValue($data['daily_counts'])),
             daily_median_seconds: array_map(static fn (mixed $value): int => (int) $value, self::listValue($data['daily_median_seconds'])),
             failed: (int) $data['failed'],
+            failed_label: (string) $data['failed_label'],
+            failed_tone: $data['failed_tone'] === null ? null : StatusTone::from((string) $data['failed_tone']),
             median_change_seconds: $data['median_change_seconds'] === null ? null : (int) $data['median_change_seconds'],
             median_seconds: $data['median_seconds'] === null ? null : (int) $data['median_seconds'],
             succeeded: (int) $data['succeeded'],
@@ -49,6 +55,8 @@ final readonly class DeploysIndexMetaStats
         $data['daily_counts'] = $this->daily_counts;
         $data['daily_median_seconds'] = $this->daily_median_seconds;
         $data['failed'] = $this->failed;
+        $data['failed_label'] = $this->failed_label;
+        $data['failed_tone'] = $this->failed_tone === null ? null : $this->failed_tone->value;
         $data['median_change_seconds'] = $this->median_change_seconds === null ? null : $this->median_change_seconds;
         $data['median_seconds'] = $this->median_seconds === null ? null : $this->median_seconds;
         $data['succeeded'] = $this->succeeded;

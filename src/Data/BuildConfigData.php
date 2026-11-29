@@ -10,6 +10,7 @@ use Vented\Enums\DeployType;
 final readonly class BuildConfigData
 {
     /**
+     * @param  array<string, mixed>  $trigger_type_labels
      * @param  list<DeployTriggerType>  $trigger_types
      */
     public function __construct(
@@ -31,6 +32,7 @@ final readonly class BuildConfigData
         public string $repository,
         public string $root_directory,
         public ?BuildConfigStorage $storage,
+        public array $trigger_type_labels,
         public array $trigger_types,
     ) {}
 
@@ -58,6 +60,7 @@ final readonly class BuildConfigData
             repository: (string) $data['repository'],
             root_directory: (string) $data['root_directory'],
             storage: $data['storage'] === null ? null : BuildConfigStorage::fromArray(self::objectValue($data['storage'])),
+            trigger_type_labels: self::objectValue($data['trigger_type_labels']),
             trigger_types: array_map(static fn (mixed $value): DeployTriggerType => DeployTriggerType::from((string) $value), self::listValue($data['trigger_types'])),
         );
     }
@@ -86,6 +89,7 @@ final readonly class BuildConfigData
         $data['repository'] = $this->repository;
         $data['root_directory'] = $this->root_directory;
         $data['storage'] = $this->storage === null ? null : $this->storage->toArray();
+        $data['trigger_type_labels'] = $this->trigger_type_labels;
         $data['trigger_types'] = array_map(static fn (DeployTriggerType $value) => $value->value, $this->trigger_types);
 
         return $data;

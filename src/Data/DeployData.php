@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Vented\Data;
 
 use Vented\Enums\DeployTriggerType;
+use Vented\Enums\StatusTone;
 
 final readonly class DeployData
 {
@@ -22,11 +23,13 @@ final readonly class DeployData
         public string $id,
         public ?string $message,
         public ?string $outcome,
+        public ?StatusTone $outcome_tone,
         public ?string $ref,
         public ?string $started_at,
         public StatusData $status,
         public ?DeployTriggerRef $trigger,
         public DeployTriggerType $trigger_type,
+        public string $trigger_type_label,
         public ?UserRef $triggered_by,
     ) {}
 
@@ -46,11 +49,13 @@ final readonly class DeployData
             id: (string) $data['id'],
             message: $data['message'] === null ? null : (string) $data['message'],
             outcome: $data['outcome'] === null ? null : (string) $data['outcome'],
+            outcome_tone: $data['outcome_tone'] === null ? null : StatusTone::from((string) $data['outcome_tone']),
             ref: $data['ref'] === null ? null : (string) $data['ref'],
             started_at: $data['started_at'] === null ? null : (string) $data['started_at'],
             status: StatusData::fromArray(self::objectValue($data['status'])),
             trigger: $data['trigger'] === null ? null : DeployTriggerRef::fromArray(self::objectValue($data['trigger'])),
             trigger_type: DeployTriggerType::from((string) $data['trigger_type']),
+            trigger_type_label: (string) $data['trigger_type_label'],
             triggered_by: $data['triggered_by'] === null ? null : UserRef::fromArray(self::objectValue($data['triggered_by'])),
         );
     }
@@ -71,11 +76,13 @@ final readonly class DeployData
         $data['id'] = $this->id;
         $data['message'] = $this->message === null ? null : $this->message;
         $data['outcome'] = $this->outcome === null ? null : $this->outcome;
+        $data['outcome_tone'] = $this->outcome_tone === null ? null : $this->outcome_tone->value;
         $data['ref'] = $this->ref === null ? null : $this->ref;
         $data['started_at'] = $this->started_at === null ? null : $this->started_at;
         $data['status'] = $this->status->toArray();
         $data['trigger'] = $this->trigger === null ? null : $this->trigger->toArray();
         $data['trigger_type'] = $this->trigger_type->value;
+        $data['trigger_type_label'] = $this->trigger_type_label;
         $data['triggered_by'] = $this->triggered_by === null ? null : $this->triggered_by->toArray();
 
         return $data;

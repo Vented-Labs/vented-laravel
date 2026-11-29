@@ -16,6 +16,7 @@ final readonly class EnvironmentRef
         public string $slug,
         public string $status,
         public EnvironmentType $type,
+        public string $type_label,
     ) {}
 
     /**
@@ -31,6 +32,7 @@ final readonly class EnvironmentRef
             slug: (string) $data['slug'],
             status: (string) $data['status'],
             type: EnvironmentType::from((string) $data['type']),
+            type_label: (string) $data['type_label'],
         );
     }
 
@@ -47,6 +49,7 @@ final readonly class EnvironmentRef
         $data['slug'] = $this->slug;
         $data['status'] = $this->status;
         $data['type'] = $this->type->value;
+        $data['type_label'] = $this->type_label;
 
         return $data;
     }

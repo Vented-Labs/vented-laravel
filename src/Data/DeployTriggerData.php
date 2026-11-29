@@ -16,6 +16,7 @@ final readonly class DeployTriggerData
         public string $id,
         public string $name,
         public DeployTriggerType $type,
+        public string $type_label,
         public ?string $webhook_secret,
         public ?string $webhook_url,
     ) {}
@@ -33,6 +34,7 @@ final readonly class DeployTriggerData
             id: (string) $data['id'],
             name: (string) $data['name'],
             type: DeployTriggerType::from((string) $data['type']),
+            type_label: (string) $data['type_label'],
             webhook_secret: $data['webhook_secret'] === null ? null : (string) $data['webhook_secret'],
             webhook_url: $data['webhook_url'] === null ? null : (string) $data['webhook_url'],
         );
@@ -51,6 +53,7 @@ final readonly class DeployTriggerData
         $data['id'] = $this->id;
         $data['name'] = $this->name;
         $data['type'] = $this->type->value;
+        $data['type_label'] = $this->type_label;
         $data['webhook_secret'] = $this->webhook_secret === null ? null : $this->webhook_secret;
         $data['webhook_url'] = $this->webhook_url === null ? null : $this->webhook_url;
 

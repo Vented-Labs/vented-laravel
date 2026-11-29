@@ -12,6 +12,7 @@ final readonly class BillingOverviewData
     public function __construct(
         public bool $has_payment_method,
         public string $id,
+        public ?StatusData $payment_method_status,
         public array $projects,
         public string $stripe_currency,
         public int $subscription_count,
@@ -25,6 +26,7 @@ final readonly class BillingOverviewData
         return new self(
             has_payment_method: (bool) $data['has_payment_method'],
             id: (string) $data['id'],
+            payment_method_status: $data['payment_method_status'] === null ? null : StatusData::fromArray(self::objectValue($data['payment_method_status'])),
             projects: array_map(static fn (mixed $value): ProjectBillingSummaryData => ProjectBillingSummaryData::fromArray(self::objectValue($value)), self::listValue($data['projects'])),
             stripe_currency: (string) $data['stripe_currency'],
             subscription_count: (int) $data['subscription_count'],
@@ -39,6 +41,7 @@ final readonly class BillingOverviewData
         $data = [];
         $data['has_payment_method'] = $this->has_payment_method;
         $data['id'] = $this->id;
+        $data['payment_method_status'] = $this->payment_method_status === null ? null : $this->payment_method_status->toArray();
         $data['projects'] = array_map(static fn (ProjectBillingSummaryData $value) => $value->toArray(), $this->projects);
         $data['stripe_currency'] = $this->stripe_currency;
         $data['subscription_count'] = $this->subscription_count;

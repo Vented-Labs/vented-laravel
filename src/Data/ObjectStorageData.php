@@ -10,6 +10,7 @@ final readonly class ObjectStorageData
 {
     public function __construct(
         public string $access,
+        public string $access_label,
         public ?string $bucket,
         public ?string $created_at,
         public ?string $endpoint,
@@ -27,6 +28,7 @@ final readonly class ObjectStorageData
     {
         return new self(
             access: (string) $data['access'],
+            access_label: (string) $data['access_label'],
             bucket: $data['bucket'] === null ? null : (string) $data['bucket'],
             created_at: $data['created_at'] === null ? null : (string) $data['created_at'],
             endpoint: $data['endpoint'] === null ? null : (string) $data['endpoint'],
@@ -45,6 +47,7 @@ final readonly class ObjectStorageData
     {
         $data = [];
         $data['access'] = $this->access;
+        $data['access_label'] = $this->access_label;
         $data['bucket'] = $this->bucket === null ? null : $this->bucket;
         $data['created_at'] = $this->created_at === null ? null : $this->created_at;
         $data['endpoint'] = $this->endpoint === null ? null : $this->endpoint;

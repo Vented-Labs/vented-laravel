@@ -14,6 +14,7 @@ final readonly class DnsZoneData
     public function __construct(
         public int $bindings_count,
         public ?DnsZoneBoundTo $bound_to,
+        public string $dns_provider_label,
         public string $domain,
         public string $id,
         public int $records_count,
@@ -30,6 +31,7 @@ final readonly class DnsZoneData
         return new self(
             bindings_count: (int) $data['bindings_count'],
             bound_to: $data['bound_to'] === null ? null : DnsZoneBoundTo::fromArray(self::objectValue($data['bound_to'])),
+            dns_provider_label: (string) $data['dns_provider_label'],
             domain: (string) $data['domain'],
             id: (string) $data['id'],
             records_count: (int) $data['records_count'],
@@ -47,6 +49,7 @@ final readonly class DnsZoneData
         $data = [];
         $data['bindings_count'] = $this->bindings_count;
         $data['bound_to'] = $this->bound_to === null ? null : $this->bound_to->toArray();
+        $data['dns_provider_label'] = $this->dns_provider_label;
         $data['domain'] = $this->domain;
         $data['id'] = $this->id;
         $data['records_count'] = $this->records_count;

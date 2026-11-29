@@ -16,6 +16,8 @@ final readonly class OrganizationInviteData
         public ?string $inviter_name,
         public string $organization_id,
         public OrganizationRole $role,
+        public string $role_label,
+        public ?StatusData $status,
     ) {}
 
     /**
@@ -31,6 +33,8 @@ final readonly class OrganizationInviteData
             inviter_name: $data['inviter_name'] === null ? null : (string) $data['inviter_name'],
             organization_id: (string) $data['organization_id'],
             role: OrganizationRole::from((string) $data['role']),
+            role_label: (string) $data['role_label'],
+            status: $data['status'] === null ? null : StatusData::fromArray(self::objectValue($data['status'])),
         );
     }
 
@@ -47,7 +51,22 @@ final readonly class OrganizationInviteData
         $data['inviter_name'] = $this->inviter_name === null ? null : $this->inviter_name;
         $data['organization_id'] = $this->organization_id;
         $data['role'] = $this->role->value;
+        $data['role_label'] = $this->role_label;
+        $data['status'] = $this->status === null ? null : $this->status->toArray();
 
         return $data;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private static function objectValue(mixed $value): array
+    {
+        if (! is_array($value)) {
+            throw new \InvalidArgumentException('Expected an object value.');
+        }
+
+        /** @var array<string, mixed> $value */
+        return $value;
     }
 }

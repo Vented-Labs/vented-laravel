@@ -15,6 +15,7 @@ final readonly class OrganizationData
         public string $owner_name,
         public int $projects_count,
         public ?OrganizationRole $role,
+        public ?string $role_label,
         public string $slug,
     ) {}
 
@@ -30,6 +31,7 @@ final readonly class OrganizationData
             owner_name: (string) $data['owner_name'],
             projects_count: (int) $data['projects_count'],
             role: $data['role'] === null ? null : OrganizationRole::from((string) $data['role']),
+            role_label: $data['role_label'] === null ? null : (string) $data['role_label'],
             slug: (string) $data['slug'],
         );
     }
@@ -46,6 +48,7 @@ final readonly class OrganizationData
         $data['owner_name'] = $this->owner_name;
         $data['projects_count'] = $this->projects_count;
         $data['role'] = $this->role === null ? null : $this->role->value;
+        $data['role_label'] = $this->role_label === null ? null : $this->role_label;
         $data['slug'] = $this->slug;
 
         return $data;

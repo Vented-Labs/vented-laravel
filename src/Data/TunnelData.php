@@ -14,6 +14,7 @@ final readonly class TunnelData
      */
     public function __construct(
         public TunnelAccess $access,
+        public string $access_label,
         public TunnelActions $actions,
         public ?string $connected_at,
         public string $created_at,
@@ -39,6 +40,7 @@ final readonly class TunnelData
     {
         return new self(
             access: TunnelAccess::from((string) $data['access']),
+            access_label: (string) $data['access_label'],
             actions: TunnelActions::fromArray(self::objectValue($data['actions'])),
             connected_at: $data['connected_at'] === null ? null : (string) $data['connected_at'],
             created_at: (string) $data['created_at'],
@@ -65,6 +67,7 @@ final readonly class TunnelData
     {
         $data = [];
         $data['access'] = $this->access->value;
+        $data['access_label'] = $this->access_label;
         $data['actions'] = $this->actions->toArray();
         $data['connected_at'] = $this->connected_at === null ? null : $this->connected_at;
         $data['created_at'] = $this->created_at;

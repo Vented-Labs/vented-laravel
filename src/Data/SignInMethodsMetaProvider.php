@@ -12,6 +12,7 @@ final readonly class SignInMethodsMetaProvider
         public ?string $email,
         public string $label,
         public string $provider,
+        public ?StatusData $status,
     ) {}
 
     /**
@@ -25,6 +26,7 @@ final readonly class SignInMethodsMetaProvider
             email: $data['email'] === null ? null : (string) $data['email'],
             label: (string) $data['label'],
             provider: (string) $data['provider'],
+            status: $data['status'] === null ? null : StatusData::fromArray(self::objectValue($data['status'])),
         );
     }
 
@@ -39,7 +41,21 @@ final readonly class SignInMethodsMetaProvider
         $data['email'] = $this->email === null ? null : $this->email;
         $data['label'] = $this->label;
         $data['provider'] = $this->provider;
+        $data['status'] = $this->status === null ? null : $this->status->toArray();
 
         return $data;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private static function objectValue(mixed $value): array
+    {
+        if (! is_array($value)) {
+            throw new \InvalidArgumentException('Expected an object value.');
+        }
+
+        /** @var array<string, mixed> $value */
+        return $value;
     }
 }

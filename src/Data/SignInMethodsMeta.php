@@ -12,6 +12,7 @@ final readonly class SignInMethodsMeta
     public function __construct(
         public string $confirm_with,
         public bool $has_password,
+        public ?StatusData $password_status,
         public array $providers,
     ) {}
 
@@ -23,6 +24,7 @@ final readonly class SignInMethodsMeta
         return new self(
             confirm_with: (string) $data['confirm_with'],
             has_password: (bool) $data['has_password'],
+            password_status: $data['password_status'] === null ? null : StatusData::fromArray(self::objectValue($data['password_status'])),
             providers: array_map(static fn (mixed $value): SignInMethodsMetaProvider => SignInMethodsMetaProvider::fromArray(self::objectValue($value)), self::listValue($data['providers'])),
         );
     }
@@ -35,6 +37,7 @@ final readonly class SignInMethodsMeta
         $data = [];
         $data['confirm_with'] = $this->confirm_with;
         $data['has_password'] = $this->has_password;
+        $data['password_status'] = $this->password_status === null ? null : $this->password_status->toArray();
         $data['providers'] = array_map(static fn (SignInMethodsMetaProvider $value) => $value->toArray(), $this->providers);
 
         return $data;

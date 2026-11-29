@@ -15,6 +15,7 @@ final readonly class ProjectsHomeMeta
         public string $greeting,
         public array $projects,
         public bool $two_factor_enabled,
+        public ?StatusData $two_factor_status,
     ) {}
 
     /**
@@ -28,6 +29,7 @@ final readonly class ProjectsHomeMeta
             greeting: (string) $data['greeting'],
             projects: array_map(static fn (mixed $value): DashboardProjectData => DashboardProjectData::fromArray(self::objectValue($value)), self::listValue($data['projects'])),
             two_factor_enabled: (bool) $data['two_factor_enabled'],
+            two_factor_status: $data['two_factor_status'] === null ? null : StatusData::fromArray(self::objectValue($data['two_factor_status'])),
         );
     }
 
@@ -42,6 +44,7 @@ final readonly class ProjectsHomeMeta
         $data['greeting'] = $this->greeting;
         $data['projects'] = array_map(static fn (DashboardProjectData $value) => $value->toArray(), $this->projects);
         $data['two_factor_enabled'] = $this->two_factor_enabled;
+        $data['two_factor_status'] = $this->two_factor_status === null ? null : $this->two_factor_status->toArray();
 
         return $data;
     }

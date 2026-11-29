@@ -12,6 +12,7 @@ final readonly class AccountOverviewMetaBilling
     public function __construct(
         public array $contexts,
         public bool $has_payment_method,
+        public ?StatusData $payment_method_status,
         public int $subscription_count,
     ) {}
 
@@ -23,6 +24,7 @@ final readonly class AccountOverviewMetaBilling
         return new self(
             contexts: array_map(static fn (mixed $value): BillingContextData => BillingContextData::fromArray(self::objectValue($value)), self::listValue($data['contexts'])),
             has_payment_method: (bool) $data['has_payment_method'],
+            payment_method_status: $data['payment_method_status'] === null ? null : StatusData::fromArray(self::objectValue($data['payment_method_status'])),
             subscription_count: (int) $data['subscription_count'],
         );
     }
@@ -35,6 +37,7 @@ final readonly class AccountOverviewMetaBilling
         $data = [];
         $data['contexts'] = array_map(static fn (BillingContextData $value) => $value->toArray(), $this->contexts);
         $data['has_payment_method'] = $this->has_payment_method;
+        $data['payment_method_status'] = $this->payment_method_status === null ? null : $this->payment_method_status->toArray();
         $data['subscription_count'] = $this->subscription_count;
 
         return $data;
