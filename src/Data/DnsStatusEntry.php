@@ -7,6 +7,7 @@ namespace Vented\Data;
 final readonly class DnsStatusEntry
 {
     public function __construct(
+        public ?string $method,
         public string $name,
         public ?StatusData $record_status,
         public ?bool $status,
@@ -20,6 +21,7 @@ final readonly class DnsStatusEntry
     public static function fromArray(array $data): self
     {
         return new self(
+            method: $data['method'] === null ? null : (string) $data['method'],
             name: (string) $data['name'],
             record_status: $data['record_status'] === null ? null : StatusData::fromArray(self::objectValue($data['record_status'])),
             status: $data['status'] === null ? null : (bool) $data['status'],
@@ -34,6 +36,7 @@ final readonly class DnsStatusEntry
     public function toArray(): array
     {
         $data = [];
+        $data['method'] = $this->method === null ? null : $this->method;
         $data['name'] = $this->name;
         $data['record_status'] = $this->record_status === null ? null : $this->record_status->toArray();
         $data['status'] = $this->status === null ? null : $this->status;

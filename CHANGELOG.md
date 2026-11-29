@@ -2,6 +2,10 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.71.0 - 2026-11-29
+
+- `DnsStatusEntry` gains `method`, the check that confirmed a record: `dns`, or `http` for a bound hostname behind a proxy or CDN whose CNAME DNS cannot see.
+
 ## 0.70.0 - 2026-11-29
 
 - Resources gain ready-to-show labels and status objects next to the values they describe: `two_factor_status` on members, `UserTwoFactorData` and `ProjectsHomeMeta`; `payment_method_status` on the billing overviews; `role_label` on organizations, members and invites; `type_label` on environments; `access_label` on buckets and tunnels; `dns_provider_label` on zones; `trigger_type_label` and `outcome_tone` on deploys; `display_status` on invoices; `status` on invites, tunnel availability and sign-in providers; `record_status` on DNS checks; `message` and `message_tone` on billing operations; `ticket_type_label` and `project_name` on tickets. A locked dashboard project's `status` is now `two_factor_required` instead of null.
