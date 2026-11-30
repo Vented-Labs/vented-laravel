@@ -51,6 +51,7 @@ use Vented\Data\UpdateBuildConfigData;
 use Vented\Data\UpdateBuildGroupData;
 use Vented\Data\UpdateBuildTriggerData;
 use Vented\Data\UpdateCertificateData;
+use Vented\Data\UpdateDeployData;
 use Vented\Data\UpdateFileContentData;
 use Vented\Data\UpdateFileData;
 use Vented\Data\UpdateFileUploadData;
@@ -615,6 +616,12 @@ final class GeneratedCommandDispatcher
                 data: UpdateBuildGroupData::fromArray($data),
                 query: $query,
             ),
+            'projects.builds.output.index' => $client->buildOutput()->list(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                build: self::stringPath($path, 'build'),
+                query: $query,
+            ),
             'projects.deploys.index' => $client->deploys()->list(
                 project: self::stringPath($path, 'project'),
                 environment: self::stringPath($path, 'environment'),
@@ -624,6 +631,13 @@ final class GeneratedCommandDispatcher
                 project: self::stringPath($path, 'project'),
                 environment: self::stringPath($path, 'environment'),
                 data: StoreDeployData::fromArray($data),
+                query: $query,
+            ),
+            'projects.deploys.update' => $client->deploys()->cancel(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                deploy: self::stringPath($path, 'deploy'),
+                data: UpdateDeployData::fromArray($data),
                 query: $query,
             ),
             'projects.destroy' => $client->projects()->delete(
@@ -810,6 +824,11 @@ final class GeneratedCommandDispatcher
             'projects.git-connections.repositories' => $client->gitConnectionRepositories()->list(
                 project: self::stringPath($path, 'project'),
                 gitConnection: self::stringPath($path, 'gitConnection'),
+                query: $query,
+            ),
+            'projects.git-repositories.host-key.trust' => $client->gitRepositoryHostKey()->trust(
+                project: self::stringPath($path, 'project'),
+                gitRepository: self::stringPath($path, 'gitRepository'),
                 query: $query,
             ),
             'projects.index' => $client->projects()->list(

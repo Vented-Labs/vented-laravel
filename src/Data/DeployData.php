@@ -17,6 +17,7 @@ final readonly class DeployData
         public ?NamedOption $build_config,
         public ?NamedOption $build_group,
         public array $builds,
+        public bool $can_cancel,
         public ?string $commit_sha,
         public ?string $completed_at,
         public string $created_at,
@@ -43,6 +44,7 @@ final readonly class DeployData
             build_config: $data['build_config'] === null ? null : NamedOption::fromArray(self::objectValue($data['build_config'])),
             build_group: $data['build_group'] === null ? null : NamedOption::fromArray(self::objectValue($data['build_group'])),
             builds: array_map(static fn (mixed $value): DeployBuildRef => DeployBuildRef::fromArray(self::objectValue($value)), self::listValue($data['builds'])),
+            can_cancel: (bool) $data['can_cancel'],
             commit_sha: $data['commit_sha'] === null ? null : (string) $data['commit_sha'],
             completed_at: $data['completed_at'] === null ? null : (string) $data['completed_at'],
             created_at: (string) $data['created_at'],
@@ -70,6 +72,7 @@ final readonly class DeployData
         $data['build_config'] = $this->build_config === null ? null : $this->build_config->toArray();
         $data['build_group'] = $this->build_group === null ? null : $this->build_group->toArray();
         $data['builds'] = array_map(static fn (DeployBuildRef $value) => $value->toArray(), $this->builds);
+        $data['can_cancel'] = $this->can_cancel;
         $data['commit_sha'] = $this->commit_sha === null ? null : $this->commit_sha;
         $data['completed_at'] = $this->completed_at === null ? null : $this->completed_at;
         $data['created_at'] = $this->created_at;

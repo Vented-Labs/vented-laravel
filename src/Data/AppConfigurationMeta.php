@@ -11,6 +11,7 @@ final readonly class AppConfigurationMeta
      * @param  array<string, mixed>  $current_configuration
      * @param  array<string, mixed>  $option_providers
      * @param  list<array<string, mixed>>|null  $origins
+     * @param  array<string, mixed>  $secret_updated_at
      */
     public function __construct(
         public array $configured_secrets,
@@ -18,6 +19,7 @@ final readonly class AppConfigurationMeta
         public AppConfigurationMetaFormOptions $form_options,
         public array $option_providers,
         public ?array $origins,
+        public array $secret_updated_at,
     ) {}
 
     /**
@@ -31,6 +33,7 @@ final readonly class AppConfigurationMeta
             form_options: AppConfigurationMetaFormOptions::fromArray(self::objectValue($data['form_options'])),
             option_providers: self::objectValue($data['option_providers']),
             origins: $data['origins'] === null ? null : array_map(static fn (mixed $value): array => self::objectValue($value), self::listValue($data['origins'])),
+            secret_updated_at: self::objectValue($data['secret_updated_at']),
         );
     }
 
@@ -45,6 +48,7 @@ final readonly class AppConfigurationMeta
         $data['form_options'] = $this->form_options->toArray();
         $data['option_providers'] = $this->option_providers;
         $data['origins'] = $this->origins === null ? null : $this->origins;
+        $data['secret_updated_at'] = $this->secret_updated_at;
 
         return $data;
     }

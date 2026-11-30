@@ -9,6 +9,9 @@ use Vented\Enums\DeployType;
 
 final readonly class BuildPresetOption
 {
+    /**
+     * @param  list<string>  $shared_paths
+     */
     public function __construct(
         public ?string $build_command,
         public DeployType $deploy_type,
@@ -18,6 +21,7 @@ final readonly class BuildPresetOption
         public string $label,
         public ?string $post_release_command,
         public ?string $release_command,
+        public array $shared_paths,
         public BuildPreset $value,
     ) {}
 
@@ -35,6 +39,7 @@ final readonly class BuildPresetOption
             label: (string) $data['label'],
             post_release_command: $data['post_release_command'] === null ? null : (string) $data['post_release_command'],
             release_command: $data['release_command'] === null ? null : (string) $data['release_command'],
+            shared_paths: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['shared_paths'])),
             value: BuildPreset::from((string) $data['value']),
         );
     }
@@ -53,8 +58,21 @@ final readonly class BuildPresetOption
         $data['label'] = $this->label;
         $data['post_release_command'] = $this->post_release_command === null ? null : $this->post_release_command;
         $data['release_command'] = $this->release_command === null ? null : $this->release_command;
+        $data['shared_paths'] = $this->shared_paths;
         $data['value'] = $this->value->value;
 
         return $data;
+    }
+
+    /**
+     * @return list<mixed>
+     */
+    private static function listValue(mixed $value): array
+    {
+        if (! is_array($value)) {
+            throw new \InvalidArgumentException('Expected an array value.');
+        }
+
+        return array_values($value);
     }
 }

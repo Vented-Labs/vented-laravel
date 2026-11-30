@@ -13,6 +13,7 @@ final readonly class StoreDeployData
         public ?string $commit_sha,
         public ?string $message,
         public ?string $ref,
+        public ?string $rollback_of,
         public ?string $trigger_id,
     ) {}
 
@@ -28,6 +29,7 @@ final readonly class StoreDeployData
             commit_sha: $data['commit_sha'] === null ? null : (string) $data['commit_sha'],
             message: $data['message'] === null ? null : (string) $data['message'],
             ref: $data['ref'] === null ? null : (string) $data['ref'],
+            rollback_of: $data['rollback_of'] === null ? null : (string) $data['rollback_of'],
             trigger_id: $data['trigger_id'] === null ? null : (string) $data['trigger_id'],
         );
     }
@@ -44,6 +46,7 @@ final readonly class StoreDeployData
         $data['commit_sha'] = $this->commit_sha === null ? null : $this->commit_sha;
         $data['message'] = $this->message === null ? null : $this->message;
         $data['ref'] = $this->ref === null ? null : $this->ref;
+        $data['rollback_of'] = $this->rollback_of === null ? null : $this->rollback_of;
         $data['trigger_id'] = $this->trigger_id === null ? null : $this->trigger_id;
 
         return $data;

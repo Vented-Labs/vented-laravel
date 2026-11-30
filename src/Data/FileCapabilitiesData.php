@@ -8,6 +8,7 @@ final readonly class FileCapabilitiesData
 {
     /**
      * @param  list<string>  $metadata
+     * @param  list<ReadOnlyPathData>  $read_only_paths
      */
     public function __construct(
         public bool $atomic_write,
@@ -29,6 +30,7 @@ final readonly class FileCapabilitiesData
         public array $metadata,
         public int $page_size,
         public int $part_size_bytes,
+        public array $read_only_paths,
         public ?string $read_only_reason,
         public int $tree_depth,
         public int $tree_limit,
@@ -60,6 +62,7 @@ final readonly class FileCapabilitiesData
             metadata: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['metadata'])),
             page_size: (int) $data['page_size'],
             part_size_bytes: (int) $data['part_size_bytes'],
+            read_only_paths: array_map(static fn (mixed $value): ReadOnlyPathData => ReadOnlyPathData::fromArray(self::objectValue($value)), self::listValue($data['read_only_paths'])),
             read_only_reason: $data['read_only_reason'] === null ? null : (string) $data['read_only_reason'],
             tree_depth: (int) $data['tree_depth'],
             tree_limit: (int) $data['tree_limit'],
@@ -92,12 +95,26 @@ final readonly class FileCapabilitiesData
         $data['metadata'] = $this->metadata;
         $data['page_size'] = $this->page_size;
         $data['part_size_bytes'] = $this->part_size_bytes;
+        $data['read_only_paths'] = array_map(static fn (ReadOnlyPathData $value) => $value->toArray(), $this->read_only_paths);
         $data['read_only_reason'] = $this->read_only_reason === null ? null : $this->read_only_reason;
         $data['tree_depth'] = $this->tree_depth;
         $data['tree_limit'] = $this->tree_limit;
         $data['unavailable_reason'] = $this->unavailable_reason === null ? null : $this->unavailable_reason;
 
         return $data;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private static function objectValue(mixed $value): array
+    {
+        if (! is_array($value)) {
+            throw new \InvalidArgumentException('Expected an object value.');
+        }
+
+        /** @var array<string, mixed> $value */
+        return $value;
     }
 
     /**

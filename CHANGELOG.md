@@ -2,6 +2,20 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.72.0 - 2026-11-30
+
+- `AppData` gains `configuration_state`, a status saying whether the app runs its current secrets, variables and settings or needs a restart to pick up a change.
+- `AppConfigurationMeta` gains `secret_updated_at`, when each write-only setting was last set; the setting's value is never returned.
+- `ServiceOutputData.value` is null for a generated credential, which is revealed only through the reveal endpoints.
+- New `GitRepositoryHostKeyResource` and the `vented:git-repository-host-key:trust` command, to trust a repository's new SSH host key.
+- `DeploysResource::cancel()` and the `vented:deploys:cancel` command stop a deploy that hasn't finished (`UpdateDeployData` with `status: cancelled`); `DeployData` and `BuildDeployRef` gain `can_cancel`.
+- New `BuildOutputResource` and the `vented:build-output:list` command read what a build wrote (`BuildLogLineData`, with `BuildOutputMeta` saying whether more can arrive).
+- `StoreDeployData` gains `rollback_of`, an earlier build to put back live; a grouped configuration takes its whole group back. `DeployTriggerType` gains `rollback`, and `BuildData` gains `can_roll_back`, `roll_back_reason` and `rollback_targets` (`RollbackTargetData`).
+- `BuildData` and `DeployBuildRef` gain `queued_reason` (a status) with `queued_reason_description`, `error` and `error_message`, `pruned_at` and `rollback_of`.
+- Build configurations and their presets gain `shared_paths`; `AppShowMeta` gains `waiting_for_code`; `FileCapabilitiesData` gains `read_only_paths` (`ReadOnlyPathData`).
+- Git connections gain `credential_expires_at`, `expires_soon` and `repository_url`, connection options gain `receives_pushes` and `repository_url`, `GitConnectionsMeta` gains `gitlab_self_managed_url` and `git_server_url`, and `GitProvider` gains `gitlab_self` and `git` for a self-managed GitLab and a repository on any git server.
+- `TunnelAgentSetupData` replaces `token` with `token_ref`: the tunnel server token is sealed and never returned. The `vented tunnel` agent reveals it to a key of its own through the tunnel server reveals each time it starts a tunnel's client.
+
 ## 0.71.0 - 2026-11-29
 
 - `DnsStatusEntry` gains `method`, the check that confirmed a record: `dns`, or `http` for a bound hostname behind a proxy or CDN whose CNAME DNS cannot see.

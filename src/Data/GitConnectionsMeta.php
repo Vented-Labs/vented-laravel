@@ -12,8 +12,10 @@ final readonly class GitConnectionsMeta
     public function __construct(
         public ?string $bitbucket_connect_url,
         public bool $can_manage,
+        public ?string $git_server_url,
         public ?string $github_connect_url,
         public ?string $gitlab_connect_url,
+        public ?string $gitlab_self_managed_url,
         public string $organization_id,
         public string $organization_name,
         public array $projects,
@@ -27,8 +29,10 @@ final readonly class GitConnectionsMeta
         return new self(
             bitbucket_connect_url: $data['bitbucket_connect_url'] === null ? null : (string) $data['bitbucket_connect_url'],
             can_manage: (bool) $data['can_manage'],
+            git_server_url: $data['git_server_url'] === null ? null : (string) $data['git_server_url'],
             github_connect_url: $data['github_connect_url'] === null ? null : (string) $data['github_connect_url'],
             gitlab_connect_url: $data['gitlab_connect_url'] === null ? null : (string) $data['gitlab_connect_url'],
+            gitlab_self_managed_url: $data['gitlab_self_managed_url'] === null ? null : (string) $data['gitlab_self_managed_url'],
             organization_id: (string) $data['organization_id'],
             organization_name: (string) $data['organization_name'],
             projects: array_map(static fn (mixed $value): FormOption => FormOption::fromArray(self::objectValue($value)), self::listValue($data['projects'])),
@@ -43,8 +47,10 @@ final readonly class GitConnectionsMeta
         $data = [];
         $data['bitbucket_connect_url'] = $this->bitbucket_connect_url === null ? null : $this->bitbucket_connect_url;
         $data['can_manage'] = $this->can_manage;
+        $data['git_server_url'] = $this->git_server_url === null ? null : $this->git_server_url;
         $data['github_connect_url'] = $this->github_connect_url === null ? null : $this->github_connect_url;
         $data['gitlab_connect_url'] = $this->gitlab_connect_url === null ? null : $this->gitlab_connect_url;
+        $data['gitlab_self_managed_url'] = $this->gitlab_self_managed_url === null ? null : $this->gitlab_self_managed_url;
         $data['organization_id'] = $this->organization_id;
         $data['organization_name'] = $this->organization_name;
         $data['projects'] = array_map(static fn (FormOption $value) => $value->toArray(), $this->projects);

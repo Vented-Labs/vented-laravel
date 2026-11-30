@@ -6,6 +6,7 @@ namespace Vented\Resources;
 
 use Vented\Data\DeployData;
 use Vented\Data\StoreDeployData;
+use Vented\Data\UpdateDeployData;
 use Vented\Results\PaginatedResult;
 use Vented\Results\ResourceResult;
 use Vented\Vented;
@@ -13,6 +14,29 @@ use Vented\Vented;
 final readonly class DeploysResource
 {
     public function __construct(private Vented $client) {}
+
+    /**
+     * Cancel a deploy
+     *
+     * Operation: projects.deploys.update
+     *
+     * @param  array<string, mixed>  $query
+     * @return ResourceResult<DeployData>
+     */
+    public function cancel(string $project, string $environment, string $deploy, UpdateDeployData $data, array $query = []): ResourceResult
+    {
+        $operation = $this->client->operation('PATCH', '/projects/{project}/{environment}/deploys/{deploy}')
+            ->withPathParameters(['project' => $project, 'environment' => $environment, 'deploy' => $deploy])
+            ->withBody([
+                'data' => [
+                    'type' => 'deploys',
+                    'attributes' => $data->toArray(),
+                ],
+            ])
+            ->withQuery($query);
+
+        return $operation->resource(static fn (array $resource): DeployData => DeployData::fromArray(self::attributes($resource, true)));
+    }
 
     /**
      * Fire a new deploy

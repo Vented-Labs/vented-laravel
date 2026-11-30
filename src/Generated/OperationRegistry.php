@@ -110,8 +110,10 @@ use Vented\Commands\ProjectsBuildConfigsUpdateCommand;
 use Vented\Commands\ProjectsBuildGroupsDestroyCommand;
 use Vented\Commands\ProjectsBuildGroupsStoreCommand;
 use Vented\Commands\ProjectsBuildGroupsUpdateCommand;
+use Vented\Commands\ProjectsBuildsOutputIndexCommand;
 use Vented\Commands\ProjectsDeploysIndexCommand;
 use Vented\Commands\ProjectsDeploysStoreCommand;
+use Vented\Commands\ProjectsDeploysUpdateCommand;
 use Vented\Commands\ProjectsDestroyCommand;
 use Vented\Commands\ProjectsDevelopersIndexCommand;
 use Vented\Commands\ProjectsDnsCertificatesBindingsDestroyCommand;
@@ -146,6 +148,7 @@ use Vented\Commands\ProjectsEmailDomainsStoreCommand;
 use Vented\Commands\ProjectsGitConnectionsBranchesCommand;
 use Vented\Commands\ProjectsGitConnectionsFrameworkCommand;
 use Vented\Commands\ProjectsGitConnectionsRepositoriesCommand;
+use Vented\Commands\ProjectsGitRepositoriesHostKeyTrustCommand;
 use Vented\Commands\ProjectsIndexCommand;
 use Vented\Commands\ProjectsMembersDestroyCommand;
 use Vented\Commands\ProjectsMembersIndexCommand;
@@ -1388,6 +1391,17 @@ final class OperationRegistry
             'destructive' => false,
             'binary' => false,
         ],
+        'projects.builds.output.index' => [
+            'operationId' => 'projects.builds.output.index',
+            'resource' => 'buildOutput',
+            'action' => 'list',
+            'commandName' => 'vented:build-output:list',
+            'commandClass' => ProjectsBuildsOutputIndexCommand::class,
+            'pathParameters' => ['project', 'environment', 'build'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
         'projects.deploys.index' => [
             'operationId' => 'projects.deploys.index',
             'resource' => 'deploys',
@@ -1406,6 +1420,17 @@ final class OperationRegistry
             'commandName' => 'vented:deploys:create',
             'commandClass' => ProjectsDeploysStoreCommand::class,
             'pathParameters' => ['project', 'environment'],
+            'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.deploys.update' => [
+            'operationId' => 'projects.deploys.update',
+            'resource' => 'deploys',
+            'action' => 'cancel',
+            'commandName' => 'vented:deploys:cancel',
+            'commandClass' => ProjectsDeploysUpdateCommand::class,
+            'pathParameters' => ['project', 'environment', 'deploy'],
             'hasBody' => true,
             'destructive' => false,
             'binary' => false,
@@ -1780,6 +1805,17 @@ final class OperationRegistry
             'commandName' => 'vented:git-connection-repositories:list',
             'commandClass' => ProjectsGitConnectionsRepositoriesCommand::class,
             'pathParameters' => ['project', 'gitConnection'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.git-repositories.host-key.trust' => [
+            'operationId' => 'projects.git-repositories.host-key.trust',
+            'resource' => 'gitRepositoryHostKey',
+            'action' => 'trust',
+            'commandName' => 'vented:git-repository-host-key:trust',
+            'commandClass' => ProjectsGitRepositoriesHostKeyTrustCommand::class,
+            'pathParameters' => ['project', 'gitRepository'],
             'hasBody' => false,
             'destructive' => false,
             'binary' => false,

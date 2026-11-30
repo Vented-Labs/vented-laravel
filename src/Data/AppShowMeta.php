@@ -12,6 +12,7 @@ final readonly class AppShowMeta
         public string $location_id,
         public ?string $location_name,
         public Monitoring $monitoring,
+        public bool $waiting_for_code,
     ) {}
 
     /**
@@ -25,6 +26,7 @@ final readonly class AppShowMeta
             location_id: (string) $data['location_id'],
             location_name: $data['location_name'] === null ? null : (string) $data['location_name'],
             monitoring: Monitoring::fromArray(self::objectValue($data['monitoring'])),
+            waiting_for_code: (bool) $data['waiting_for_code'],
         );
     }
 
@@ -39,6 +41,7 @@ final readonly class AppShowMeta
         $data['location_id'] = $this->location_id;
         $data['location_name'] = $this->location_name === null ? null : $this->location_name;
         $data['monitoring'] = $this->monitoring->toArray();
+        $data['waiting_for_code'] = $this->waiting_for_code;
 
         return $data;
     }

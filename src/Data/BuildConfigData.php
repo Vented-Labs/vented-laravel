@@ -10,6 +10,7 @@ use Vented\Enums\DeployType;
 final readonly class BuildConfigData
 {
     /**
+     * @param  list<string>  $shared_paths
      * @param  array<string, mixed>  $trigger_type_labels
      * @param  list<DeployTriggerType>  $trigger_types
      */
@@ -31,6 +32,7 @@ final readonly class BuildConfigData
         public ?string $release_command,
         public string $repository,
         public string $root_directory,
+        public array $shared_paths,
         public ?BuildConfigStorage $storage,
         public array $trigger_type_labels,
         public array $trigger_types,
@@ -59,6 +61,7 @@ final readonly class BuildConfigData
             release_command: $data['release_command'] === null ? null : (string) $data['release_command'],
             repository: (string) $data['repository'],
             root_directory: (string) $data['root_directory'],
+            shared_paths: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['shared_paths'])),
             storage: $data['storage'] === null ? null : BuildConfigStorage::fromArray(self::objectValue($data['storage'])),
             trigger_type_labels: self::objectValue($data['trigger_type_labels']),
             trigger_types: array_map(static fn (mixed $value): DeployTriggerType => DeployTriggerType::from((string) $value), self::listValue($data['trigger_types'])),
@@ -88,6 +91,7 @@ final readonly class BuildConfigData
         $data['release_command'] = $this->release_command === null ? null : $this->release_command;
         $data['repository'] = $this->repository;
         $data['root_directory'] = $this->root_directory;
+        $data['shared_paths'] = $this->shared_paths;
         $data['storage'] = $this->storage === null ? null : $this->storage->toArray();
         $data['trigger_type_labels'] = $this->trigger_type_labels;
         $data['trigger_types'] = array_map(static fn (DeployTriggerType $value) => $value->value, $this->trigger_types);

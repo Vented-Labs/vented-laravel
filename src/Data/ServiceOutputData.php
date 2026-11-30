@@ -9,7 +9,7 @@ final readonly class ServiceOutputData
     public function __construct(
         public string $name,
         public bool $sensitive,
-        public string $value,
+        public ?string $value,
     ) {}
 
     /**
@@ -20,7 +20,7 @@ final readonly class ServiceOutputData
         return new self(
             name: (string) $data['name'],
             sensitive: (bool) $data['sensitive'],
-            value: (string) $data['value'],
+            value: $data['value'] === null ? null : (string) $data['value'],
         );
     }
 
@@ -32,7 +32,7 @@ final readonly class ServiceOutputData
         $data = [];
         $data['name'] = $this->name;
         $data['sensitive'] = $this->sensitive;
-        $data['value'] = $this->value;
+        $data['value'] = $this->value === null ? null : $this->value;
 
         return $data;
     }

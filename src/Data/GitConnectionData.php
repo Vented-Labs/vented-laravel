@@ -18,6 +18,8 @@ final readonly class GitConnectionData
         public GitConnectMode $connect_mode,
         public ?string $connected_by,
         public string $created_at,
+        public ?string $credential_expires_at,
+        public bool $expires_soon,
         public int $failing_hooks,
         public string $icon,
         public string $id,
@@ -25,6 +27,7 @@ final readonly class GitConnectionData
         public array $project_ids,
         public GitProvider $provider,
         public string $provider_label,
+        public ?string $repository_url,
         public StatusData $status,
     ) {}
 
@@ -39,6 +42,8 @@ final readonly class GitConnectionData
             connect_mode: GitConnectMode::from((string) $data['connect_mode']),
             connected_by: $data['connected_by'] === null ? null : (string) $data['connected_by'],
             created_at: (string) $data['created_at'],
+            credential_expires_at: $data['credential_expires_at'] === null ? null : (string) $data['credential_expires_at'],
+            expires_soon: (bool) $data['expires_soon'],
             failing_hooks: (int) $data['failing_hooks'],
             icon: (string) $data['icon'],
             id: (string) $data['id'],
@@ -46,6 +51,7 @@ final readonly class GitConnectionData
             project_ids: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['project_ids'])),
             provider: GitProvider::from((string) $data['provider']),
             provider_label: (string) $data['provider_label'],
+            repository_url: $data['repository_url'] === null ? null : (string) $data['repository_url'],
             status: StatusData::fromArray(self::objectValue($data['status'])),
         );
     }
@@ -61,6 +67,8 @@ final readonly class GitConnectionData
         $data['connect_mode'] = $this->connect_mode->value;
         $data['connected_by'] = $this->connected_by === null ? null : $this->connected_by;
         $data['created_at'] = $this->created_at;
+        $data['credential_expires_at'] = $this->credential_expires_at === null ? null : $this->credential_expires_at;
+        $data['expires_soon'] = $this->expires_soon;
         $data['failing_hooks'] = $this->failing_hooks;
         $data['icon'] = $this->icon;
         $data['id'] = $this->id;
@@ -68,6 +76,7 @@ final readonly class GitConnectionData
         $data['project_ids'] = $this->project_ids;
         $data['provider'] = $this->provider->value;
         $data['provider_label'] = $this->provider_label;
+        $data['repository_url'] = $this->repository_url === null ? null : $this->repository_url;
         $data['status'] = $this->status->toArray();
 
         return $data;

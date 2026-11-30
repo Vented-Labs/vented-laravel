@@ -37,6 +37,7 @@ use Vented\Resources\BuildConfigBuildsResource;
 use Vented\Resources\BuildConfigsResource;
 use Vented\Resources\BuildConfigTriggersResource;
 use Vented\Resources\BuildGroupsResource;
+use Vented\Resources\BuildOutputResource;
 use Vented\Resources\DeploysResource;
 use Vented\Resources\DevelopersResource;
 use Vented\Resources\DnsCertificateBindingsResource;
@@ -54,6 +55,7 @@ use Vented\Resources\GettingStartedResource;
 use Vented\Resources\GitConnectionBranchesResource;
 use Vented\Resources\GitConnectionRepositoriesResource;
 use Vented\Resources\GitConnectionsResource;
+use Vented\Resources\GitRepositoryHostKeyResource;
 use Vented\Resources\KbSearchResource;
 use Vented\Resources\MemberInvitationsResource;
 use Vented\Resources\MembersResource;
@@ -262,6 +264,11 @@ trait ResourceAccessors
         return new BuildGroupsResource($this);
     }
 
+    public function buildOutput(): BuildOutputResource
+    {
+        return new BuildOutputResource($this);
+    }
+
     public function deploys(): DeploysResource
     {
         return new DeploysResource($this);
@@ -345,6 +352,11 @@ trait ResourceAccessors
     public function gitConnections(): GitConnectionsResource
     {
         return new GitConnectionsResource($this);
+    }
+
+    public function gitRepositoryHostKey(): GitRepositoryHostKeyResource
+    {
+        return new GitRepositoryHostKeyResource($this);
     }
 
     public function kbSearch(): KbSearchResource

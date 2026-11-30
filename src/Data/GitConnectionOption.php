@@ -14,6 +14,8 @@ final readonly class GitConnectionOption
         public bool $lists_branches,
         public bool $lists_repositories,
         public string $provider,
+        public bool $receives_pushes,
+        public ?string $repository_url,
         public string $value,
     ) {}
 
@@ -30,6 +32,8 @@ final readonly class GitConnectionOption
             lists_branches: (bool) $data['lists_branches'],
             lists_repositories: (bool) $data['lists_repositories'],
             provider: (string) $data['provider'],
+            receives_pushes: (bool) $data['receives_pushes'],
+            repository_url: $data['repository_url'] === null ? null : (string) $data['repository_url'],
             value: (string) $data['value'],
         );
     }
@@ -47,6 +51,8 @@ final readonly class GitConnectionOption
         $data['lists_branches'] = $this->lists_branches;
         $data['lists_repositories'] = $this->lists_repositories;
         $data['provider'] = $this->provider;
+        $data['receives_pushes'] = $this->receives_pushes;
+        $data['repository_url'] = $this->repository_url === null ? null : $this->repository_url;
         $data['value'] = $this->value;
 
         return $data;

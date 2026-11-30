@@ -9,6 +9,9 @@ use Vented\OptionalValue;
 
 final readonly class UpdateBuildConfigData
 {
+    /**
+     * @param  list<string>|null|OptionalValue  $shared_paths
+     */
     public function __construct(
         public string|OptionalValue $branch = OptionalValue::Missing,
         public string|null|OptionalValue $build_command = OptionalValue::Missing,
@@ -25,6 +28,7 @@ final readonly class UpdateBuildConfigData
         public string|null|OptionalValue $repository = OptionalValue::Missing,
         public string|null|OptionalValue $repository_id = OptionalValue::Missing,
         public string|null|OptionalValue $root_directory = OptionalValue::Missing,
+        public array|null|OptionalValue $shared_paths = OptionalValue::Missing,
         public string|OptionalValue $storage_id = OptionalValue::Missing,
     ) {}
 
@@ -49,6 +53,7 @@ final readonly class UpdateBuildConfigData
             repository: array_key_exists('repository', $data) ? $data['repository'] === null ? null : (string) $data['repository'] : OptionalValue::Missing,
             repository_id: array_key_exists('repository_id', $data) ? $data['repository_id'] === null ? null : (string) $data['repository_id'] : OptionalValue::Missing,
             root_directory: array_key_exists('root_directory', $data) ? $data['root_directory'] === null ? null : (string) $data['root_directory'] : OptionalValue::Missing,
+            shared_paths: array_key_exists('shared_paths', $data) ? $data['shared_paths'] === null ? null : array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['shared_paths'])) : OptionalValue::Missing,
             storage_id: array_key_exists('storage_id', $data) ? (string) $data['storage_id'] : OptionalValue::Missing,
         );
     }
@@ -104,10 +109,25 @@ final readonly class UpdateBuildConfigData
         if ($this->root_directory !== OptionalValue::Missing) {
             $data['root_directory'] = $this->root_directory === null ? null : $this->root_directory;
         }
+        if ($this->shared_paths !== OptionalValue::Missing) {
+            $data['shared_paths'] = $this->shared_paths === null ? null : $this->shared_paths;
+        }
         if ($this->storage_id !== OptionalValue::Missing) {
             $data['storage_id'] = $this->storage_id;
         }
 
         return $data;
+    }
+
+    /**
+     * @return list<mixed>
+     */
+    private static function listValue(mixed $value): array
+    {
+        if (! is_array($value)) {
+            throw new \InvalidArgumentException('Expected an array value.');
+        }
+
+        return array_values($value);
     }
 }

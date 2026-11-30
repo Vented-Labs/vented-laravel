@@ -25,7 +25,7 @@ final readonly class TunnelAgentSetupData
         public string $protocol,
         public string $server_name,
         public ?string $setup_revision,
-        public string $token,
+        public string $token_ref,
     ) {}
 
     /**
@@ -47,7 +47,7 @@ final readonly class TunnelAgentSetupData
             protocol: (string) $data['protocol'],
             server_name: (string) $data['server_name'],
             setup_revision: $data['setup_revision'] === null ? null : (string) $data['setup_revision'],
-            token: (string) $data['token'],
+            token_ref: (string) $data['token_ref'],
         );
     }
 
@@ -70,7 +70,7 @@ final readonly class TunnelAgentSetupData
         $data['protocol'] = $this->protocol;
         $data['server_name'] = $this->server_name;
         $data['setup_revision'] = $this->setup_revision === null ? null : $this->setup_revision;
-        $data['token'] = $this->token;
+        $data['token_ref'] = $this->token_ref;
 
         return $data;
     }

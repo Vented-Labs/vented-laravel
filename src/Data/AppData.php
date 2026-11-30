@@ -16,6 +16,7 @@ final readonly class AppData
     public function __construct(
         public AppActions $actions,
         public array $block_storage_attachments,
+        public StatusData $configuration_state,
         public string $created_at,
         public ?AppDesiredStatus $desired_status,
         public array $domains,
@@ -40,6 +41,7 @@ final readonly class AppData
         return new self(
             actions: AppActions::fromArray(self::objectValue($data['actions'])),
             block_storage_attachments: array_map(static fn (mixed $value): AppBlockStorageAttachmentData => AppBlockStorageAttachmentData::fromArray(self::objectValue($value)), self::listValue($data['block_storage_attachments'])),
+            configuration_state: StatusData::fromArray(self::objectValue($data['configuration_state'])),
             created_at: (string) $data['created_at'],
             desired_status: $data['desired_status'] === null ? null : AppDesiredStatus::from((string) $data['desired_status']),
             domains: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['domains'])),
@@ -65,6 +67,7 @@ final readonly class AppData
         $data = [];
         $data['actions'] = $this->actions->toArray();
         $data['block_storage_attachments'] = array_map(static fn (AppBlockStorageAttachmentData $value) => $value->toArray(), $this->block_storage_attachments);
+        $data['configuration_state'] = $this->configuration_state->toArray();
         $data['created_at'] = $this->created_at;
         $data['desired_status'] = $this->desired_status === null ? null : $this->desired_status->value;
         $data['domains'] = $this->domains;

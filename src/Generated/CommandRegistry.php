@@ -110,8 +110,10 @@ use Vented\Commands\ProjectsBuildConfigsUpdateCommand;
 use Vented\Commands\ProjectsBuildGroupsDestroyCommand;
 use Vented\Commands\ProjectsBuildGroupsStoreCommand;
 use Vented\Commands\ProjectsBuildGroupsUpdateCommand;
+use Vented\Commands\ProjectsBuildsOutputIndexCommand;
 use Vented\Commands\ProjectsDeploysIndexCommand;
 use Vented\Commands\ProjectsDeploysStoreCommand;
+use Vented\Commands\ProjectsDeploysUpdateCommand;
 use Vented\Commands\ProjectsDestroyCommand;
 use Vented\Commands\ProjectsDevelopersIndexCommand;
 use Vented\Commands\ProjectsDnsCertificatesBindingsDestroyCommand;
@@ -146,6 +148,7 @@ use Vented\Commands\ProjectsEmailDomainsStoreCommand;
 use Vented\Commands\ProjectsGitConnectionsBranchesCommand;
 use Vented\Commands\ProjectsGitConnectionsFrameworkCommand;
 use Vented\Commands\ProjectsGitConnectionsRepositoriesCommand;
+use Vented\Commands\ProjectsGitRepositoriesHostKeyTrustCommand;
 use Vented\Commands\ProjectsIndexCommand;
 use Vented\Commands\ProjectsMembersDestroyCommand;
 use Vented\Commands\ProjectsMembersIndexCommand;
@@ -338,8 +341,10 @@ final class CommandRegistry
         ProjectsBuildGroupsDestroyCommand::class,
         ProjectsBuildGroupsStoreCommand::class,
         ProjectsBuildGroupsUpdateCommand::class,
+        ProjectsBuildsOutputIndexCommand::class,
         ProjectsDeploysIndexCommand::class,
         ProjectsDeploysStoreCommand::class,
+        ProjectsDeploysUpdateCommand::class,
         ProjectsDestroyCommand::class,
         ProjectsDevelopersIndexCommand::class,
         ProjectsDnsCertificatesBindingsDestroyCommand::class,
@@ -374,6 +379,7 @@ final class CommandRegistry
         ProjectsGitConnectionsBranchesCommand::class,
         ProjectsGitConnectionsFrameworkCommand::class,
         ProjectsGitConnectionsRepositoriesCommand::class,
+        ProjectsGitRepositoriesHostKeyTrustCommand::class,
         ProjectsIndexCommand::class,
         ProjectsMembersDestroyCommand::class,
         ProjectsMembersIndexCommand::class,

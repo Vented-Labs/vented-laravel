@@ -8,6 +8,9 @@ use Vented\Enums\DeployType;
 
 final readonly class StoreBuildConfigData
 {
+    /**
+     * @param  list<string>|null  $shared_paths
+     */
     public function __construct(
         public string $branch,
         public ?string $build_command,
@@ -24,6 +27,7 @@ final readonly class StoreBuildConfigData
         public ?string $repository,
         public ?string $repository_id,
         public ?string $root_directory,
+        public ?array $shared_paths,
         public string $storage_id,
     ) {}
 
@@ -48,6 +52,7 @@ final readonly class StoreBuildConfigData
             repository: $data['repository'] === null ? null : (string) $data['repository'],
             repository_id: $data['repository_id'] === null ? null : (string) $data['repository_id'],
             root_directory: $data['root_directory'] === null ? null : (string) $data['root_directory'],
+            shared_paths: $data['shared_paths'] === null ? null : array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['shared_paths'])),
             storage_id: (string) $data['storage_id'],
         );
     }
@@ -73,8 +78,21 @@ final readonly class StoreBuildConfigData
         $data['repository'] = $this->repository === null ? null : $this->repository;
         $data['repository_id'] = $this->repository_id === null ? null : $this->repository_id;
         $data['root_directory'] = $this->root_directory === null ? null : $this->root_directory;
+        $data['shared_paths'] = $this->shared_paths === null ? null : $this->shared_paths;
         $data['storage_id'] = $this->storage_id;
 
         return $data;
+    }
+
+    /**
+     * @return list<mixed>
+     */
+    private static function listValue(mixed $value): array
+    {
+        if (! is_array($value)) {
+            throw new \InvalidArgumentException('Expected an array value.');
+        }
+
+        return array_values($value);
     }
 }

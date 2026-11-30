@@ -10,4 +10,5 @@ enum DeployTriggerType: string
     case Webhook = 'webhook';
     case GitPush = 'git_push';
     case Scheduled = 'scheduled';
+    case Rollback = 'rollback';
 }
