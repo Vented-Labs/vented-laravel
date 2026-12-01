@@ -2,6 +2,10 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.73.0 - 2026-11-30
+
+- `AppShowMeta` gains the app overview: `health` (a status) with `health_reason` and `health_history` (`AppHealthPointData`), `live_deploy` and `recent_deploys`, `activity` (`AppActivityData`) with `activity_available`, `bindings`, `cron_jobs` (`CronJobData`, with `CronJobCommandType` and `RuntimeRef`) and `next_cron` (`AppNextCronData`).
+
 ## 0.72.0 - 2026-11-30
 
 - `AppData` gains `configuration_state`, a status saying whether the app runs its current secrets, variables and settings or needs a restart to pick up a change.
