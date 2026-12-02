@@ -7,6 +7,7 @@ namespace Vented\Data;
 final readonly class ServiceBackupsMetaService
 {
     public function __construct(
+        public ?string $id,
         public string $name,
         public string $type,
     ) {}
@@ -17,6 +18,7 @@ final readonly class ServiceBackupsMetaService
     public static function fromArray(array $data): self
     {
         return new self(
+            id: $data['id'] === null ? null : (string) $data['id'],
             name: (string) $data['name'],
             type: (string) $data['type'],
         );
@@ -28,6 +30,7 @@ final readonly class ServiceBackupsMetaService
     public function toArray(): array
     {
         $data = [];
+        $data['id'] = $this->id === null ? null : $this->id;
         $data['name'] = $this->name;
         $data['type'] = $this->type;
 

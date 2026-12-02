@@ -10,6 +10,7 @@ use Vented\Data\BindPaymentMethodData;
 use Vented\Data\CancelSubscriptionData;
 use Vented\Data\CommitQuoteData;
 use Vented\Data\CreateQuoteData;
+use Vented\Data\RestoreServiceData;
 use Vented\Data\StoreApiTokenData;
 use Vented\Data\StoreAppBindingData;
 use Vented\Data\StoreAppData;
@@ -973,6 +974,13 @@ final class GeneratedCommandDispatcher
                 project: self::stringPath($path, 'project'),
                 environment: self::stringPath($path, 'environment'),
                 service: self::stringPath($path, 'service'),
+                query: $query,
+            ),
+            'projects.services.restore' => $client->services()->restore(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                service: self::stringPath($path, 'service'),
+                data: RestoreServiceData::fromArray($data),
                 query: $query,
             ),
             'projects.services.show' => $client->services()->find(

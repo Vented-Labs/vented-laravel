@@ -175,6 +175,7 @@ use Vented\Commands\ProjectsServicesConfigurationCommand;
 use Vented\Commands\ProjectsServicesDestroyCommand;
 use Vented\Commands\ProjectsServicesIndexCommand;
 use Vented\Commands\ProjectsServicesOutputsCommand;
+use Vented\Commands\ProjectsServicesRestoreCommand;
 use Vented\Commands\ProjectsServicesShowCommand;
 use Vented\Commands\ProjectsServicesStoreCommand;
 use Vented\Commands\ProjectsServicesUpdateCommand;
@@ -2103,6 +2104,17 @@ final class OperationRegistry
             'commandClass' => ProjectsServicesOutputsCommand::class,
             'pathParameters' => ['project', 'environment', 'service'],
             'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.services.restore' => [
+            'operationId' => 'projects.services.restore',
+            'resource' => 'services',
+            'action' => 'restore',
+            'commandName' => 'vented:services:restore',
+            'commandClass' => ProjectsServicesRestoreCommand::class,
+            'pathParameters' => ['project', 'environment', 'service'],
+            'hasBody' => true,
             'destructive' => false,
             'binary' => false,
         ],

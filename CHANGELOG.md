@@ -2,6 +2,10 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.76.0 - 2026-12-02
+
+- New `projects:services:restore` command, `ServicesResource::restore()` and `RestoreServiceData` to restore a service from one of the backups it keeps. New `ServiceBackupData`; `ServiceBackupsMeta` gains `keeps_backups`, `restore_points` and `can_restore`, and its `service` gains `id`. `ServiceShowMeta` gains `usage`, the service's own level of each meter it is capped on per resource, such as a database's size.
+
 ## 0.75.0 - 2026-12-02
 
 - `GettingStartedData` gains `launch` (`GettingStartedLaunchData`): the first running app, its page and domain, and the steps to set up next. `GettingStartedStepData` gains `status`, set while a step is under way or has failed.

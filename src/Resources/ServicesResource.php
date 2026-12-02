@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Vented\Resources;
 
+use Vented\Data\RestoreServiceData;
 use Vented\Data\ServiceData;
 use Vented\Data\ServiceOutputsData;
 use Vented\Data\StoreServiceData;
@@ -122,6 +123,29 @@ final readonly class ServicesResource
             ->withQuery($query);
 
         return $operation->resource(static fn (array $resource): ServiceOutputsData => ServiceOutputsData::fromArray(self::attributes($resource, true)));
+    }
+
+    /**
+     * Restore a service from a backup
+     *
+     * Operation: projects.services.restore
+     *
+     * @param  array<string, mixed>  $query
+     * @return ResourceResult<ServiceData>
+     */
+    public function restore(string $project, string $environment, string $service, RestoreServiceData $data, array $query = []): ResourceResult
+    {
+        $operation = $this->client->operation('POST', '/projects/{project}/{environment}/services/{service}/restore')
+            ->withPathParameters(['project' => $project, 'environment' => $environment, 'service' => $service])
+            ->withBody([
+                'data' => [
+                    'type' => 'services',
+                    'attributes' => $data->toArray(),
+                ],
+            ])
+            ->withQuery($query);
+
+        return $operation->resource(static fn (array $resource): ServiceData => ServiceData::fromArray(self::attributes($resource, true)));
     }
 
     /**

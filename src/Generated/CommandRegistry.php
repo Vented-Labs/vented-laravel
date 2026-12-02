@@ -175,6 +175,7 @@ use Vented\Commands\ProjectsServicesConfigurationCommand;
 use Vented\Commands\ProjectsServicesDestroyCommand;
 use Vented\Commands\ProjectsServicesIndexCommand;
 use Vented\Commands\ProjectsServicesOutputsCommand;
+use Vented\Commands\ProjectsServicesRestoreCommand;
 use Vented\Commands\ProjectsServicesShowCommand;
 use Vented\Commands\ProjectsServicesStoreCommand;
 use Vented\Commands\ProjectsServicesUpdateCommand;
@@ -406,6 +407,7 @@ final class CommandRegistry
         ProjectsServicesDestroyCommand::class,
         ProjectsServicesIndexCommand::class,
         ProjectsServicesOutputsCommand::class,
+        ProjectsServicesRestoreCommand::class,
         ProjectsServicesShowCommand::class,
         ProjectsServicesStoreCommand::class,
         ProjectsServicesUpdateCommand::class,
