@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Vented\Data;
 
+use Vented\Enums\OnboardingStart;
+
 final readonly class GettingStartedData
 {
     /**
@@ -13,6 +15,7 @@ final readonly class GettingStartedData
         public ?string $experience,
         public ?string $goal,
         public ?string $project_name,
+        public ?OnboardingStart $start,
         public array $steps,
     ) {}
 
@@ -25,6 +28,7 @@ final readonly class GettingStartedData
             experience: $data['experience'] === null ? null : (string) $data['experience'],
             goal: $data['goal'] === null ? null : (string) $data['goal'],
             project_name: $data['project_name'] === null ? null : (string) $data['project_name'],
+            start: $data['start'] === null ? null : OnboardingStart::from((string) $data['start']),
             steps: array_map(static fn (mixed $value): GettingStartedStepData => GettingStartedStepData::fromArray(self::objectValue($value)), self::listValue($data['steps'])),
         );
     }
@@ -38,6 +42,7 @@ final readonly class GettingStartedData
         $data['experience'] = $this->experience === null ? null : $this->experience;
         $data['goal'] = $this->goal === null ? null : $this->goal;
         $data['project_name'] = $this->project_name === null ? null : $this->project_name;
+        $data['start'] = $this->start === null ? null : $this->start->value;
         $data['steps'] = array_map(static fn (GettingStartedStepData $value) => $value->toArray(), $this->steps);
 
         return $data;

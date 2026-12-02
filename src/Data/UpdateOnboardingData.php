@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace Vented\Data;
 
+use Vented\Enums\OnboardingStart;
+use Vented\OptionalValue;
+
 final readonly class UpdateOnboardingData
 {
     public function __construct(
-        public string $experience,
-        public string $goal,
+        public string|OptionalValue $experience = OptionalValue::Missing,
+        public string|OptionalValue $goal = OptionalValue::Missing,
+        public OnboardingStart|OptionalValue $start = OptionalValue::Missing,
     ) {}
 
     /**
@@ -17,8 +21,9 @@ final readonly class UpdateOnboardingData
     public static function fromArray(array $data): self
     {
         return new self(
-            experience: (string) $data['experience'],
-            goal: (string) $data['goal'],
+            experience: array_key_exists('experience', $data) ? (string) $data['experience'] : OptionalValue::Missing,
+            goal: array_key_exists('goal', $data) ? (string) $data['goal'] : OptionalValue::Missing,
+            start: array_key_exists('start', $data) ? OnboardingStart::from((string) $data['start']) : OptionalValue::Missing,
         );
     }
 
@@ -28,8 +33,15 @@ final readonly class UpdateOnboardingData
     public function toArray(): array
     {
         $data = [];
-        $data['experience'] = $this->experience;
-        $data['goal'] = $this->goal;
+        if ($this->experience !== OptionalValue::Missing) {
+            $data['experience'] = $this->experience;
+        }
+        if ($this->goal !== OptionalValue::Missing) {
+            $data['goal'] = $this->goal;
+        }
+        if ($this->start !== OptionalValue::Missing) {
+            $data['start'] = $this->start->value;
+        }
 
         return $data;
     }

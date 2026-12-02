@@ -2,6 +2,10 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.74.0 - 2026-12-01
+
+- `UpdateOnboardingData` gains `start`, the first-run door (`OnboardingStart`: `fresh`, `move`, `code`, `agent`, `custom`, `api`). Sending it fills `experience` and `goal`, which become optional. `GettingStartedData` returns the saved `start`.
+
 ## 0.73.0 - 2026-11-30
 
 - `AppShowMeta` gains the app overview: `health` (a status) with `health_reason` and `health_history` (`AppHealthPointData`), `live_deploy` and `recent_deploys`, `activity` (`AppActivityData`) with `activity_available`, `bindings`, `cron_jobs` (`CronJobData`, with `CronJobCommandType` and `RuntimeRef`) and `next_cron` (`AppNextCronData`).
