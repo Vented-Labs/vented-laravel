@@ -2,6 +2,10 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.75.0 - 2026-12-02
+
+- `GettingStartedData` gains `launch` (`GettingStartedLaunchData`): the first running app, its page and domain, and the steps to set up next. `GettingStartedStepData` gains `status`, set while a step is under way or has failed.
+
 ## 0.74.0 - 2026-12-01
 
 - `UpdateOnboardingData` gains `start`, the first-run door (`OnboardingStart`: `fresh`, `move`, `code`, `agent`, `custom`, `api`). Sending it fills `experience` and `goal`, which become optional. `GettingStartedData` returns the saved `start`.
