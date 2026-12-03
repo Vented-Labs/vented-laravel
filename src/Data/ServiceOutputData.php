@@ -10,6 +10,7 @@ final readonly class ServiceOutputData
         public string $name,
         public bool $sensitive,
         public ?string $value,
+        public ?string $variable,
     ) {}
 
     /**
@@ -21,6 +22,7 @@ final readonly class ServiceOutputData
             name: (string) $data['name'],
             sensitive: (bool) $data['sensitive'],
             value: $data['value'] === null ? null : (string) $data['value'],
+            variable: $data['variable'] === null ? null : (string) $data['variable'],
         );
     }
 
@@ -33,6 +35,7 @@ final readonly class ServiceOutputData
         $data['name'] = $this->name;
         $data['sensitive'] = $this->sensitive;
         $data['value'] = $this->value === null ? null : $this->value;
+        $data['variable'] = $this->variable === null ? null : $this->variable;
 
         return $data;
     }

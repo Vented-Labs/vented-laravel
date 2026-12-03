@@ -12,6 +12,7 @@ final readonly class ServiceBackupsMeta
     public function __construct(
         public bool $can_restore,
         public bool $keeps_backups,
+        public ?ServiceBackupPolicy $policy,
         public ?array $restore_points,
         public ServiceBackupsMetaService $service,
     ) {}
@@ -24,6 +25,7 @@ final readonly class ServiceBackupsMeta
         return new self(
             can_restore: (bool) $data['can_restore'],
             keeps_backups: (bool) $data['keeps_backups'],
+            policy: $data['policy'] === null ? null : ServiceBackupPolicy::fromArray(self::objectValue($data['policy'])),
             restore_points: $data['restore_points'] === null ? null : array_map(static fn (mixed $value): ServiceBackupData => ServiceBackupData::fromArray(self::objectValue($value)), self::listValue($data['restore_points'])),
             service: ServiceBackupsMetaService::fromArray(self::objectValue($data['service'])),
         );
@@ -37,6 +39,7 @@ final readonly class ServiceBackupsMeta
         $data = [];
         $data['can_restore'] = $this->can_restore;
         $data['keeps_backups'] = $this->keeps_backups;
+        $data['policy'] = $this->policy === null ? null : $this->policy->toArray();
         $data['restore_points'] = $this->restore_points === null ? null : array_map(static fn (ServiceBackupData $value) => $value->toArray(), $this->restore_points);
         $data['service'] = $this->service->toArray();
 

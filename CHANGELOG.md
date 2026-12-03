@@ -2,6 +2,10 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.78.0 - 2026-12-03
+
+- `BindingData` gains `credentials_scope` (new `CredentialsScope` enum) and `refusals` (new `BindingRefusalsData`): where a binding's credentials work, and how often they were refused from anywhere else. `BindingsViewer` gains `credentials_scope` and `BindingsIndexMeta` gains `can_update`. `ServiceMeterUsageData` gains `state`, `ServiceOutputData` gains `variable`, `ServiceShowMeta` gains `credentials_scope` and `backups`, and `ServiceBackupsMeta` gains `policy` (new `ServiceBackupPolicy`).
+
 ## 0.77.0 - 2026-12-02
 
 - `ProjectBillingData` gains `beta_plan`, the plan a project runs on through beta access with no subscription behind it.

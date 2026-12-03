@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace Vented\Data;
 
 use Vented\Enums\BindableType;
+use Vented\Enums\CredentialsScope;
 
 final readonly class BindingsViewer
 {
     public function __construct(
         public bool $bucket,
+        public ?CredentialsScope $credentials_scope,
         public bool $email,
         public ?string $icon,
         public string $id,
@@ -25,6 +27,7 @@ final readonly class BindingsViewer
     {
         return new self(
             bucket: (bool) $data['bucket'],
+            credentials_scope: $data['credentials_scope'] === null ? null : CredentialsScope::from((string) $data['credentials_scope']),
             email: (bool) $data['email'],
             icon: $data['icon'] === null ? null : (string) $data['icon'],
             id: (string) $data['id'],
@@ -41,6 +44,7 @@ final readonly class BindingsViewer
     {
         $data = [];
         $data['bucket'] = $this->bucket;
+        $data['credentials_scope'] = $this->credentials_scope === null ? null : $this->credentials_scope->value;
         $data['email'] = $this->email;
         $data['icon'] = $this->icon === null ? null : $this->icon;
         $data['id'] = $this->id;

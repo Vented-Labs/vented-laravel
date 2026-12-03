@@ -7,6 +7,7 @@ namespace Vented\Data;
 final readonly class BindingsIndexMeta
 {
     public function __construct(
+        public bool $can_update,
         public BindingsIndexMetaFormOptions $form_options,
         public BindingsViewer $viewer,
     ) {}
@@ -17,6 +18,7 @@ final readonly class BindingsIndexMeta
     public static function fromArray(array $data): self
     {
         return new self(
+            can_update: (bool) $data['can_update'],
             form_options: BindingsIndexMetaFormOptions::fromArray(self::objectValue($data['form_options'])),
             viewer: BindingsViewer::fromArray(self::objectValue($data['viewer'])),
         );
@@ -28,6 +30,7 @@ final readonly class BindingsIndexMeta
     public function toArray(): array
     {
         $data = [];
+        $data['can_update'] = $this->can_update;
         $data['form_options'] = $this->form_options->toArray();
         $data['viewer'] = $this->viewer->toArray();
 
