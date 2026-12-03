@@ -2,6 +2,10 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.77.0 - 2026-12-02
+
+- `ProjectBillingData` gains `beta_plan`, the plan a project runs on through beta access with no subscription behind it.
+
 ## 0.76.0 - 2026-12-02
 
 - New `projects:services:restore` command, `ServicesResource::restore()` and `RestoreServiceData` to restore a service from one of the backups it keeps. New `ServiceBackupData`; `ServiceBackupsMeta` gains `keeps_backups`, `restore_points` and `can_restore`, and its `service` gains `id`. `ServiceShowMeta` gains `usage`, the service's own level of each meter it is capped on per resource, such as a database's size.

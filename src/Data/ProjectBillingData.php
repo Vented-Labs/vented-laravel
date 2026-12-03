@@ -15,6 +15,7 @@ final readonly class ProjectBillingData
     public function __construct(
         public ?AccountCreditData $account_credit,
         public BillingBandwidthData $bandwidth,
+        public ?string $beta_plan,
         public bool $cancel_at_period_end,
         public string $cancellations_url,
         public string $changes_url,
@@ -59,6 +60,7 @@ final readonly class ProjectBillingData
         return new self(
             account_credit: $data['account_credit'] === null ? null : AccountCreditData::fromArray(self::objectValue($data['account_credit'])),
             bandwidth: BillingBandwidthData::fromArray(self::objectValue($data['bandwidth'])),
+            beta_plan: $data['beta_plan'] === null ? null : (string) $data['beta_plan'],
             cancel_at_period_end: (bool) $data['cancel_at_period_end'],
             cancellations_url: (string) $data['cancellations_url'],
             changes_url: (string) $data['changes_url'],
@@ -104,6 +106,7 @@ final readonly class ProjectBillingData
         $data = [];
         $data['account_credit'] = $this->account_credit === null ? null : $this->account_credit->toArray();
         $data['bandwidth'] = $this->bandwidth->toArray();
+        $data['beta_plan'] = $this->beta_plan === null ? null : $this->beta_plan;
         $data['cancel_at_period_end'] = $this->cancel_at_period_end;
         $data['cancellations_url'] = $this->cancellations_url;
         $data['changes_url'] = $this->changes_url;
