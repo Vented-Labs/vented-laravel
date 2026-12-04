@@ -10,6 +10,7 @@ final readonly class AppTerminalMeta
         public bool $can_execute,
         public ?TerminalExecutionContext $execution_context,
         public ?string $reason,
+        public ?AppTerminalSsh $ssh,
         public bool $supported,
     ) {}
 
@@ -22,6 +23,7 @@ final readonly class AppTerminalMeta
             can_execute: (bool) $data['can_execute'],
             execution_context: $data['execution_context'] === null ? null : TerminalExecutionContext::fromArray(self::objectValue($data['execution_context'])),
             reason: $data['reason'] === null ? null : (string) $data['reason'],
+            ssh: $data['ssh'] === null ? null : AppTerminalSsh::fromArray(self::objectValue($data['ssh'])),
             supported: (bool) $data['supported'],
         );
     }
@@ -35,6 +37,7 @@ final readonly class AppTerminalMeta
         $data['can_execute'] = $this->can_execute;
         $data['execution_context'] = $this->execution_context === null ? null : $this->execution_context->toArray();
         $data['reason'] = $this->reason === null ? null : $this->reason;
+        $data['ssh'] = $this->ssh === null ? null : $this->ssh->toArray();
         $data['supported'] = $this->supported;
 
         return $data;

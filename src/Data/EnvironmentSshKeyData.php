@@ -16,7 +16,8 @@ final readonly class EnvironmentSshKeyData
         public UserRef $owner,
         public string $project_id,
         public string $ssh_key_id,
-        public string $status,
+        public StatusData $status,
+        public ?string $status_error,
     ) {}
 
     /**
@@ -34,7 +35,8 @@ final readonly class EnvironmentSshKeyData
             owner: UserRef::fromArray(self::objectValue($data['owner'])),
             project_id: (string) $data['project_id'],
             ssh_key_id: (string) $data['ssh_key_id'],
-            status: (string) $data['status'],
+            status: StatusData::fromArray(self::objectValue($data['status'])),
+            status_error: $data['status_error'] === null ? null : (string) $data['status_error'],
         );
     }
 
@@ -53,7 +55,8 @@ final readonly class EnvironmentSshKeyData
         $data['owner'] = $this->owner->toArray();
         $data['project_id'] = $this->project_id;
         $data['ssh_key_id'] = $this->ssh_key_id;
-        $data['status'] = $this->status;
+        $data['status'] = $this->status->toArray();
+        $data['status_error'] = $this->status_error === null ? null : $this->status_error;
 
         return $data;
     }

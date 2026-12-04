@@ -8,6 +8,7 @@ final readonly class SshKeyData
 {
     public function __construct(
         public string $created_at,
+        public ?string $fingerprint,
         public string $id,
         public string $key_type,
         public string $masked_public_key,
@@ -23,6 +24,7 @@ final readonly class SshKeyData
     {
         return new self(
             created_at: (string) $data['created_at'],
+            fingerprint: $data['fingerprint'] === null ? null : (string) $data['fingerprint'],
             id: (string) $data['id'],
             key_type: (string) $data['key_type'],
             masked_public_key: (string) $data['masked_public_key'],
@@ -39,6 +41,7 @@ final readonly class SshKeyData
     {
         $data = [];
         $data['created_at'] = $this->created_at;
+        $data['fingerprint'] = $this->fingerprint === null ? null : $this->fingerprint;
         $data['id'] = $this->id;
         $data['key_type'] = $this->key_type;
         $data['masked_public_key'] = $this->masked_public_key;

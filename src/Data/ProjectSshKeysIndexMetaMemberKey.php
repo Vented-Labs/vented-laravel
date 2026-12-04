@@ -7,6 +7,8 @@ namespace Vented\Data;
 final readonly class ProjectSshKeysIndexMetaMemberKey
 {
     public function __construct(
+        public ?string $fingerprint,
+        public bool $grantable,
         public bool $has_access,
         public string $id,
         public bool $is_own,
@@ -20,6 +22,8 @@ final readonly class ProjectSshKeysIndexMetaMemberKey
     public static function fromArray(array $data): self
     {
         return new self(
+            fingerprint: $data['fingerprint'] === null ? null : (string) $data['fingerprint'],
+            grantable: (bool) $data['grantable'],
             has_access: (bool) $data['has_access'],
             id: (string) $data['id'],
             is_own: (bool) $data['is_own'],
@@ -34,6 +38,8 @@ final readonly class ProjectSshKeysIndexMetaMemberKey
     public function toArray(): array
     {
         $data = [];
+        $data['fingerprint'] = $this->fingerprint === null ? null : $this->fingerprint;
+        $data['grantable'] = $this->grantable;
         $data['has_access'] = $this->has_access;
         $data['id'] = $this->id;
         $data['is_own'] = $this->is_own;

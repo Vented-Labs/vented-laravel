@@ -2,6 +2,10 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.79.0 - 2026-12-03
+
+- `AppTerminalMeta` gains `ssh` (new `AppTerminalSsh`, with `AppTerminalSshHostKey` and `AppTerminalSshKey`): the SSH host, port and username for an app, the host keys to expect and the caller's keys that reach it. `SshKeyData` gains `fingerprint`, and `ProjectSshKeysIndexMetaMemberKey` gains `fingerprint` and `grantable`. **Breaking:** `EnvironmentSshKeyData::$status` is now a `StatusData` instead of a string, with the failure text in the new `status_error`.
+
 ## 0.78.0 - 2026-12-03
 
 - `BindingData` gains `credentials_scope` (new `CredentialsScope` enum) and `refusals` (new `BindingRefusalsData`): where a binding's credentials work, and how often they were refused from anywhere else. `BindingsViewer` gains `credentials_scope` and `BindingsIndexMeta` gains `can_update`. `ServiceMeterUsageData` gains `state`, `ServiceOutputData` gains `variable`, `ServiceShowMeta` gains `credentials_scope` and `backups`, and `ServiceBackupsMeta` gains `policy` (new `ServiceBackupPolicy`).
