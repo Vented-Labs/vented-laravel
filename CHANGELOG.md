@@ -2,6 +2,10 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.80.0 - 2026-12-03
+
+- Free Vented Subdomains. `DnsZoneData` gains `type` (new `DomainType` enum: `custom`, `vented_subdomain`), `DnsZonesIndexMetaFormOptions` gains `types` (new `DnsZoneTypeOption`: each type's services, locked and unavailable services, parent domains and why the project can't add one now) and `AppBindingsForAppIndexMetaFormOptions` gains `auto_tls_zones`. `StoreZoneData` gains an optional `type`, `custom` when left out. New `vented:dns-subdomains:list` command, `Vented::dnsSubdomains()->list()` (pass `['label' => ...]` as the query) and `DnsSubdomainData` to check a name's availability under every parent.
+
 ## 0.79.0 - 2026-12-03
 
 - `AppTerminalMeta` gains `ssh` (new `AppTerminalSsh`, with `AppTerminalSshHostKey` and `AppTerminalSshKey`): the SSH host, port and username for an app, the host keys to expect and the caller's keys that reach it. `SshKeyData` gains `fingerprint`, and `ProjectSshKeysIndexMetaMemberKey` gains `fingerprint` and `grantable`. **Breaking:** `EnvironmentSshKeyData::$status` is now a `StatusData` instead of a string, with the failure text in the new `status_error`.

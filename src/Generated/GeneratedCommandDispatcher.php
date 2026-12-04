@@ -687,6 +687,10 @@ final class GeneratedCommandDispatcher
                 data: UpdateCertificateData::fromArray($data),
                 query: $query,
             ),
+            'projects.dns.subdomains.index' => $client->dnsSubdomains()->list(
+                project: self::stringPath($path, 'project'),
+                query: $query,
+            ),
             'projects.dns.zones.bindings.destroy' => $client->dnsZoneBindings()->delete(
                 project: self::stringPath($path, 'project'),
                 zone: self::stringPath($path, 'zone'),

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Vented\Data;
 
 use Vented\Enums\DomainService;
+use Vented\Enums\DomainType;
 
 final readonly class DnsZoneData
 {
@@ -20,6 +21,7 @@ final readonly class DnsZoneData
         public int $records_count,
         public array $services,
         public ?StatusData $status,
+        public DomainType $type,
         public bool $verified,
     ) {}
 
@@ -37,6 +39,7 @@ final readonly class DnsZoneData
             records_count: (int) $data['records_count'],
             services: array_map(static fn (mixed $value): DomainService => DomainService::from((string) $value), self::listValue($data['services'])),
             status: $data['status'] === null ? null : StatusData::fromArray(self::objectValue($data['status'])),
+            type: DomainType::from((string) $data['type']),
             verified: (bool) $data['verified'],
         );
     }
@@ -55,6 +58,7 @@ final readonly class DnsZoneData
         $data['records_count'] = $this->records_count;
         $data['services'] = array_map(static fn (DomainService $value) => $value->value, $this->services);
         $data['status'] = $this->status === null ? null : $this->status->toArray();
+        $data['type'] = $this->type->value;
         $data['verified'] = $this->verified;
 
         return $data;

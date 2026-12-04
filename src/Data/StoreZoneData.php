@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Vented\Data;
 
+use Vented\Enums\DomainType;
+use Vented\OptionalValue;
+
 final readonly class StoreZoneData
 {
     /**
@@ -12,6 +15,7 @@ final readonly class StoreZoneData
     public function __construct(
         public string $domain,
         public array $services,
+        public DomainType|OptionalValue $type = OptionalValue::Missing,
     ) {}
 
     /**
@@ -22,6 +26,7 @@ final readonly class StoreZoneData
         return new self(
             domain: (string) $data['domain'],
             services: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['services'])),
+            type: array_key_exists('type', $data) ? DomainType::from((string) $data['type']) : OptionalValue::Missing,
         );
     }
 
@@ -33,6 +38,9 @@ final readonly class StoreZoneData
         $data = [];
         $data['domain'] = $this->domain;
         $data['services'] = $this->services;
+        if ($this->type !== OptionalValue::Missing) {
+            $data['type'] = $this->type->value;
+        }
 
         return $data;
     }

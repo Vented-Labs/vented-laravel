@@ -123,6 +123,7 @@ use Vented\Commands\ProjectsDnsCertificatesIndexCommand;
 use Vented\Commands\ProjectsDnsCertificatesShowCommand;
 use Vented\Commands\ProjectsDnsCertificatesStoreCommand;
 use Vented\Commands\ProjectsDnsCertificatesUpdateCommand;
+use Vented\Commands\ProjectsDnsSubdomainsIndexCommand;
 use Vented\Commands\ProjectsDnsZonesBindingsDestroyCommand;
 use Vented\Commands\ProjectsDnsZonesBindingsIndexCommand;
 use Vented\Commands\ProjectsDnsZonesBindingsStoreCommand;
@@ -355,6 +356,7 @@ final class CommandRegistry
         ProjectsDnsCertificatesShowCommand::class,
         ProjectsDnsCertificatesStoreCommand::class,
         ProjectsDnsCertificatesUpdateCommand::class,
+        ProjectsDnsSubdomainsIndexCommand::class,
         ProjectsDnsZonesBindingsDestroyCommand::class,
         ProjectsDnsZonesBindingsIndexCommand::class,
         ProjectsDnsZonesBindingsStoreCommand::class,

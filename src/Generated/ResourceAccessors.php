@@ -42,6 +42,7 @@ use Vented\Resources\DeploysResource;
 use Vented\Resources\DevelopersResource;
 use Vented\Resources\DnsCertificateBindingsResource;
 use Vented\Resources\DnsCertificatesResource;
+use Vented\Resources\DnsSubdomainsResource;
 use Vented\Resources\DnsZoneBindingsResource;
 use Vented\Resources\DnsZoneBindingTlsResource;
 use Vented\Resources\DnsZoneRecordsResource;
@@ -287,6 +288,11 @@ trait ResourceAccessors
     public function dnsCertificates(): DnsCertificatesResource
     {
         return new DnsCertificatesResource($this);
+    }
+
+    public function dnsSubdomains(): DnsSubdomainsResource
+    {
+        return new DnsSubdomainsResource($this);
     }
 
     public function dnsZoneBindingTls(): DnsZoneBindingTlsResource

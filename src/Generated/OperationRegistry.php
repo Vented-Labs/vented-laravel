@@ -123,6 +123,7 @@ use Vented\Commands\ProjectsDnsCertificatesIndexCommand;
 use Vented\Commands\ProjectsDnsCertificatesShowCommand;
 use Vented\Commands\ProjectsDnsCertificatesStoreCommand;
 use Vented\Commands\ProjectsDnsCertificatesUpdateCommand;
+use Vented\Commands\ProjectsDnsSubdomainsIndexCommand;
 use Vented\Commands\ProjectsDnsZonesBindingsDestroyCommand;
 use Vented\Commands\ProjectsDnsZonesBindingsIndexCommand;
 use Vented\Commands\ProjectsDnsZonesBindingsStoreCommand;
@@ -1532,6 +1533,17 @@ final class OperationRegistry
             'commandClass' => ProjectsDnsCertificatesUpdateCommand::class,
             'pathParameters' => ['project', 'certificate'],
             'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.dns.subdomains.index' => [
+            'operationId' => 'projects.dns.subdomains.index',
+            'resource' => 'dnsSubdomains',
+            'action' => 'list',
+            'commandName' => 'vented:dns-subdomains:list',
+            'commandClass' => ProjectsDnsSubdomainsIndexCommand::class,
+            'pathParameters' => ['project'],
+            'hasBody' => false,
             'destructive' => false,
             'binary' => false,
         ],
