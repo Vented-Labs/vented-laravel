@@ -2,6 +2,10 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.81.0 - 2026-12-04
+
+- `GitConnectionsMeta` gains `providers` (new `GitConnectProviderOption`): each git provider this environment can connect, with how it connects (`connect`) and where to start (`url`).
+
 ## 0.80.0 - 2026-12-03
 
 - Free Vented Subdomains. `DnsZoneData` gains `type` (new `DomainType` enum: `custom`, `vented_subdomain`), `DnsZonesIndexMetaFormOptions` gains `types` (new `DnsZoneTypeOption`: each type's services, locked and unavailable services, parent domains and why the project can't add one now) and `AppBindingsForAppIndexMetaFormOptions` gains `auto_tls_zones`. `StoreZoneData` gains an optional `type`, `custom` when left out. New `vented:dns-subdomains:list` command, `Vented::dnsSubdomains()->list()` (pass `['label' => ...]` as the query) and `DnsSubdomainData` to check a name's availability under every parent.

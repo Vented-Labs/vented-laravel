@@ -8,6 +8,7 @@ final readonly class GitConnectionsMeta
 {
     /**
      * @param  list<FormOption>  $projects
+     * @param  list<GitConnectProviderOption>  $providers
      */
     public function __construct(
         public ?string $bitbucket_connect_url,
@@ -19,6 +20,7 @@ final readonly class GitConnectionsMeta
         public string $organization_id,
         public string $organization_name,
         public array $projects,
+        public array $providers,
     ) {}
 
     /**
@@ -36,6 +38,7 @@ final readonly class GitConnectionsMeta
             organization_id: (string) $data['organization_id'],
             organization_name: (string) $data['organization_name'],
             projects: array_map(static fn (mixed $value): FormOption => FormOption::fromArray(self::objectValue($value)), self::listValue($data['projects'])),
+            providers: array_map(static fn (mixed $value): GitConnectProviderOption => GitConnectProviderOption::fromArray(self::objectValue($value)), self::listValue($data['providers'])),
         );
     }
 
@@ -54,6 +57,7 @@ final readonly class GitConnectionsMeta
         $data['organization_id'] = $this->organization_id;
         $data['organization_name'] = $this->organization_name;
         $data['projects'] = array_map(static fn (FormOption $value) => $value->toArray(), $this->projects);
+        $data['providers'] = array_map(static fn (GitConnectProviderOption $value) => $value->toArray(), $this->providers);
 
         return $data;
     }
