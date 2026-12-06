@@ -2,6 +2,10 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.82.0 - 2026-12-06
+
+- `AppInstallableOption` gains the software catalog: `section` (new `AppCatalogSection`: id, name, description and order), `tags`, `keywords` and `installed_count`, how many of the option the environment already runs.
+
 ## 0.81.0 - 2026-12-04
 
 - `GitConnectionsMeta` gains `providers` (new `GitConnectProviderOption`): each git provider this environment can connect, with how it connects (`connect`) and where to start (`url`).
