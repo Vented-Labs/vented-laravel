@@ -11,6 +11,7 @@ final readonly class BuildConfigFormOptions
      * @param  list<GitConnectionOption>  $git_connections
      * @param  list<FormOption>  $groups
      * @param  list<BuildPresetOption>  $presets
+     * @param  list<FormOption>  $sites
      * @param  list<BuildStorageOption>  $storages
      */
     public function __construct(
@@ -18,6 +19,7 @@ final readonly class BuildConfigFormOptions
         public array $git_connections,
         public array $groups,
         public array $presets,
+        public array $sites,
         public array $storages,
     ) {}
 
@@ -31,6 +33,7 @@ final readonly class BuildConfigFormOptions
             git_connections: array_map(static fn (mixed $value): GitConnectionOption => GitConnectionOption::fromArray(self::objectValue($value)), self::listValue($data['git_connections'])),
             groups: array_map(static fn (mixed $value): FormOption => FormOption::fromArray(self::objectValue($value)), self::listValue($data['groups'])),
             presets: array_map(static fn (mixed $value): BuildPresetOption => BuildPresetOption::fromArray(self::objectValue($value)), self::listValue($data['presets'])),
+            sites: array_map(static fn (mixed $value): FormOption => FormOption::fromArray(self::objectValue($value)), self::listValue($data['sites'])),
             storages: array_map(static fn (mixed $value): BuildStorageOption => BuildStorageOption::fromArray(self::objectValue($value)), self::listValue($data['storages'])),
         );
     }
@@ -45,6 +48,7 @@ final readonly class BuildConfigFormOptions
         $data['git_connections'] = array_map(static fn (GitConnectionOption $value) => $value->toArray(), $this->git_connections);
         $data['groups'] = array_map(static fn (FormOption $value) => $value->toArray(), $this->groups);
         $data['presets'] = array_map(static fn (BuildPresetOption $value) => $value->toArray(), $this->presets);
+        $data['sites'] = array_map(static fn (FormOption $value) => $value->toArray(), $this->sites);
         $data['storages'] = array_map(static fn (BuildStorageOption $value) => $value->toArray(), $this->storages);
 
         return $data;

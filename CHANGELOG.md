@@ -2,6 +2,11 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.85.0 - 2026-12-07
+
+- Static Sites. The static sites resources (list, create, show, update, delete, deployments, settings and domains) with `StaticSitesIndexMeta`, `StaticSiteShowMeta`, `StaticSiteDeploymentsMeta`, `SiteDeploymentData` and `UpdateStaticSiteData`, and the content operations a build uses to publish: grants (`StoreSiteContentGrantData`, `SiteContentGrantData`) and deployments (`StoreSiteDeploymentData`). `BuildConfigData` gains `site_id` and `publish_directory` for the `static_site` deploy type, `BuildPresetOption` gains `publish_directory`, and `ServiceLiveData` gains `records` (`ServiceRecordsData`).
+- Custom Error Pages. A project's error pages resource (show, update with `UpdateErrorPagesData`) as `ErrorPagesData`: each kind's `ErrorPageData` (mode, heading, message, logo, accent, custom HTML) and `replace_app_errors`, with `ErrorPagesShowMeta`.
+
 ## 0.84.0 - 2026-12-06
 
 - All Apps. New `Vented::accountApps()->list()` and `vented:account-apps:list` command: the apps of every project the caller can open, in every environment, as `PortfolioAppData` (with `PortfolioProjectRef`, `PortfolioEnvironmentRef`, `PortfolioDeployRef` and `PortfolioSiblingRef`) and `PortfolioIndexMeta`. Filter with `filter[search]`, `filter[environment]`, `filter[status]` and `filter[tag]`; sort by `project`, `name` or `updated_at`.

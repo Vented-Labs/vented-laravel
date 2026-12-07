@@ -24,12 +24,14 @@ final readonly class UpdateBuildConfigData
         public string|null|OptionalValue $install_command = OptionalValue::Missing,
         public string|OptionalValue $name = OptionalValue::Missing,
         public string|null|OptionalValue $post_release_command = OptionalValue::Missing,
+        public string|null|OptionalValue $publish_directory = OptionalValue::Missing,
         public string|null|OptionalValue $release_command = OptionalValue::Missing,
         public string|null|OptionalValue $repository = OptionalValue::Missing,
         public string|null|OptionalValue $repository_id = OptionalValue::Missing,
         public string|null|OptionalValue $root_directory = OptionalValue::Missing,
         public array|null|OptionalValue $shared_paths = OptionalValue::Missing,
-        public string|OptionalValue $storage_id = OptionalValue::Missing,
+        public string|null|OptionalValue $site_id = OptionalValue::Missing,
+        public string|null|OptionalValue $storage_id = OptionalValue::Missing,
     ) {}
 
     /**
@@ -49,12 +51,14 @@ final readonly class UpdateBuildConfigData
             install_command: array_key_exists('install_command', $data) ? $data['install_command'] === null ? null : (string) $data['install_command'] : OptionalValue::Missing,
             name: array_key_exists('name', $data) ? (string) $data['name'] : OptionalValue::Missing,
             post_release_command: array_key_exists('post_release_command', $data) ? $data['post_release_command'] === null ? null : (string) $data['post_release_command'] : OptionalValue::Missing,
+            publish_directory: array_key_exists('publish_directory', $data) ? $data['publish_directory'] === null ? null : (string) $data['publish_directory'] : OptionalValue::Missing,
             release_command: array_key_exists('release_command', $data) ? $data['release_command'] === null ? null : (string) $data['release_command'] : OptionalValue::Missing,
             repository: array_key_exists('repository', $data) ? $data['repository'] === null ? null : (string) $data['repository'] : OptionalValue::Missing,
             repository_id: array_key_exists('repository_id', $data) ? $data['repository_id'] === null ? null : (string) $data['repository_id'] : OptionalValue::Missing,
             root_directory: array_key_exists('root_directory', $data) ? $data['root_directory'] === null ? null : (string) $data['root_directory'] : OptionalValue::Missing,
             shared_paths: array_key_exists('shared_paths', $data) ? $data['shared_paths'] === null ? null : array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['shared_paths'])) : OptionalValue::Missing,
-            storage_id: array_key_exists('storage_id', $data) ? (string) $data['storage_id'] : OptionalValue::Missing,
+            site_id: array_key_exists('site_id', $data) ? $data['site_id'] === null ? null : (string) $data['site_id'] : OptionalValue::Missing,
+            storage_id: array_key_exists('storage_id', $data) ? $data['storage_id'] === null ? null : (string) $data['storage_id'] : OptionalValue::Missing,
         );
     }
 
@@ -97,6 +101,9 @@ final readonly class UpdateBuildConfigData
         if ($this->post_release_command !== OptionalValue::Missing) {
             $data['post_release_command'] = $this->post_release_command === null ? null : $this->post_release_command;
         }
+        if ($this->publish_directory !== OptionalValue::Missing) {
+            $data['publish_directory'] = $this->publish_directory === null ? null : $this->publish_directory;
+        }
         if ($this->release_command !== OptionalValue::Missing) {
             $data['release_command'] = $this->release_command === null ? null : $this->release_command;
         }
@@ -112,8 +119,11 @@ final readonly class UpdateBuildConfigData
         if ($this->shared_paths !== OptionalValue::Missing) {
             $data['shared_paths'] = $this->shared_paths === null ? null : $this->shared_paths;
         }
+        if ($this->site_id !== OptionalValue::Missing) {
+            $data['site_id'] = $this->site_id === null ? null : $this->site_id;
+        }
         if ($this->storage_id !== OptionalValue::Missing) {
-            $data['storage_id'] = $this->storage_id;
+            $data['storage_id'] = $this->storage_id === null ? null : $this->storage_id;
         }
 
         return $data;

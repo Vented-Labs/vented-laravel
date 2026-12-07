@@ -152,6 +152,8 @@ use Vented\Commands\ProjectsEmailDomainsIndexCommand;
 use Vented\Commands\ProjectsEmailDomainsLogsCommand;
 use Vented\Commands\ProjectsEmailDomainsShowCommand;
 use Vented\Commands\ProjectsEmailDomainsStoreCommand;
+use Vented\Commands\ProjectsErrorPagesShowCommand;
+use Vented\Commands\ProjectsErrorPagesUpdateCommand;
 use Vented\Commands\ProjectsGitConnectionsBranchesCommand;
 use Vented\Commands\ProjectsGitConnectionsFrameworkCommand;
 use Vented\Commands\ProjectsGitConnectionsRepositoriesCommand;
@@ -199,6 +201,16 @@ use Vented\Commands\ProjectsStacksIndexCommand;
 use Vented\Commands\ProjectsStacksShowCommand;
 use Vented\Commands\ProjectsStacksStoreCommand;
 use Vented\Commands\ProjectsStacksUpdateCommand;
+use Vented\Commands\ProjectsStaticSitesContentDeploymentsStoreCommand;
+use Vented\Commands\ProjectsStaticSitesContentGrantsStoreCommand;
+use Vented\Commands\ProjectsStaticSitesDeploymentsCommand;
+use Vented\Commands\ProjectsStaticSitesDestroyCommand;
+use Vented\Commands\ProjectsStaticSitesDomainsCommand;
+use Vented\Commands\ProjectsStaticSitesIndexCommand;
+use Vented\Commands\ProjectsStaticSitesSettingsCommand;
+use Vented\Commands\ProjectsStaticSitesShowCommand;
+use Vented\Commands\ProjectsStaticSitesStoreCommand;
+use Vented\Commands\ProjectsStaticSitesUpdateCommand;
 use Vented\Commands\ProjectsStorageSettingsShowCommand;
 use Vented\Commands\ProjectsStorageSettingsUpdateCommand;
 use Vented\Commands\ProjectsStoragesFileContentsShowCommand;
@@ -1861,6 +1873,28 @@ final class OperationRegistry
             'destructive' => false,
             'binary' => false,
         ],
+        'projects.error-pages.show' => [
+            'operationId' => 'projects.error-pages.show',
+            'resource' => 'errorPages',
+            'action' => 'find',
+            'commandName' => 'vented:error-pages:show',
+            'commandClass' => ProjectsErrorPagesShowCommand::class,
+            'pathParameters' => ['project'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.error-pages.update' => [
+            'operationId' => 'projects.error-pages.update',
+            'resource' => 'errorPages',
+            'action' => 'update',
+            'commandName' => 'vented:error-pages:update',
+            'commandClass' => ProjectsErrorPagesUpdateCommand::class,
+            'pathParameters' => ['project'],
+            'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
         'projects.git-connections.branches' => [
             'operationId' => 'projects.git-connections.branches',
             'resource' => 'gitConnectionBranches',
@@ -2374,6 +2408,116 @@ final class OperationRegistry
             'commandName' => 'vented:stacks:update',
             'commandClass' => ProjectsStacksUpdateCommand::class,
             'pathParameters' => ['project', 'environment', 'stack'],
+            'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.static-sites.content.deployments.store' => [
+            'operationId' => 'projects.static-sites.content.deployments.store',
+            'resource' => 'staticSiteContentDeployments',
+            'action' => 'create',
+            'commandName' => 'vented:static-site-content-deployments:create',
+            'commandClass' => ProjectsStaticSitesContentDeploymentsStoreCommand::class,
+            'pathParameters' => ['project', 'environment', 'staticSite'],
+            'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.static-sites.content.grants.store' => [
+            'operationId' => 'projects.static-sites.content.grants.store',
+            'resource' => 'staticSiteContentGrants',
+            'action' => 'create',
+            'commandName' => 'vented:static-site-content-grants:create',
+            'commandClass' => ProjectsStaticSitesContentGrantsStoreCommand::class,
+            'pathParameters' => ['project', 'environment', 'staticSite'],
+            'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.static-sites.deployments' => [
+            'operationId' => 'projects.static-sites.deployments',
+            'resource' => 'staticSiteDeployments',
+            'action' => 'list',
+            'commandName' => 'vented:static-site-deployments:list',
+            'commandClass' => ProjectsStaticSitesDeploymentsCommand::class,
+            'pathParameters' => ['project', 'environment', 'staticSite'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.static-sites.destroy' => [
+            'operationId' => 'projects.static-sites.destroy',
+            'resource' => 'staticSites',
+            'action' => 'delete',
+            'commandName' => 'vented:static-sites:delete',
+            'commandClass' => ProjectsStaticSitesDestroyCommand::class,
+            'pathParameters' => ['project', 'environment', 'staticSite'],
+            'hasBody' => false,
+            'destructive' => true,
+            'binary' => false,
+        ],
+        'projects.static-sites.domains' => [
+            'operationId' => 'projects.static-sites.domains',
+            'resource' => 'staticSiteDomains',
+            'action' => 'list',
+            'commandName' => 'vented:static-site-domains:list',
+            'commandClass' => ProjectsStaticSitesDomainsCommand::class,
+            'pathParameters' => ['project', 'environment', 'staticSite'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.static-sites.index' => [
+            'operationId' => 'projects.static-sites.index',
+            'resource' => 'staticSites',
+            'action' => 'list',
+            'commandName' => 'vented:static-sites:list',
+            'commandClass' => ProjectsStaticSitesIndexCommand::class,
+            'pathParameters' => ['project', 'environment'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.static-sites.settings' => [
+            'operationId' => 'projects.static-sites.settings',
+            'resource' => 'staticSiteSettings',
+            'action' => 'list',
+            'commandName' => 'vented:static-site-settings:list',
+            'commandClass' => ProjectsStaticSitesSettingsCommand::class,
+            'pathParameters' => ['project', 'environment', 'staticSite'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.static-sites.show' => [
+            'operationId' => 'projects.static-sites.show',
+            'resource' => 'staticSites',
+            'action' => 'find',
+            'commandName' => 'vented:static-sites:show',
+            'commandClass' => ProjectsStaticSitesShowCommand::class,
+            'pathParameters' => ['project', 'environment', 'staticSite'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.static-sites.store' => [
+            'operationId' => 'projects.static-sites.store',
+            'resource' => 'staticSites',
+            'action' => 'create',
+            'commandName' => 'vented:static-sites:create',
+            'commandClass' => ProjectsStaticSitesStoreCommand::class,
+            'pathParameters' => ['project', 'environment'],
+            'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.static-sites.update' => [
+            'operationId' => 'projects.static-sites.update',
+            'resource' => 'staticSites',
+            'action' => 'update',
+            'commandName' => 'vented:static-sites:update',
+            'commandClass' => ProjectsStaticSitesUpdateCommand::class,
+            'pathParameters' => ['project', 'environment', 'staticSite'],
             'hasBody' => true,
             'destructive' => false,
             'binary' => false,

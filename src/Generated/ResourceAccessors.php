@@ -55,6 +55,7 @@ use Vented\Resources\DnsZonesResource;
 use Vented\Resources\EmailDomainAccessResource;
 use Vented\Resources\EmailDomainLogsResource;
 use Vented\Resources\EmailDomainsResource;
+use Vented\Resources\ErrorPagesResource;
 use Vented\Resources\FlowRunsResource;
 use Vented\Resources\FlowsResource;
 use Vented\Resources\GettingStartedResource;
@@ -88,6 +89,12 @@ use Vented\Resources\SshKeysResource;
 use Vented\Resources\StackCandidatesResource;
 use Vented\Resources\StackOperationsResource;
 use Vented\Resources\StacksResource;
+use Vented\Resources\StaticSiteContentDeploymentsResource;
+use Vented\Resources\StaticSiteContentGrantsResource;
+use Vented\Resources\StaticSiteDeploymentsResource;
+use Vented\Resources\StaticSiteDomainsResource;
+use Vented\Resources\StaticSiteSettingsResource;
+use Vented\Resources\StaticSitesResource;
 use Vented\Resources\StorageFileContentsResource;
 use Vented\Resources\StorageFilesResource;
 use Vented\Resources\StorageFileTreesResource;
@@ -360,6 +367,11 @@ trait ResourceAccessors
         return new EmailDomainsResource($this);
     }
 
+    public function errorPages(): ErrorPagesResource
+    {
+        return new ErrorPagesResource($this);
+    }
+
     public function flowRuns(): FlowRunsResource
     {
         return new FlowRunsResource($this);
@@ -523,6 +535,36 @@ trait ResourceAccessors
     public function stacks(): StacksResource
     {
         return new StacksResource($this);
+    }
+
+    public function staticSiteContentDeployments(): StaticSiteContentDeploymentsResource
+    {
+        return new StaticSiteContentDeploymentsResource($this);
+    }
+
+    public function staticSiteContentGrants(): StaticSiteContentGrantsResource
+    {
+        return new StaticSiteContentGrantsResource($this);
+    }
+
+    public function staticSiteDeployments(): StaticSiteDeploymentsResource
+    {
+        return new StaticSiteDeploymentsResource($this);
+    }
+
+    public function staticSiteDomains(): StaticSiteDomainsResource
+    {
+        return new StaticSiteDomainsResource($this);
+    }
+
+    public function staticSiteSettings(): StaticSiteSettingsResource
+    {
+        return new StaticSiteSettingsResource($this);
+    }
+
+    public function staticSites(): StaticSitesResource
+    {
+        return new StaticSitesResource($this);
     }
 
     public function storageFileContents(): StorageFileContentsResource

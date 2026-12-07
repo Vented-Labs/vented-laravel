@@ -20,6 +20,7 @@ final readonly class BuildPresetOption
         public ?string $install_command,
         public string $label,
         public ?string $post_release_command,
+        public ?string $publish_directory,
         public ?string $release_command,
         public array $shared_paths,
         public BuildPreset $value,
@@ -38,6 +39,7 @@ final readonly class BuildPresetOption
             install_command: $data['install_command'] === null ? null : (string) $data['install_command'],
             label: (string) $data['label'],
             post_release_command: $data['post_release_command'] === null ? null : (string) $data['post_release_command'],
+            publish_directory: $data['publish_directory'] === null ? null : (string) $data['publish_directory'],
             release_command: $data['release_command'] === null ? null : (string) $data['release_command'],
             shared_paths: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['shared_paths'])),
             value: BuildPreset::from((string) $data['value']),
@@ -57,6 +59,7 @@ final readonly class BuildPresetOption
         $data['install_command'] = $this->install_command === null ? null : $this->install_command;
         $data['label'] = $this->label;
         $data['post_release_command'] = $this->post_release_command === null ? null : $this->post_release_command;
+        $data['publish_directory'] = $this->publish_directory === null ? null : $this->publish_directory;
         $data['release_command'] = $this->release_command === null ? null : $this->release_command;
         $data['shared_paths'] = $this->shared_paths;
         $data['value'] = $this->value->value;

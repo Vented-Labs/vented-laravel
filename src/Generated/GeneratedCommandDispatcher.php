@@ -38,6 +38,8 @@ use Vented\Data\StoreProjectData;
 use Vented\Data\StoreRecordData;
 use Vented\Data\StoreReplyData;
 use Vented\Data\StoreServiceData;
+use Vented\Data\StoreSiteContentGrantData;
+use Vented\Data\StoreSiteDeploymentData;
 use Vented\Data\StoreSshKeyData;
 use Vented\Data\StoreTicketData;
 use Vented\Data\StoreTunnelData;
@@ -54,6 +56,7 @@ use Vented\Data\UpdateBuildGroupData;
 use Vented\Data\UpdateBuildTriggerData;
 use Vented\Data\UpdateCertificateData;
 use Vented\Data\UpdateDeployData;
+use Vented\Data\UpdateErrorPagesData;
 use Vented\Data\UpdateFileContentData;
 use Vented\Data\UpdateFileData;
 use Vented\Data\UpdateFileUploadData;
@@ -69,6 +72,7 @@ use Vented\Data\UpdateProjectSettingsData;
 use Vented\Data\UpdateRecordData;
 use Vented\Data\UpdateReplyData;
 use Vented\Data\UpdateServiceData;
+use Vented\Data\UpdateStaticSiteData;
 use Vented\Data\UpdateStorageSettingsData;
 use Vented\Data\UpdateZoneData;
 use Vented\Results\BinaryResult;
@@ -853,6 +857,15 @@ final class GeneratedCommandDispatcher
                 data: StoreServiceData::fromArray($data),
                 query: $query,
             ),
+            'projects.error-pages.show' => $client->errorPages()->find(
+                project: self::stringPath($path, 'project'),
+                query: $query,
+            ),
+            'projects.error-pages.update' => $client->errorPages()->update(
+                project: self::stringPath($path, 'project'),
+                data: UpdateErrorPagesData::fromArray($data),
+                query: $query,
+            ),
             'projects.git-connections.branches' => $client->gitConnectionBranches()->list(
                 project: self::stringPath($path, 'project'),
                 gitConnection: self::stringPath($path, 'gitConnection'),
@@ -1116,6 +1129,68 @@ final class GeneratedCommandDispatcher
                 environment: self::stringPath($path, 'environment'),
                 stack: self::stringPath($path, 'stack'),
                 data: UpdateManagedStackData::fromArray($data),
+                query: $query,
+            ),
+            'projects.static-sites.content.deployments.store' => $client->staticSiteContentDeployments()->create(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                staticSite: self::stringPath($path, 'staticSite'),
+                data: StoreSiteDeploymentData::fromArray($data),
+                query: $query,
+            ),
+            'projects.static-sites.content.grants.store' => $client->staticSiteContentGrants()->create(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                staticSite: self::stringPath($path, 'staticSite'),
+                data: StoreSiteContentGrantData::fromArray($data),
+                query: $query,
+            ),
+            'projects.static-sites.deployments' => $client->staticSiteDeployments()->list(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                staticSite: self::stringPath($path, 'staticSite'),
+                query: $query,
+            ),
+            'projects.static-sites.destroy' => $client->staticSites()->delete(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                staticSite: self::stringPath($path, 'staticSite'),
+                query: $query,
+            ),
+            'projects.static-sites.domains' => $client->staticSiteDomains()->list(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                staticSite: self::stringPath($path, 'staticSite'),
+                query: $query,
+            ),
+            'projects.static-sites.index' => $client->staticSites()->list(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                query: $query,
+            ),
+            'projects.static-sites.settings' => $client->staticSiteSettings()->list(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                staticSite: self::stringPath($path, 'staticSite'),
+                query: $query,
+            ),
+            'projects.static-sites.show' => $client->staticSites()->find(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                staticSite: self::stringPath($path, 'staticSite'),
+                query: $query,
+            ),
+            'projects.static-sites.store' => $client->staticSites()->create(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                data: StoreServiceData::fromArray($data),
+                query: $query,
+            ),
+            'projects.static-sites.update' => $client->staticSites()->update(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                staticSite: self::stringPath($path, 'staticSite'),
+                data: UpdateStaticSiteData::fromArray($data),
                 query: $query,
             ),
             'projects.storage-settings.show' => $client->storageSettings()->find(

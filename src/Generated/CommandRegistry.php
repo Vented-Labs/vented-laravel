@@ -152,6 +152,8 @@ use Vented\Commands\ProjectsEmailDomainsIndexCommand;
 use Vented\Commands\ProjectsEmailDomainsLogsCommand;
 use Vented\Commands\ProjectsEmailDomainsShowCommand;
 use Vented\Commands\ProjectsEmailDomainsStoreCommand;
+use Vented\Commands\ProjectsErrorPagesShowCommand;
+use Vented\Commands\ProjectsErrorPagesUpdateCommand;
 use Vented\Commands\ProjectsGitConnectionsBranchesCommand;
 use Vented\Commands\ProjectsGitConnectionsFrameworkCommand;
 use Vented\Commands\ProjectsGitConnectionsRepositoriesCommand;
@@ -199,6 +201,16 @@ use Vented\Commands\ProjectsStacksIndexCommand;
 use Vented\Commands\ProjectsStacksShowCommand;
 use Vented\Commands\ProjectsStacksStoreCommand;
 use Vented\Commands\ProjectsStacksUpdateCommand;
+use Vented\Commands\ProjectsStaticSitesContentDeploymentsStoreCommand;
+use Vented\Commands\ProjectsStaticSitesContentGrantsStoreCommand;
+use Vented\Commands\ProjectsStaticSitesDeploymentsCommand;
+use Vented\Commands\ProjectsStaticSitesDestroyCommand;
+use Vented\Commands\ProjectsStaticSitesDomainsCommand;
+use Vented\Commands\ProjectsStaticSitesIndexCommand;
+use Vented\Commands\ProjectsStaticSitesSettingsCommand;
+use Vented\Commands\ProjectsStaticSitesShowCommand;
+use Vented\Commands\ProjectsStaticSitesStoreCommand;
+use Vented\Commands\ProjectsStaticSitesUpdateCommand;
 use Vented\Commands\ProjectsStorageSettingsShowCommand;
 use Vented\Commands\ProjectsStorageSettingsUpdateCommand;
 use Vented\Commands\ProjectsStoragesFileContentsShowCommand;
@@ -391,6 +403,8 @@ final class CommandRegistry
         ProjectsEmailDomainsLogsCommand::class,
         ProjectsEmailDomainsShowCommand::class,
         ProjectsEmailDomainsStoreCommand::class,
+        ProjectsErrorPagesShowCommand::class,
+        ProjectsErrorPagesUpdateCommand::class,
         ProjectsGitConnectionsBranchesCommand::class,
         ProjectsGitConnectionsFrameworkCommand::class,
         ProjectsGitConnectionsRepositoriesCommand::class,
@@ -438,6 +452,16 @@ final class CommandRegistry
         ProjectsStacksShowCommand::class,
         ProjectsStacksStoreCommand::class,
         ProjectsStacksUpdateCommand::class,
+        ProjectsStaticSitesContentDeploymentsStoreCommand::class,
+        ProjectsStaticSitesContentGrantsStoreCommand::class,
+        ProjectsStaticSitesDeploymentsCommand::class,
+        ProjectsStaticSitesDestroyCommand::class,
+        ProjectsStaticSitesDomainsCommand::class,
+        ProjectsStaticSitesIndexCommand::class,
+        ProjectsStaticSitesSettingsCommand::class,
+        ProjectsStaticSitesShowCommand::class,
+        ProjectsStaticSitesStoreCommand::class,
+        ProjectsStaticSitesUpdateCommand::class,
         ProjectsStorageSettingsShowCommand::class,
         ProjectsStorageSettingsUpdateCommand::class,
         ProjectsStoragesFileContentsShowCommand::class,

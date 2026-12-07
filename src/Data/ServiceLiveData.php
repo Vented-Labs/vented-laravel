@@ -12,6 +12,7 @@ final readonly class ServiceLiveData
     public function __construct(
         public array $dns_records,
         public bool $reachable,
+        public ?ServiceRecordsData $records,
         public ?string $waiting,
     ) {}
 
@@ -23,6 +24,7 @@ final readonly class ServiceLiveData
         return new self(
             dns_records: array_map(static fn (mixed $value): ServiceDnsRecordData => ServiceDnsRecordData::fromArray(self::objectValue($value)), self::listValue($data['dns_records'])),
             reachable: (bool) $data['reachable'],
+            records: $data['records'] === null ? null : ServiceRecordsData::fromArray(self::objectValue($data['records'])),
             waiting: $data['waiting'] === null ? null : (string) $data['waiting'],
         );
     }
@@ -35,6 +37,7 @@ final readonly class ServiceLiveData
         $data = [];
         $data['dns_records'] = array_map(static fn (ServiceDnsRecordData $value) => $value->toArray(), $this->dns_records);
         $data['reachable'] = $this->reachable;
+        $data['records'] = $this->records === null ? null : $this->records->toArray();
         $data['waiting'] = $this->waiting === null ? null : $this->waiting;
 
         return $data;

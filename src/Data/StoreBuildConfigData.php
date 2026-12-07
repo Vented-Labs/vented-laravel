@@ -23,12 +23,14 @@ final readonly class StoreBuildConfigData
         public ?string $install_command,
         public string $name,
         public ?string $post_release_command,
+        public ?string $publish_directory,
         public ?string $release_command,
         public ?string $repository,
         public ?string $repository_id,
         public ?string $root_directory,
         public ?array $shared_paths,
-        public string $storage_id,
+        public ?string $site_id,
+        public ?string $storage_id,
     ) {}
 
     /**
@@ -48,12 +50,14 @@ final readonly class StoreBuildConfigData
             install_command: $data['install_command'] === null ? null : (string) $data['install_command'],
             name: (string) $data['name'],
             post_release_command: $data['post_release_command'] === null ? null : (string) $data['post_release_command'],
+            publish_directory: $data['publish_directory'] === null ? null : (string) $data['publish_directory'],
             release_command: $data['release_command'] === null ? null : (string) $data['release_command'],
             repository: $data['repository'] === null ? null : (string) $data['repository'],
             repository_id: $data['repository_id'] === null ? null : (string) $data['repository_id'],
             root_directory: $data['root_directory'] === null ? null : (string) $data['root_directory'],
             shared_paths: $data['shared_paths'] === null ? null : array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['shared_paths'])),
-            storage_id: (string) $data['storage_id'],
+            site_id: $data['site_id'] === null ? null : (string) $data['site_id'],
+            storage_id: $data['storage_id'] === null ? null : (string) $data['storage_id'],
         );
     }
 
@@ -74,12 +78,14 @@ final readonly class StoreBuildConfigData
         $data['install_command'] = $this->install_command === null ? null : $this->install_command;
         $data['name'] = $this->name;
         $data['post_release_command'] = $this->post_release_command === null ? null : $this->post_release_command;
+        $data['publish_directory'] = $this->publish_directory === null ? null : $this->publish_directory;
         $data['release_command'] = $this->release_command === null ? null : $this->release_command;
         $data['repository'] = $this->repository === null ? null : $this->repository;
         $data['repository_id'] = $this->repository_id === null ? null : $this->repository_id;
         $data['root_directory'] = $this->root_directory === null ? null : $this->root_directory;
         $data['shared_paths'] = $this->shared_paths === null ? null : $this->shared_paths;
-        $data['storage_id'] = $this->storage_id;
+        $data['site_id'] = $this->site_id === null ? null : $this->site_id;
+        $data['storage_id'] = $this->storage_id === null ? null : $this->storage_id;
 
         return $data;
     }

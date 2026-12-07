@@ -9,4 +9,5 @@ enum DeployType: string
     case InPlace = 'in_place';
     case Builds = 'builds';
     case Container = 'container';
+    case StaticSite = 'static_site';
 }

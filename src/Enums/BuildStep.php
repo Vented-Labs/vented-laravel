@@ -9,6 +9,7 @@ enum BuildStep: string
     case Clone = 'clone';
     case Install = 'install';
     case Build = 'build';
+    case Publish = 'publish';
     case Release = 'release';
     case HealthCheck = 'health_check';
     case Switch = 'switch';

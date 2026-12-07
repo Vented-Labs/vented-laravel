@@ -30,10 +30,12 @@ final readonly class BuildConfigData
         public ?DeployBuildRef $latest_build,
         public string $name,
         public ?string $post_release_command,
+        public ?string $publish_directory,
         public ?string $release_command,
         public string $repository,
         public string $root_directory,
         public array $shared_paths,
+        public ?string $site_id,
         public ?BuildConfigStorage $storage,
         public array $trigger_type_labels,
         public array $trigger_types,
@@ -60,10 +62,12 @@ final readonly class BuildConfigData
             latest_build: $data['latest_build'] === null ? null : DeployBuildRef::fromArray(self::objectValue($data['latest_build'])),
             name: (string) $data['name'],
             post_release_command: $data['post_release_command'] === null ? null : (string) $data['post_release_command'],
+            publish_directory: $data['publish_directory'] === null ? null : (string) $data['publish_directory'],
             release_command: $data['release_command'] === null ? null : (string) $data['release_command'],
             repository: (string) $data['repository'],
             root_directory: (string) $data['root_directory'],
             shared_paths: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['shared_paths'])),
+            site_id: $data['site_id'] === null ? null : (string) $data['site_id'],
             storage: $data['storage'] === null ? null : BuildConfigStorage::fromArray(self::objectValue($data['storage'])),
             trigger_type_labels: self::objectValue($data['trigger_type_labels']),
             trigger_types: array_map(static fn (mixed $value): DeployTriggerType => DeployTriggerType::from((string) $value), self::listValue($data['trigger_types'])),
@@ -91,10 +95,12 @@ final readonly class BuildConfigData
         $data['latest_build'] = $this->latest_build === null ? null : $this->latest_build->toArray();
         $data['name'] = $this->name;
         $data['post_release_command'] = $this->post_release_command === null ? null : $this->post_release_command;
+        $data['publish_directory'] = $this->publish_directory === null ? null : $this->publish_directory;
         $data['release_command'] = $this->release_command === null ? null : $this->release_command;
         $data['repository'] = $this->repository;
         $data['root_directory'] = $this->root_directory;
         $data['shared_paths'] = $this->shared_paths;
+        $data['site_id'] = $this->site_id === null ? null : $this->site_id;
         $data['storage'] = $this->storage === null ? null : $this->storage->toArray();
         $data['trigger_type_labels'] = $this->trigger_type_labels;
         $data['trigger_types'] = array_map(static fn (DeployTriggerType $value) => $value->value, $this->trigger_types);
