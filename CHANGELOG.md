@@ -2,6 +2,10 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.83.0 - 2026-12-06
+
+- Two-Way Git Sync. `BuildConfigData` gains `git_sync`. New `GitSyncData` (status, heads, `ahead`, review files, conflict paths, profile and `GitSyncWarningData` warnings) with `GitSyncShowMeta`, and the resources `buildConfigGitSync()` (show, update with `UpdateGitSyncData`), `buildConfigGitSyncPushes()`, `buildConfigGitSyncResets()` and `buildConfigGitSyncResolutions()` (`StoreGitSyncResolutionData`), each with its command.
+
 ## 0.82.0 - 2026-12-06
 
 - `AppInstallableOption` gains the software catalog: `section` (new `AppCatalogSection`: id, name, description and order), `tags`, `keywords` and `installed_count`, how many of the option the environment already runs.

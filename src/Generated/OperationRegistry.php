@@ -99,6 +99,11 @@ use Vented\Commands\ProjectsBucketsShowCommand;
 use Vented\Commands\ProjectsBucketsStoreCommand;
 use Vented\Commands\ProjectsBuildConfigsBuildsIndexCommand;
 use Vented\Commands\ProjectsBuildConfigsDestroyCommand;
+use Vented\Commands\ProjectsBuildConfigsGitSyncPushesStoreCommand;
+use Vented\Commands\ProjectsBuildConfigsGitSyncResetsStoreCommand;
+use Vented\Commands\ProjectsBuildConfigsGitSyncResolutionsStoreCommand;
+use Vented\Commands\ProjectsBuildConfigsGitSyncShowCommand;
+use Vented\Commands\ProjectsBuildConfigsGitSyncUpdateCommand;
 use Vented\Commands\ProjectsBuildConfigsIndexCommand;
 use Vented\Commands\ProjectsBuildConfigsShowCommand;
 use Vented\Commands\ProjectsBuildConfigsStoreCommand;
@@ -1270,6 +1275,61 @@ final class OperationRegistry
             'pathParameters' => ['project', 'environment', 'buildConfig'],
             'hasBody' => false,
             'destructive' => true,
+            'binary' => false,
+        ],
+        'projects.build-configs.git-sync.pushes.store' => [
+            'operationId' => 'projects.build-configs.git-sync.pushes.store',
+            'resource' => 'buildConfigGitSyncPushes',
+            'action' => 'create',
+            'commandName' => 'vented:build-config-git-sync-pushes:create',
+            'commandClass' => ProjectsBuildConfigsGitSyncPushesStoreCommand::class,
+            'pathParameters' => ['project', 'environment', 'buildConfig'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.build-configs.git-sync.resets.store' => [
+            'operationId' => 'projects.build-configs.git-sync.resets.store',
+            'resource' => 'buildConfigGitSyncResets',
+            'action' => 'create',
+            'commandName' => 'vented:build-config-git-sync-resets:create',
+            'commandClass' => ProjectsBuildConfigsGitSyncResetsStoreCommand::class,
+            'pathParameters' => ['project', 'environment', 'buildConfig'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.build-configs.git-sync.resolutions.store' => [
+            'operationId' => 'projects.build-configs.git-sync.resolutions.store',
+            'resource' => 'buildConfigGitSyncResolutions',
+            'action' => 'create',
+            'commandName' => 'vented:build-config-git-sync-resolutions:create',
+            'commandClass' => ProjectsBuildConfigsGitSyncResolutionsStoreCommand::class,
+            'pathParameters' => ['project', 'environment', 'buildConfig'],
+            'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.build-configs.git-sync.show' => [
+            'operationId' => 'projects.build-configs.git-sync.show',
+            'resource' => 'buildConfigGitSync',
+            'action' => 'find',
+            'commandName' => 'vented:build-config-git-sync:show',
+            'commandClass' => ProjectsBuildConfigsGitSyncShowCommand::class,
+            'pathParameters' => ['project', 'environment', 'buildConfig'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.build-configs.git-sync.update' => [
+            'operationId' => 'projects.build-configs.git-sync.update',
+            'resource' => 'buildConfigGitSync',
+            'action' => 'update',
+            'commandName' => 'vented:build-config-git-sync:update',
+            'commandClass' => ProjectsBuildConfigsGitSyncUpdateCommand::class,
+            'pathParameters' => ['project', 'environment', 'buildConfig'],
+            'hasBody' => true,
+            'destructive' => false,
             'binary' => false,
         ],
         'projects.build-configs.index' => [

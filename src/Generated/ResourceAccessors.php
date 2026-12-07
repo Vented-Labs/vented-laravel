@@ -34,6 +34,10 @@ use Vented\Resources\BlockStoragesResource;
 use Vented\Resources\BucketAccessResource;
 use Vented\Resources\BucketsResource;
 use Vented\Resources\BuildConfigBuildsResource;
+use Vented\Resources\BuildConfigGitSyncPushesResource;
+use Vented\Resources\BuildConfigGitSyncResetsResource;
+use Vented\Resources\BuildConfigGitSyncResolutionsResource;
+use Vented\Resources\BuildConfigGitSyncResource;
 use Vented\Resources\BuildConfigsResource;
 use Vented\Resources\BuildConfigTriggersResource;
 use Vented\Resources\BuildGroupsResource;
@@ -248,6 +252,26 @@ trait ResourceAccessors
     public function buildConfigBuilds(): BuildConfigBuildsResource
     {
         return new BuildConfigBuildsResource($this);
+    }
+
+    public function buildConfigGitSync(): BuildConfigGitSyncResource
+    {
+        return new BuildConfigGitSyncResource($this);
+    }
+
+    public function buildConfigGitSyncPushes(): BuildConfigGitSyncPushesResource
+    {
+        return new BuildConfigGitSyncPushesResource($this);
+    }
+
+    public function buildConfigGitSyncResets(): BuildConfigGitSyncResetsResource
+    {
+        return new BuildConfigGitSyncResetsResource($this);
+    }
+
+    public function buildConfigGitSyncResolutions(): BuildConfigGitSyncResolutionsResource
+    {
+        return new BuildConfigGitSyncResolutionsResource($this);
     }
 
     public function buildConfigTriggers(): BuildConfigTriggersResource

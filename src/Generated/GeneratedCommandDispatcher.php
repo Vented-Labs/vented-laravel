@@ -26,6 +26,7 @@ use Vented\Data\StoreDeployData;
 use Vented\Data\StoreEnvironmentSshKeyData;
 use Vented\Data\StoreFileData;
 use Vented\Data\StoreFileUploadData;
+use Vented\Data\StoreGitSyncResolutionData;
 use Vented\Data\StoreInviteData;
 use Vented\Data\StoreManagedStackCandidatesData;
 use Vented\Data\StoreManagedStackData;
@@ -57,6 +58,7 @@ use Vented\Data\UpdateFileContentData;
 use Vented\Data\UpdateFileData;
 use Vented\Data\UpdateFileUploadData;
 use Vented\Data\UpdateFlowData;
+use Vented\Data\UpdateGitSyncData;
 use Vented\Data\UpdateManagedStackData;
 use Vented\Data\UpdateManagedStackOperationData;
 use Vented\Data\UpdateOnboardingData;
@@ -544,6 +546,38 @@ final class GeneratedCommandDispatcher
                 project: self::stringPath($path, 'project'),
                 environment: self::stringPath($path, 'environment'),
                 buildConfig: self::stringPath($path, 'buildConfig'),
+                query: $query,
+            ),
+            'projects.build-configs.git-sync.pushes.store' => $client->buildConfigGitSyncPushes()->create(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                buildConfig: self::stringPath($path, 'buildConfig'),
+                query: $query,
+            ),
+            'projects.build-configs.git-sync.resets.store' => $client->buildConfigGitSyncResets()->create(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                buildConfig: self::stringPath($path, 'buildConfig'),
+                query: $query,
+            ),
+            'projects.build-configs.git-sync.resolutions.store' => $client->buildConfigGitSyncResolutions()->create(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                buildConfig: self::stringPath($path, 'buildConfig'),
+                data: StoreGitSyncResolutionData::fromArray($data),
+                query: $query,
+            ),
+            'projects.build-configs.git-sync.show' => $client->buildConfigGitSync()->find(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                buildConfig: self::stringPath($path, 'buildConfig'),
+                query: $query,
+            ),
+            'projects.build-configs.git-sync.update' => $client->buildConfigGitSync()->update(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                buildConfig: self::stringPath($path, 'buildConfig'),
+                data: UpdateGitSyncData::fromArray($data),
                 query: $query,
             ),
             'projects.build-configs.index' => $client->buildConfigs()->list(

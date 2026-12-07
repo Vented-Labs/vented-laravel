@@ -99,6 +99,11 @@ use Vented\Commands\ProjectsBucketsShowCommand;
 use Vented\Commands\ProjectsBucketsStoreCommand;
 use Vented\Commands\ProjectsBuildConfigsBuildsIndexCommand;
 use Vented\Commands\ProjectsBuildConfigsDestroyCommand;
+use Vented\Commands\ProjectsBuildConfigsGitSyncPushesStoreCommand;
+use Vented\Commands\ProjectsBuildConfigsGitSyncResetsStoreCommand;
+use Vented\Commands\ProjectsBuildConfigsGitSyncResolutionsStoreCommand;
+use Vented\Commands\ProjectsBuildConfigsGitSyncShowCommand;
+use Vented\Commands\ProjectsBuildConfigsGitSyncUpdateCommand;
 use Vented\Commands\ProjectsBuildConfigsIndexCommand;
 use Vented\Commands\ProjectsBuildConfigsShowCommand;
 use Vented\Commands\ProjectsBuildConfigsStoreCommand;
@@ -332,6 +337,11 @@ final class CommandRegistry
         ProjectsBucketsStoreCommand::class,
         ProjectsBuildConfigsBuildsIndexCommand::class,
         ProjectsBuildConfigsDestroyCommand::class,
+        ProjectsBuildConfigsGitSyncPushesStoreCommand::class,
+        ProjectsBuildConfigsGitSyncResetsStoreCommand::class,
+        ProjectsBuildConfigsGitSyncResolutionsStoreCommand::class,
+        ProjectsBuildConfigsGitSyncShowCommand::class,
+        ProjectsBuildConfigsGitSyncUpdateCommand::class,
         ProjectsBuildConfigsIndexCommand::class,
         ProjectsBuildConfigsShowCommand::class,
         ProjectsBuildConfigsStoreCommand::class,
