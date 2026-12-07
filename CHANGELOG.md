@@ -2,6 +2,10 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.84.0 - 2026-12-06
+
+- All Apps. New `Vented::accountApps()->list()` and `vented:account-apps:list` command: the apps of every project the caller can open, in every environment, as `PortfolioAppData` (with `PortfolioProjectRef`, `PortfolioEnvironmentRef`, `PortfolioDeployRef` and `PortfolioSiblingRef`) and `PortfolioIndexMeta`. Filter with `filter[search]`, `filter[environment]`, `filter[status]` and `filter[tag]`; sort by `project`, `name` or `updated_at`.
+
 ## 0.83.0 - 2026-12-06
 
 - Two-Way Git Sync. `BuildConfigData` gains `git_sync`. New `GitSyncData` (status, heads, `ahead`, review files, conflict paths, profile and `GitSyncWarningData` warnings) with `GitSyncShowMeta`, and the resources `buildConfigGitSync()` (show, update with `UpdateGitSyncData`), `buildConfigGitSyncPushes()`, `buildConfigGitSyncResets()` and `buildConfigGitSyncResolutions()` (`StoreGitSyncResolutionData`), each with its command.

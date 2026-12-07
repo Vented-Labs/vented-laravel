@@ -128,6 +128,9 @@ final class GeneratedCommandDispatcher
                 data: StoreApprovalDeviceData::fromArray($data),
                 query: $query,
             ),
+            'account.apps.index' => $client->accountApps()->list(
+                query: $query,
+            ),
             'account.flows.destroy' => $client->flows()->delete(
                 flow: self::stringPath($path, 'flow'),
                 query: $query,

@@ -15,6 +15,7 @@ use Vented\Commands\AccountApprovalDevicesDecisionsStoreCommand;
 use Vented\Commands\AccountApprovalDevicesDestroyCommand;
 use Vented\Commands\AccountApprovalDevicesShowCommand;
 use Vented\Commands\AccountApprovalDevicesStoreCommand;
+use Vented\Commands\AccountAppsIndexCommand;
 use Vented\Commands\AccountFlowsDestroyCommand;
 use Vented\Commands\AccountFlowsRunsStoreCommand;
 use Vented\Commands\AccountFlowsShowCommand;
@@ -350,6 +351,17 @@ final class OperationRegistry
             'commandClass' => AccountApprovalDevicesStoreCommand::class,
             'pathParameters' => [],
             'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'account.apps.index' => [
+            'operationId' => 'account.apps.index',
+            'resource' => 'accountApps',
+            'action' => 'list',
+            'commandName' => 'vented:account-apps:list',
+            'commandClass' => AccountAppsIndexCommand::class,
+            'pathParameters' => [],
+            'hasBody' => false,
             'destructive' => false,
             'binary' => false,
         ],

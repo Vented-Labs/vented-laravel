@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Vented\Generated;
 
+use Vented\Resources\AccountAppsResource;
 use Vented\Resources\AccountBillingResource;
 use Vented\Resources\AccountInvoicesResource;
 use Vented\Resources\AccountResource;
@@ -107,6 +108,11 @@ trait ResourceAccessors
     public function account(): AccountResource
     {
         return new AccountResource($this);
+    }
+
+    public function accountApps(): AccountAppsResource
+    {
+        return new AccountAppsResource($this);
     }
 
     public function accountBilling(): AccountBillingResource
