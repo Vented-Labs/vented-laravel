@@ -2,6 +2,10 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.86.0 - 2026-12-07
+
+- AI agent connections. `AiAgentConnectionData` gains `all_projects`, for a connection that reaches every project in the organization, and `reconnect_for_new_tools`.
+
 ## 0.85.0 - 2026-12-07
 
 - Static Sites. The static sites resources (list, create, show, update, delete, deployments, settings and domains) with `StaticSitesIndexMeta`, `StaticSiteShowMeta`, `StaticSiteDeploymentsMeta`, `SiteDeploymentData` and `UpdateStaticSiteData`, and the content operations a build uses to publish: grants (`StoreSiteContentGrantData`, `SiteContentGrantData`) and deployments (`StoreSiteDeploymentData`). `BuildConfigData` gains `site_id` and `publish_directory` for the `static_site` deploy type, `BuildPresetOption` gains `publish_directory`, and `ServiceLiveData` gains `records` (`ServiceRecordsData`).

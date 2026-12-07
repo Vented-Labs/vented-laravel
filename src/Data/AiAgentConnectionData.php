@@ -11,6 +11,7 @@ final readonly class AiAgentConnectionData
      * @param  list<string>  $projects
      */
     public function __construct(
+        public bool $all_projects,
         public ?string $color,
         public string $connected_at,
         public ?array $environments,
@@ -22,6 +23,7 @@ final readonly class AiAgentConnectionData
         public ?string $organization,
         public ?string $paused_until,
         public array $projects,
+        public bool $reconnect_for_new_tools,
     ) {}
 
     /**
@@ -30,6 +32,7 @@ final readonly class AiAgentConnectionData
     public static function fromArray(array $data): self
     {
         return new self(
+            all_projects: (bool) $data['all_projects'],
             color: $data['color'] === null ? null : (string) $data['color'],
             connected_at: (string) $data['connected_at'],
             environments: $data['environments'] === null ? null : array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['environments'])),
@@ -41,6 +44,7 @@ final readonly class AiAgentConnectionData
             organization: $data['organization'] === null ? null : (string) $data['organization'],
             paused_until: $data['paused_until'] === null ? null : (string) $data['paused_until'],
             projects: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['projects'])),
+            reconnect_for_new_tools: (bool) $data['reconnect_for_new_tools'],
         );
     }
 
@@ -50,6 +54,7 @@ final readonly class AiAgentConnectionData
     public function toArray(): array
     {
         $data = [];
+        $data['all_projects'] = $this->all_projects;
         $data['color'] = $this->color === null ? null : $this->color;
         $data['connected_at'] = $this->connected_at;
         $data['environments'] = $this->environments === null ? null : $this->environments;
@@ -61,6 +66,7 @@ final readonly class AiAgentConnectionData
         $data['organization'] = $this->organization === null ? null : $this->organization;
         $data['paused_until'] = $this->paused_until === null ? null : $this->paused_until;
         $data['projects'] = $this->projects;
+        $data['reconnect_for_new_tools'] = $this->reconnect_for_new_tools;
 
         return $data;
     }
