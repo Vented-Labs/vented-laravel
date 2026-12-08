@@ -50,9 +50,13 @@ it('preserves nullable generic setup fields when hydrating and serializing', fun
 
 it('hydrates configured credential paths without mistaking null placeholders for secrets', function (): void {
     $meta = AppConfigurationMeta::fromArray([
-        'form_options' => ['versions' => ['0.3.3'], 'schema' => [], 'storages' => [], 'version_options' => [
-            ['version' => '0.3.3', 'schema' => [], 'minimum_volumes' => 2, 'mount_defaults' => ['/data', '/storage']],
+        'form_options' => ['versions' => ['0.3.3'], 'schema' => [], 'version_options' => [
+            ['version' => '0.3.3', 'schema' => [], 'minimum_volumes' => 2, 'slots' => [
+                ['slot' => 'data', 'path' => '/data', 'label' => 'Data', 'hint' => '', 'required' => true, 'application' => false, 'data' => null, 'data_label' => null, 'condition' => null, 'suggested_gb' => 10],
+                ['slot' => 'storage', 'path' => '/storage', 'label' => 'Storage', 'hint' => '', 'required' => true, 'application' => false, 'data' => null, 'data_label' => null, 'condition' => null, 'suggested_gb' => 10],
+            ]],
         ]],
+        'firewall' => null,
         'current_configuration' => ['policy' => ['database' => ['password' => null]]],
         'configured_secrets' => ['policy.database.password'],
         'option_providers' => [],
@@ -64,5 +68,5 @@ it('hydrates configured credential paths without mistaking null placeholders for
         ->and($meta->current_configuration)->toBe(['policy' => ['database' => ['password' => null]]])
         ->and($meta->form_options->version_options[0]->version)->toBe('0.3.3')
         ->and($meta->form_options->version_options[0]->minimum_volumes)->toBe(2)
-        ->and($meta->form_options->version_options[0]->mount_defaults)->toBe(['/data', '/storage']);
+        ->and(array_map(fn ($slot) => $slot->path, $meta->form_options->version_options[0]->slots))->toBe(['/data', '/storage']);
 });

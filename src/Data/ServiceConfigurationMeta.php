@@ -11,6 +11,7 @@ final readonly class ServiceConfigurationMeta
      */
     public function __construct(
         public array $current_configuration,
+        public ?FirewallCardData $firewall,
         public ServiceConfigurationMetaFormOptions $form_options,
     ) {}
 
@@ -21,6 +22,7 @@ final readonly class ServiceConfigurationMeta
     {
         return new self(
             current_configuration: self::objectValue($data['current_configuration']),
+            firewall: $data['firewall'] === null ? null : FirewallCardData::fromArray(self::objectValue($data['firewall'])),
             form_options: ServiceConfigurationMetaFormOptions::fromArray(self::objectValue($data['form_options'])),
         );
     }
@@ -32,6 +34,7 @@ final readonly class ServiceConfigurationMeta
     {
         $data = [];
         $data['current_configuration'] = $this->current_configuration;
+        $data['firewall'] = $this->firewall === null ? null : $this->firewall->toArray();
         $data['form_options'] = $this->form_options->toArray();
 
         return $data;

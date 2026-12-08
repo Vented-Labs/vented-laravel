@@ -70,6 +70,7 @@ use Vented\Commands\ProjectsAppsSleepCommand;
 use Vented\Commands\ProjectsAppsStartCommand;
 use Vented\Commands\ProjectsAppsStopCommand;
 use Vented\Commands\ProjectsAppsStorageCommand;
+use Vented\Commands\ProjectsAppsStorageSlotsCommand;
 use Vented\Commands\ProjectsAppsStoreCommand;
 use Vented\Commands\ProjectsAppsTerminalCommand;
 use Vented\Commands\ProjectsAppsUpdateCommand;
@@ -90,6 +91,7 @@ use Vented\Commands\ProjectsBillingSetupIntentsStoreCommand;
 use Vented\Commands\ProjectsBillingShowCommand;
 use Vented\Commands\ProjectsBlockStoragesBackupsCommand;
 use Vented\Commands\ProjectsBlockStoragesDestroyCommand;
+use Vented\Commands\ProjectsBlockStoragesEraseCommand;
 use Vented\Commands\ProjectsBlockStoragesIndexCommand;
 use Vented\Commands\ProjectsBlockStoragesShowCommand;
 use Vented\Commands\ProjectsBlockStoragesStoreCommand;
@@ -156,6 +158,15 @@ use Vented\Commands\ProjectsEmailDomainsShowCommand;
 use Vented\Commands\ProjectsEmailDomainsStoreCommand;
 use Vented\Commands\ProjectsErrorPagesShowCommand;
 use Vented\Commands\ProjectsErrorPagesUpdateCommand;
+use Vented\Commands\ProjectsFirewallIpFilteringShowCommand;
+use Vented\Commands\ProjectsFirewallRuleChecksStoreCommand;
+use Vented\Commands\ProjectsFirewallRulesetsDestroyCommand;
+use Vented\Commands\ProjectsFirewallRulesetsIndexCommand;
+use Vented\Commands\ProjectsFirewallRulesetsShowCommand;
+use Vented\Commands\ProjectsFirewallRulesetsStoreCommand;
+use Vented\Commands\ProjectsFirewallRulesetsUpdateCommand;
+use Vented\Commands\ProjectsFirewallShowCommand;
+use Vented\Commands\ProjectsFirewallUpdateCommand;
 use Vented\Commands\ProjectsGitConnectionsBranchesCommand;
 use Vented\Commands\ProjectsGitConnectionsFrameworkCommand;
 use Vented\Commands\ProjectsGitConnectionsRepositoriesCommand;
@@ -973,6 +984,17 @@ final class OperationRegistry
             'destructive' => false,
             'binary' => false,
         ],
+        'projects.apps.storage-slots' => [
+            'operationId' => 'projects.apps.storage-slots',
+            'resource' => 'appStorageSlots',
+            'action' => 'list',
+            'commandName' => 'vented:app-storage-slots:list',
+            'commandClass' => ProjectsAppsStorageSlotsCommand::class,
+            'pathParameters' => ['project', 'environment'],
+            'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
         'projects.apps.store' => [
             'operationId' => 'projects.apps.store',
             'resource' => 'apps',
@@ -1191,6 +1213,17 @@ final class OperationRegistry
             'pathParameters' => ['project', 'environment', 'storage'],
             'hasBody' => false,
             'destructive' => true,
+            'binary' => false,
+        ],
+        'projects.block-storages.erase' => [
+            'operationId' => 'projects.block-storages.erase',
+            'resource' => 'blockStorages',
+            'action' => 'erase',
+            'commandName' => 'vented:block-storages:erase',
+            'commandClass' => ProjectsBlockStoragesEraseCommand::class,
+            'pathParameters' => ['project', 'environment', 'storage'],
+            'hasBody' => false,
+            'destructive' => false,
             'binary' => false,
         ],
         'projects.block-storages.index' => [
@@ -1914,6 +1947,105 @@ final class OperationRegistry
             'action' => 'update',
             'commandName' => 'vented:error-pages:update',
             'commandClass' => ProjectsErrorPagesUpdateCommand::class,
+            'pathParameters' => ['project'],
+            'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.firewall.ip-filtering.show' => [
+            'operationId' => 'projects.firewall.ip-filtering.show',
+            'resource' => 'firewallIpFiltering',
+            'action' => 'find',
+            'commandName' => 'vented:firewall-ip-filtering:show',
+            'commandClass' => ProjectsFirewallIpFilteringShowCommand::class,
+            'pathParameters' => ['project'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.firewall.rule-checks.store' => [
+            'operationId' => 'projects.firewall.rule-checks.store',
+            'resource' => 'firewallRuleChecks',
+            'action' => 'create',
+            'commandName' => 'vented:firewall-rule-checks:create',
+            'commandClass' => ProjectsFirewallRuleChecksStoreCommand::class,
+            'pathParameters' => ['project'],
+            'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.firewall.rulesets.destroy' => [
+            'operationId' => 'projects.firewall.rulesets.destroy',
+            'resource' => 'firewallRulesets',
+            'action' => 'delete',
+            'commandName' => 'vented:firewall-rulesets:delete',
+            'commandClass' => ProjectsFirewallRulesetsDestroyCommand::class,
+            'pathParameters' => ['project', 'firewallRuleset'],
+            'hasBody' => false,
+            'destructive' => true,
+            'binary' => false,
+        ],
+        'projects.firewall.rulesets.index' => [
+            'operationId' => 'projects.firewall.rulesets.index',
+            'resource' => 'firewallRulesets',
+            'action' => 'list',
+            'commandName' => 'vented:firewall-rulesets:list',
+            'commandClass' => ProjectsFirewallRulesetsIndexCommand::class,
+            'pathParameters' => ['project'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.firewall.rulesets.show' => [
+            'operationId' => 'projects.firewall.rulesets.show',
+            'resource' => 'firewallRulesets',
+            'action' => 'find',
+            'commandName' => 'vented:firewall-rulesets:show',
+            'commandClass' => ProjectsFirewallRulesetsShowCommand::class,
+            'pathParameters' => ['project', 'firewallRuleset'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.firewall.rulesets.store' => [
+            'operationId' => 'projects.firewall.rulesets.store',
+            'resource' => 'firewallRulesets',
+            'action' => 'create',
+            'commandName' => 'vented:firewall-rulesets:create',
+            'commandClass' => ProjectsFirewallRulesetsStoreCommand::class,
+            'pathParameters' => ['project'],
+            'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.firewall.rulesets.update' => [
+            'operationId' => 'projects.firewall.rulesets.update',
+            'resource' => 'firewallRulesets',
+            'action' => 'update',
+            'commandName' => 'vented:firewall-rulesets:update',
+            'commandClass' => ProjectsFirewallRulesetsUpdateCommand::class,
+            'pathParameters' => ['project', 'firewallRuleset'],
+            'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.firewall.show' => [
+            'operationId' => 'projects.firewall.show',
+            'resource' => 'firewall',
+            'action' => 'find',
+            'commandName' => 'vented:firewall:show',
+            'commandClass' => ProjectsFirewallShowCommand::class,
+            'pathParameters' => ['project'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.firewall.update' => [
+            'operationId' => 'projects.firewall.update',
+            'resource' => 'firewall',
+            'action' => 'update',
+            'commandName' => 'vented:firewall:update',
+            'commandClass' => ProjectsFirewallUpdateCommand::class,
             'pathParameters' => ['project'],
             'hasBody' => true,
             'destructive' => false,
@@ -3001,7 +3133,7 @@ final class OperationRegistry
      */
     public static function get(string $operationId): array
     {
-        return self::OPERATIONS[$operationId]
+        return self::all()[$operationId]
             ?? throw new \InvalidArgumentException("Unknown generated Vented operation [\{$operationId}].");
     }
 }

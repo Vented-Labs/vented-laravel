@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Vented\Resources;
 
 use Vented\Data\AppLogLineData;
-use Vented\Results\PaginatedResult;
+use Vented\Results\CollectionResult;
 use Vented\Vented;
 
 final readonly class AppLogsResource
@@ -18,15 +18,15 @@ final readonly class AppLogsResource
      * Operation: projects.apps.logs
      *
      * @param  array<string, mixed>  $query
-     * @return PaginatedResult<AppLogLineData>
+     * @return CollectionResult<AppLogLineData>
      */
-    public function list(string $project, string $environment, string $app, array $query = []): PaginatedResult
+    public function list(string $project, string $environment, string $app, array $query = []): CollectionResult
     {
         $operation = $this->client->operation('GET', '/projects/{project}/{environment}/apps/{app}/logs')
             ->withPathParameters(['project' => $project, 'environment' => $environment, 'app' => $app])
             ->withQuery($query);
 
-        return $operation->paginated(static fn (array $resource): AppLogLineData => AppLogLineData::fromArray(self::attributes($resource, true)));
+        return $operation->collection(static fn (array $resource): AppLogLineData => AppLogLineData::fromArray(self::attributes($resource, true)));
     }
 
     /**

@@ -2,6 +2,14 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.90.0 - 2026-12-08
+
+- Firewall. A project's firewall resource (show, update with `UpdateFirewallData`, `UpdateFirewallTargetData` and `UpdateFirewallPolicyData`) as `FirewallData`: the default policy, each app's and site's `FirewallTargetData`, the shared allow and deny lists, counts (`FirewallCountsData`, `FirewallCategoryCountData`, `FirewallRuleCountData`) and `FirewallShowMeta` with `FirewallFormOptions`. Custom rulesets (list, create with `StoreFirewallRulesetData`, show, update with `UpdateFirewallRulesetData`, delete) as `FirewallRulesetData` with `FirewallRuleData`, `FirewallRuleConditionData`, `FirewallRuleMatchData`, `FirewallRulesetUseData`, `FirewallRulesetsMeta` and `FirewallRulesetShowMeta`; rule checks (`CheckFirewallRulesData` → `FirewallRuleCheckData`, `FirewallRuleProblemData`); and the IP Filtering page. New enums `FirewallMode`, `FirewallLevel` and `FirewallTargetType`, each operation with its command.
+- `AppConfigurationMeta` and `ServiceConfigurationMeta` gain `firewall` (`FirewallCardData`); `StackDefinitionData` gains `firewall_ruleset` (the stack's suggested ruleset), `ManagedStackShowMeta` gains `firewall` (`StackFirewallData`), and `StoreManagedStackData` gains `apply_firewall`.
+- App logs: `AppLogsIndexMeta` gains `counts` (`AppLogCounts`), `activity` (`AppLogActivityBucket`) and `until`; events carry `source` (`AppOutputSource`). The logs operation takes `filter[source]`, `filter[search]` and `filter[until]` instead of a page number.
+- App environment: `AppEnvironmentVariableData` gains the request-only `secret`, which moves a typed value into a new environment secret and links it; `AppEnvironmentMeta` gains `can_create_secrets` and `create_secrets_reason`.
+- Storage: an app version's `mount_defaults` is replaced by `slots` (`AppMountSlotData`), and `form_options.storages` by `volumes` (`AppStorageVolumeOption`) with `disk` (`ProjectDiskData`); the Configuration page's form options no longer carry storages. Block volumes gain `holds`, `uses` and `erase`, apps can request a `new_volume`, and new operations list a draft's storage slots and erase a detached volume.
+
 ## 0.89.0 - 2026-12-08
 
 - Git connection options. `GitConnectionOption` gains `manage_url`: where the account's owner chooses which repositories Vented can see, null when the provider has no such page.

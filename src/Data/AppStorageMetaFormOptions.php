@@ -7,14 +7,14 @@ namespace Vented\Data;
 final readonly class AppStorageMetaFormOptions
 {
     /**
-     * @param  list<string>  $mount_defaults
-     * @param  list<FormOption>  $storages
+     * @param  list<AppMountSlotData>  $slots
+     * @param  list<AppStorageVolumeOption>  $volumes
      */
     public function __construct(
         public int $minimum_volumes,
-        public array $mount_defaults,
         public bool $requirements_available,
-        public array $storages,
+        public array $slots,
+        public array $volumes,
     ) {}
 
     /**
@@ -24,9 +24,9 @@ final readonly class AppStorageMetaFormOptions
     {
         return new self(
             minimum_volumes: (int) $data['minimum_volumes'],
-            mount_defaults: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['mount_defaults'])),
             requirements_available: (bool) $data['requirements_available'],
-            storages: array_map(static fn (mixed $value): FormOption => FormOption::fromArray(self::objectValue($value)), self::listValue($data['storages'])),
+            slots: array_map(static fn (mixed $value): AppMountSlotData => AppMountSlotData::fromArray(self::objectValue($value)), self::listValue($data['slots'])),
+            volumes: array_map(static fn (mixed $value): AppStorageVolumeOption => AppStorageVolumeOption::fromArray(self::objectValue($value)), self::listValue($data['volumes'])),
         );
     }
 
@@ -37,9 +37,9 @@ final readonly class AppStorageMetaFormOptions
     {
         $data = [];
         $data['minimum_volumes'] = $this->minimum_volumes;
-        $data['mount_defaults'] = $this->mount_defaults;
         $data['requirements_available'] = $this->requirements_available;
-        $data['storages'] = array_map(static fn (FormOption $value) => $value->toArray(), $this->storages);
+        $data['slots'] = array_map(static fn (AppMountSlotData $value) => $value->toArray(), $this->slots);
+        $data['volumes'] = array_map(static fn (AppStorageVolumeOption $value) => $value->toArray(), $this->volumes);
 
         return $data;
     }

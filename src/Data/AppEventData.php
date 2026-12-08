@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Vented\Data;
 
+use Vented\Enums\AppOutputSource;
+
 final readonly class AppEventData
 {
     /**
@@ -15,6 +17,7 @@ final readonly class AppEventData
         public string $message,
         public string $occurred_at,
         public StatusData $severity,
+        public AppOutputSource $source,
         public string $type,
     ) {}
 
@@ -29,6 +32,7 @@ final readonly class AppEventData
             message: (string) $data['message'],
             occurred_at: (string) $data['occurred_at'],
             severity: StatusData::fromArray(self::objectValue($data['severity'])),
+            source: AppOutputSource::from((string) $data['source']),
             type: (string) $data['type'],
         );
     }
@@ -44,6 +48,7 @@ final readonly class AppEventData
         $data['message'] = $this->message;
         $data['occurred_at'] = $this->occurred_at;
         $data['severity'] = $this->severity->toArray();
+        $data['source'] = $this->source->value;
         $data['type'] = $this->type;
 
         return $data;

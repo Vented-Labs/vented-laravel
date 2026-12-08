@@ -7,6 +7,7 @@ namespace Vented\Data;
 final readonly class AppStorageMeta
 {
     public function __construct(
+        public ProjectDiskData $disk,
         public AppStorageMetaFormOptions $form_options,
     ) {}
 
@@ -16,6 +17,7 @@ final readonly class AppStorageMeta
     public static function fromArray(array $data): self
     {
         return new self(
+            disk: ProjectDiskData::fromArray(self::objectValue($data['disk'])),
             form_options: AppStorageMetaFormOptions::fromArray(self::objectValue($data['form_options'])),
         );
     }
@@ -26,6 +28,7 @@ final readonly class AppStorageMeta
     public function toArray(): array
     {
         $data = [];
+        $data['disk'] = $this->disk->toArray();
         $data['form_options'] = $this->form_options->toArray();
 
         return $data;

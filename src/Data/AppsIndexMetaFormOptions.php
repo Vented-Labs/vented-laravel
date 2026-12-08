@@ -9,12 +9,12 @@ final readonly class AppsIndexMetaFormOptions
     /**
      * @param  list<AppInstallableOption>  $addons
      * @param  list<AppInstallableOption>  $runtimes
-     * @param  list<FormOption>  $storages
+     * @param  list<AppStorageVolumeOption>  $volumes
      */
     public function __construct(
         public array $addons,
         public array $runtimes,
-        public array $storages,
+        public array $volumes,
     ) {}
 
     /**
@@ -25,7 +25,7 @@ final readonly class AppsIndexMetaFormOptions
         return new self(
             addons: array_map(static fn (mixed $value): AppInstallableOption => AppInstallableOption::fromArray(self::objectValue($value)), self::listValue($data['addons'])),
             runtimes: array_map(static fn (mixed $value): AppInstallableOption => AppInstallableOption::fromArray(self::objectValue($value)), self::listValue($data['runtimes'])),
-            storages: array_map(static fn (mixed $value): FormOption => FormOption::fromArray(self::objectValue($value)), self::listValue($data['storages'])),
+            volumes: array_map(static fn (mixed $value): AppStorageVolumeOption => AppStorageVolumeOption::fromArray(self::objectValue($value)), self::listValue($data['volumes'])),
         );
     }
 
@@ -37,7 +37,7 @@ final readonly class AppsIndexMetaFormOptions
         $data = [];
         $data['addons'] = array_map(static fn (AppInstallableOption $value) => $value->toArray(), $this->addons);
         $data['runtimes'] = array_map(static fn (AppInstallableOption $value) => $value->toArray(), $this->runtimes);
-        $data['storages'] = array_map(static fn (FormOption $value) => $value->toArray(), $this->storages);
+        $data['volumes'] = array_map(static fn (AppStorageVolumeOption $value) => $value->toArray(), $this->volumes);
 
         return $data;
     }

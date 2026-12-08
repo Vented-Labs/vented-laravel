@@ -6,8 +6,10 @@ namespace Vented\Generated;
 
 use Vented\Data\AppLifecycleData;
 use Vented\Data\ApprovalDecisionData;
+use Vented\Data\AppStorageSlotsQueryData;
 use Vented\Data\BindPaymentMethodData;
 use Vented\Data\CancelSubscriptionData;
+use Vented\Data\CheckFirewallRulesData;
 use Vented\Data\CommitQuoteData;
 use Vented\Data\CreateQuoteData;
 use Vented\Data\RestoreServiceData;
@@ -26,6 +28,7 @@ use Vented\Data\StoreDeployData;
 use Vented\Data\StoreEnvironmentSshKeyData;
 use Vented\Data\StoreFileData;
 use Vented\Data\StoreFileUploadData;
+use Vented\Data\StoreFirewallRulesetData;
 use Vented\Data\StoreGitRepositoryData;
 use Vented\Data\StoreGitSyncResolutionData;
 use Vented\Data\StoreInviteData;
@@ -61,6 +64,8 @@ use Vented\Data\UpdateErrorPagesData;
 use Vented\Data\UpdateFileContentData;
 use Vented\Data\UpdateFileData;
 use Vented\Data\UpdateFileUploadData;
+use Vented\Data\UpdateFirewallData;
+use Vented\Data\UpdateFirewallRulesetData;
 use Vented\Data\UpdateFlowData;
 use Vented\Data\UpdateGitSyncData;
 use Vented\Data\UpdateManagedStackData;
@@ -391,6 +396,12 @@ final class GeneratedCommandDispatcher
                 app: self::stringPath($path, 'app'),
                 query: $query,
             ),
+            'projects.apps.storage-slots' => $client->appStorageSlots()->list(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                data: AppStorageSlotsQueryData::fromArray($data),
+                query: $query,
+            ),
             'projects.apps.store' => $client->apps()->create(
                 project: self::stringPath($path, 'project'),
                 environment: self::stringPath($path, 'environment'),
@@ -493,6 +504,12 @@ final class GeneratedCommandDispatcher
                 query: $query,
             ),
             'projects.block-storages.destroy' => $client->blockStorages()->delete(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                storage: self::stringPath($path, 'storage'),
+                query: $query,
+            ),
+            'projects.block-storages.erase' => $client->blockStorages()->erase(
                 project: self::stringPath($path, 'project'),
                 environment: self::stringPath($path, 'environment'),
                 storage: self::stringPath($path, 'storage'),
@@ -876,6 +893,49 @@ final class GeneratedCommandDispatcher
             'projects.error-pages.update' => $client->errorPages()->update(
                 project: self::stringPath($path, 'project'),
                 data: UpdateErrorPagesData::fromArray($data),
+                query: $query,
+            ),
+            'projects.firewall.ip-filtering.show' => $client->firewallIpFiltering()->find(
+                project: self::stringPath($path, 'project'),
+                query: $query,
+            ),
+            'projects.firewall.rule-checks.store' => $client->firewallRuleChecks()->create(
+                project: self::stringPath($path, 'project'),
+                data: CheckFirewallRulesData::fromArray($data),
+                query: $query,
+            ),
+            'projects.firewall.rulesets.destroy' => $client->firewallRulesets()->delete(
+                project: self::stringPath($path, 'project'),
+                firewallRuleset: self::stringPath($path, 'firewallRuleset'),
+                query: $query,
+            ),
+            'projects.firewall.rulesets.index' => $client->firewallRulesets()->list(
+                project: self::stringPath($path, 'project'),
+                query: $query,
+            ),
+            'projects.firewall.rulesets.show' => $client->firewallRulesets()->find(
+                project: self::stringPath($path, 'project'),
+                firewallRuleset: self::stringPath($path, 'firewallRuleset'),
+                query: $query,
+            ),
+            'projects.firewall.rulesets.store' => $client->firewallRulesets()->create(
+                project: self::stringPath($path, 'project'),
+                data: StoreFirewallRulesetData::fromArray($data),
+                query: $query,
+            ),
+            'projects.firewall.rulesets.update' => $client->firewallRulesets()->update(
+                project: self::stringPath($path, 'project'),
+                firewallRuleset: self::stringPath($path, 'firewallRuleset'),
+                data: UpdateFirewallRulesetData::fromArray($data),
+                query: $query,
+            ),
+            'projects.firewall.show' => $client->firewall()->find(
+                project: self::stringPath($path, 'project'),
+                query: $query,
+            ),
+            'projects.firewall.update' => $client->firewall()->update(
+                project: self::stringPath($path, 'project'),
+                data: UpdateFirewallData::fromArray($data),
                 query: $query,
             ),
             'projects.git-connections.branches' => $client->gitConnectionBranches()->list(

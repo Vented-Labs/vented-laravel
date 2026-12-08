@@ -70,6 +70,7 @@ use Vented\Commands\ProjectsAppsSleepCommand;
 use Vented\Commands\ProjectsAppsStartCommand;
 use Vented\Commands\ProjectsAppsStopCommand;
 use Vented\Commands\ProjectsAppsStorageCommand;
+use Vented\Commands\ProjectsAppsStorageSlotsCommand;
 use Vented\Commands\ProjectsAppsStoreCommand;
 use Vented\Commands\ProjectsAppsTerminalCommand;
 use Vented\Commands\ProjectsAppsUpdateCommand;
@@ -90,6 +91,7 @@ use Vented\Commands\ProjectsBillingSetupIntentsStoreCommand;
 use Vented\Commands\ProjectsBillingShowCommand;
 use Vented\Commands\ProjectsBlockStoragesBackupsCommand;
 use Vented\Commands\ProjectsBlockStoragesDestroyCommand;
+use Vented\Commands\ProjectsBlockStoragesEraseCommand;
 use Vented\Commands\ProjectsBlockStoragesIndexCommand;
 use Vented\Commands\ProjectsBlockStoragesShowCommand;
 use Vented\Commands\ProjectsBlockStoragesStoreCommand;
@@ -156,6 +158,15 @@ use Vented\Commands\ProjectsEmailDomainsShowCommand;
 use Vented\Commands\ProjectsEmailDomainsStoreCommand;
 use Vented\Commands\ProjectsErrorPagesShowCommand;
 use Vented\Commands\ProjectsErrorPagesUpdateCommand;
+use Vented\Commands\ProjectsFirewallIpFilteringShowCommand;
+use Vented\Commands\ProjectsFirewallRuleChecksStoreCommand;
+use Vented\Commands\ProjectsFirewallRulesetsDestroyCommand;
+use Vented\Commands\ProjectsFirewallRulesetsIndexCommand;
+use Vented\Commands\ProjectsFirewallRulesetsShowCommand;
+use Vented\Commands\ProjectsFirewallRulesetsStoreCommand;
+use Vented\Commands\ProjectsFirewallRulesetsUpdateCommand;
+use Vented\Commands\ProjectsFirewallShowCommand;
+use Vented\Commands\ProjectsFirewallUpdateCommand;
 use Vented\Commands\ProjectsGitConnectionsBranchesCommand;
 use Vented\Commands\ProjectsGitConnectionsFrameworkCommand;
 use Vented\Commands\ProjectsGitConnectionsRepositoriesCommand;
@@ -323,6 +334,7 @@ final class CommandRegistry
         ProjectsAppsStartCommand::class,
         ProjectsAppsStopCommand::class,
         ProjectsAppsStorageCommand::class,
+        ProjectsAppsStorageSlotsCommand::class,
         ProjectsAppsStoreCommand::class,
         ProjectsAppsTerminalCommand::class,
         ProjectsAppsUpdateCommand::class,
@@ -343,6 +355,7 @@ final class CommandRegistry
         ProjectsBillingShowCommand::class,
         ProjectsBlockStoragesBackupsCommand::class,
         ProjectsBlockStoragesDestroyCommand::class,
+        ProjectsBlockStoragesEraseCommand::class,
         ProjectsBlockStoragesIndexCommand::class,
         ProjectsBlockStoragesShowCommand::class,
         ProjectsBlockStoragesStoreCommand::class,
@@ -409,6 +422,15 @@ final class CommandRegistry
         ProjectsEmailDomainsStoreCommand::class,
         ProjectsErrorPagesShowCommand::class,
         ProjectsErrorPagesUpdateCommand::class,
+        ProjectsFirewallIpFilteringShowCommand::class,
+        ProjectsFirewallRuleChecksStoreCommand::class,
+        ProjectsFirewallRulesetsDestroyCommand::class,
+        ProjectsFirewallRulesetsIndexCommand::class,
+        ProjectsFirewallRulesetsShowCommand::class,
+        ProjectsFirewallRulesetsStoreCommand::class,
+        ProjectsFirewallRulesetsUpdateCommand::class,
+        ProjectsFirewallShowCommand::class,
+        ProjectsFirewallUpdateCommand::class,
         ProjectsGitConnectionsBranchesCommand::class,
         ProjectsGitConnectionsFrameworkCommand::class,
         ProjectsGitConnectionsRepositoriesCommand::class,

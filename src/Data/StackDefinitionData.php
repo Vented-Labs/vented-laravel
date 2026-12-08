@@ -19,6 +19,7 @@ final readonly class StackDefinitionData
         public bool $can_provision,
         public array $configuration,
         public string $description,
+        public ?FormOption $firewall_ruleset,
         public string $icon,
         public string $identifier,
         public bool $link_available,
@@ -41,6 +42,7 @@ final readonly class StackDefinitionData
             can_provision: (bool) $data['can_provision'],
             configuration: array_map(static fn (mixed $value): StackConfigurationFieldData => StackConfigurationFieldData::fromArray(self::objectValue($value)), self::listValue($data['configuration'])),
             description: (string) $data['description'],
+            firewall_ruleset: $data['firewall_ruleset'] === null ? null : FormOption::fromArray(self::objectValue($data['firewall_ruleset'])),
             icon: (string) $data['icon'],
             identifier: (string) $data['identifier'],
             link_available: (bool) $data['link_available'],
@@ -64,6 +66,7 @@ final readonly class StackDefinitionData
         $data['can_provision'] = $this->can_provision;
         $data['configuration'] = array_map(static fn (StackConfigurationFieldData $value) => $value->toArray(), $this->configuration);
         $data['description'] = $this->description;
+        $data['firewall_ruleset'] = $this->firewall_ruleset === null ? null : $this->firewall_ruleset->toArray();
         $data['icon'] = $this->icon;
         $data['identifier'] = $this->identifier;
         $data['link_available'] = $this->link_available;

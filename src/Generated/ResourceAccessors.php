@@ -19,6 +19,7 @@ use Vented\Resources\AppLogsResource;
 use Vented\Resources\ApprovalDeviceDecisionsResource;
 use Vented\Resources\ApprovalDevicesResource;
 use Vented\Resources\AppsResource;
+use Vented\Resources\AppStorageSlotsResource;
 use Vented\Resources\BackupsResource;
 use Vented\Resources\BillingCancellationsResource;
 use Vented\Resources\BillingChangesResource;
@@ -57,6 +58,10 @@ use Vented\Resources\EmailDomainAccessResource;
 use Vented\Resources\EmailDomainLogsResource;
 use Vented\Resources\EmailDomainsResource;
 use Vented\Resources\ErrorPagesResource;
+use Vented\Resources\FirewallIpFilteringResource;
+use Vented\Resources\FirewallResource;
+use Vented\Resources\FirewallRuleChecksResource;
+use Vented\Resources\FirewallRulesetsResource;
 use Vented\Resources\FlowRunsResource;
 use Vented\Resources\FlowsResource;
 use Vented\Resources\GettingStartedResource;
@@ -171,6 +176,11 @@ trait ResourceAccessors
     public function appLogs(): AppLogsResource
     {
         return new AppLogsResource($this);
+    }
+
+    public function appStorageSlots(): AppStorageSlotsResource
+    {
+        return new AppStorageSlotsResource($this);
     }
 
     public function approvalDeviceDecisions(): ApprovalDeviceDecisionsResource
@@ -376,6 +386,26 @@ trait ResourceAccessors
     public function errorPages(): ErrorPagesResource
     {
         return new ErrorPagesResource($this);
+    }
+
+    public function firewall(): FirewallResource
+    {
+        return new FirewallResource($this);
+    }
+
+    public function firewallIpFiltering(): FirewallIpFilteringResource
+    {
+        return new FirewallIpFilteringResource($this);
+    }
+
+    public function firewallRuleChecks(): FirewallRuleChecksResource
+    {
+        return new FirewallRuleChecksResource($this);
+    }
+
+    public function firewallRulesets(): FirewallRulesetsResource
+    {
+        return new FirewallRulesetsResource($this);
     }
 
     public function flowRuns(): FlowRunsResource

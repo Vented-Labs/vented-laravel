@@ -11,6 +11,7 @@ final readonly class StoreManagedStackData
      * @param  list<StoreManagedStackMemberData>  $members
      */
     public function __construct(
+        public bool $apply_firewall,
         public array $configuration,
         public string $definition_revision,
         public array $members,
@@ -24,6 +25,7 @@ final readonly class StoreManagedStackData
     public static function fromArray(array $data): self
     {
         return new self(
+            apply_firewall: (bool) $data['apply_firewall'],
             configuration: self::objectValue($data['configuration']),
             definition_revision: (string) $data['definition_revision'],
             members: array_map(static fn (mixed $value): StoreManagedStackMemberData => StoreManagedStackMemberData::fromArray(self::objectValue($value)), self::listValue($data['members'])),
@@ -38,6 +40,7 @@ final readonly class StoreManagedStackData
     public function toArray(): array
     {
         $data = [];
+        $data['apply_firewall'] = $this->apply_firewall;
         $data['configuration'] = $this->configuration;
         $data['definition_revision'] = $this->definition_revision;
         $data['members'] = array_map(static fn (StoreManagedStackMemberData $value) => $value->toArray(), $this->members);

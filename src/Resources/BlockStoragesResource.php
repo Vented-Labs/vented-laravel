@@ -55,6 +55,23 @@ final readonly class BlockStoragesResource
     }
 
     /**
+     * Erase a block storage volume
+     *
+     * Operation: projects.block-storages.erase
+     *
+     * @param  array<string, mixed>  $query
+     * @return ResourceResult<BlockStorageData>
+     */
+    public function erase(string $project, string $environment, string $storage, array $query = []): ResourceResult
+    {
+        $operation = $this->client->operation('POST', '/projects/{project}/{environment}/block-storages/{storage}/erase')
+            ->withPathParameters(['project' => $project, 'environment' => $environment, 'storage' => $storage])
+            ->withQuery($query);
+
+        return $operation->resource(static fn (array $resource): BlockStorageData => BlockStorageData::fromArray(self::attributes($resource, true)));
+    }
+
+    /**
      * Show block storage overview
      *
      * Operation: projects.block-storages.show
