@@ -2,6 +2,10 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.88.0 - 2026-12-08
+
+- App slots. `AppsIndexMeta` gains `capacity` (`ResourceUsageMetricData`): apps and counted services across the project against its plan's slots, null without a settled plan.
+
 ## 0.87.0 - 2026-12-08
 
 - Linked repositories. A project's linked repositories resource (list, link) with `GitRepositoryData`, `GitRepositoriesIndexMeta` and `StoreGitRepositoryData`. `StoreBuildConfigData` and `UpdateBuildConfigData` gain `git_repository_id`, for building a repository a person linked to the project.

@@ -8,6 +8,7 @@ final readonly class AppsIndexMeta
 {
     public function __construct(
         public bool $can_update,
+        public ?ResourceUsageMetricData $capacity,
         public AppsIndexMetaFormOptions $form_options,
         public string $location_id,
         public ?string $location_name,
@@ -20,6 +21,7 @@ final readonly class AppsIndexMeta
     {
         return new self(
             can_update: (bool) $data['can_update'],
+            capacity: $data['capacity'] === null ? null : ResourceUsageMetricData::fromArray(self::objectValue($data['capacity'])),
             form_options: AppsIndexMetaFormOptions::fromArray(self::objectValue($data['form_options'])),
             location_id: (string) $data['location_id'],
             location_name: $data['location_name'] === null ? null : (string) $data['location_name'],
@@ -33,6 +35,7 @@ final readonly class AppsIndexMeta
     {
         $data = [];
         $data['can_update'] = $this->can_update;
+        $data['capacity'] = $this->capacity === null ? null : $this->capacity->toArray();
         $data['form_options'] = $this->form_options->toArray();
         $data['location_id'] = $this->location_id;
         $data['location_name'] = $this->location_name === null ? null : $this->location_name;
