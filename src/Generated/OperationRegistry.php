@@ -122,6 +122,8 @@ use Vented\Commands\ProjectsDeploysStoreCommand;
 use Vented\Commands\ProjectsDeploysUpdateCommand;
 use Vented\Commands\ProjectsDestroyCommand;
 use Vented\Commands\ProjectsDevelopersIndexCommand;
+use Vented\Commands\ProjectsDevelopersRepositoriesCommand;
+use Vented\Commands\ProjectsDevelopersRepositoriesStoreCommand;
 use Vented\Commands\ProjectsDnsCertificatesBindingsDestroyCommand;
 use Vented\Commands\ProjectsDnsCertificatesBindingsUpdateCommand;
 use Vented\Commands\ProjectsDnsCertificatesDestroyCommand;
@@ -1540,6 +1542,28 @@ final class OperationRegistry
             'commandClass' => ProjectsDevelopersIndexCommand::class,
             'pathParameters' => ['project', 'environment'],
             'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.developers.repositories' => [
+            'operationId' => 'projects.developers.repositories',
+            'resource' => 'developerRepositories',
+            'action' => 'list',
+            'commandName' => 'vented:developer-repositories:list',
+            'commandClass' => ProjectsDevelopersRepositoriesCommand::class,
+            'pathParameters' => ['project', 'environment'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.developers.repositories.store' => [
+            'operationId' => 'projects.developers.repositories.store',
+            'resource' => 'developerRepositories',
+            'action' => 'create',
+            'commandName' => 'vented:developer-repositories:create',
+            'commandClass' => ProjectsDevelopersRepositoriesStoreCommand::class,
+            'pathParameters' => ['project', 'environment'],
+            'hasBody' => true,
             'destructive' => false,
             'binary' => false,
         ],

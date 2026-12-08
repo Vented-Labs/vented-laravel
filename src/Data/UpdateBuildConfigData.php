@@ -20,6 +20,7 @@ final readonly class UpdateBuildConfigData
         public string|null|OptionalValue $deploy_path = OptionalValue::Missing,
         public DeployType|OptionalValue $deploy_type = OptionalValue::Missing,
         public string|null|OptionalValue $git_connection_id = OptionalValue::Missing,
+        public string|null|OptionalValue $git_repository_id = OptionalValue::Missing,
         public string|null|OptionalValue $health_check_path = OptionalValue::Missing,
         public string|null|OptionalValue $install_command = OptionalValue::Missing,
         public string|OptionalValue $name = OptionalValue::Missing,
@@ -47,6 +48,7 @@ final readonly class UpdateBuildConfigData
             deploy_path: array_key_exists('deploy_path', $data) ? $data['deploy_path'] === null ? null : (string) $data['deploy_path'] : OptionalValue::Missing,
             deploy_type: array_key_exists('deploy_type', $data) ? DeployType::from((string) $data['deploy_type']) : OptionalValue::Missing,
             git_connection_id: array_key_exists('git_connection_id', $data) ? $data['git_connection_id'] === null ? null : (string) $data['git_connection_id'] : OptionalValue::Missing,
+            git_repository_id: array_key_exists('git_repository_id', $data) ? $data['git_repository_id'] === null ? null : (string) $data['git_repository_id'] : OptionalValue::Missing,
             health_check_path: array_key_exists('health_check_path', $data) ? $data['health_check_path'] === null ? null : (string) $data['health_check_path'] : OptionalValue::Missing,
             install_command: array_key_exists('install_command', $data) ? $data['install_command'] === null ? null : (string) $data['install_command'] : OptionalValue::Missing,
             name: array_key_exists('name', $data) ? (string) $data['name'] : OptionalValue::Missing,
@@ -88,6 +90,9 @@ final readonly class UpdateBuildConfigData
         }
         if ($this->git_connection_id !== OptionalValue::Missing) {
             $data['git_connection_id'] = $this->git_connection_id === null ? null : $this->git_connection_id;
+        }
+        if ($this->git_repository_id !== OptionalValue::Missing) {
+            $data['git_repository_id'] = $this->git_repository_id === null ? null : $this->git_repository_id;
         }
         if ($this->health_check_path !== OptionalValue::Missing) {
             $data['health_check_path'] = $this->health_check_path === null ? null : $this->health_check_path;

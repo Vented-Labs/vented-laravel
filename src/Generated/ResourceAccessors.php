@@ -44,6 +44,7 @@ use Vented\Resources\BuildConfigTriggersResource;
 use Vented\Resources\BuildGroupsResource;
 use Vented\Resources\BuildOutputResource;
 use Vented\Resources\DeploysResource;
+use Vented\Resources\DeveloperRepositoriesResource;
 use Vented\Resources\DevelopersResource;
 use Vented\Resources\DnsCertificateBindingsResource;
 use Vented\Resources\DnsCertificatesResource;
@@ -310,6 +311,11 @@ trait ResourceAccessors
     public function deploys(): DeploysResource
     {
         return new DeploysResource($this);
+    }
+
+    public function developerRepositories(): DeveloperRepositoriesResource
+    {
+        return new DeveloperRepositoriesResource($this);
     }
 
     public function developers(): DevelopersResource

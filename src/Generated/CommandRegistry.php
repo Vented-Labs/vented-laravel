@@ -122,6 +122,8 @@ use Vented\Commands\ProjectsDeploysStoreCommand;
 use Vented\Commands\ProjectsDeploysUpdateCommand;
 use Vented\Commands\ProjectsDestroyCommand;
 use Vented\Commands\ProjectsDevelopersIndexCommand;
+use Vented\Commands\ProjectsDevelopersRepositoriesCommand;
+use Vented\Commands\ProjectsDevelopersRepositoriesStoreCommand;
 use Vented\Commands\ProjectsDnsCertificatesBindingsDestroyCommand;
 use Vented\Commands\ProjectsDnsCertificatesBindingsUpdateCommand;
 use Vented\Commands\ProjectsDnsCertificatesDestroyCommand;
@@ -373,6 +375,8 @@ final class CommandRegistry
         ProjectsDeploysUpdateCommand::class,
         ProjectsDestroyCommand::class,
         ProjectsDevelopersIndexCommand::class,
+        ProjectsDevelopersRepositoriesCommand::class,
+        ProjectsDevelopersRepositoriesStoreCommand::class,
         ProjectsDnsCertificatesBindingsDestroyCommand::class,
         ProjectsDnsCertificatesBindingsUpdateCommand::class,
         ProjectsDnsCertificatesDestroyCommand::class,

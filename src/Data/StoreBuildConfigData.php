@@ -19,6 +19,7 @@ final readonly class StoreBuildConfigData
         public ?string $deploy_path,
         public DeployType $deploy_type,
         public ?string $git_connection_id,
+        public ?string $git_repository_id,
         public ?string $health_check_path,
         public ?string $install_command,
         public string $name,
@@ -46,6 +47,7 @@ final readonly class StoreBuildConfigData
             deploy_path: $data['deploy_path'] === null ? null : (string) $data['deploy_path'],
             deploy_type: DeployType::from((string) $data['deploy_type']),
             git_connection_id: $data['git_connection_id'] === null ? null : (string) $data['git_connection_id'],
+            git_repository_id: $data['git_repository_id'] === null ? null : (string) $data['git_repository_id'],
             health_check_path: $data['health_check_path'] === null ? null : (string) $data['health_check_path'],
             install_command: $data['install_command'] === null ? null : (string) $data['install_command'],
             name: (string) $data['name'],
@@ -74,6 +76,7 @@ final readonly class StoreBuildConfigData
         $data['deploy_path'] = $this->deploy_path === null ? null : $this->deploy_path;
         $data['deploy_type'] = $this->deploy_type->value;
         $data['git_connection_id'] = $this->git_connection_id === null ? null : $this->git_connection_id;
+        $data['git_repository_id'] = $this->git_repository_id === null ? null : $this->git_repository_id;
         $data['health_check_path'] = $this->health_check_path === null ? null : $this->health_check_path;
         $data['install_command'] = $this->install_command === null ? null : $this->install_command;
         $data['name'] = $this->name;

@@ -2,6 +2,10 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.87.0 - 2026-12-08
+
+- Linked repositories. A project's linked repositories resource (list, link) with `GitRepositoryData`, `GitRepositoriesIndexMeta` and `StoreGitRepositoryData`. `StoreBuildConfigData` and `UpdateBuildConfigData` gain `git_repository_id`, for building a repository a person linked to the project.
+
 ## 0.86.0 - 2026-12-07
 
 - AI agent connections. `AiAgentConnectionData` gains `all_projects`, for a connection that reaches every project in the organization, and `reconnect_for_new_tools`.

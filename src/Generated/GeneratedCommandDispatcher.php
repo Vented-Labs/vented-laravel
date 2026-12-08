@@ -26,6 +26,7 @@ use Vented\Data\StoreDeployData;
 use Vented\Data\StoreEnvironmentSshKeyData;
 use Vented\Data\StoreFileData;
 use Vented\Data\StoreFileUploadData;
+use Vented\Data\StoreGitRepositoryData;
 use Vented\Data\StoreGitSyncResolutionData;
 use Vented\Data\StoreInviteData;
 use Vented\Data\StoreManagedStackCandidatesData;
@@ -689,6 +690,17 @@ final class GeneratedCommandDispatcher
             'projects.developers.index' => $client->developers()->list(
                 project: self::stringPath($path, 'project'),
                 environment: self::stringPath($path, 'environment'),
+                query: $query,
+            ),
+            'projects.developers.repositories' => $client->developerRepositories()->list(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                query: $query,
+            ),
+            'projects.developers.repositories.store' => $client->developerRepositories()->create(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                data: StoreGitRepositoryData::fromArray($data),
                 query: $query,
             ),
             'projects.dns.certificates.bindings.destroy' => $client->dnsCertificateBindings()->delete(
