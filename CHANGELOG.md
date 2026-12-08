@@ -2,6 +2,10 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.89.0 - 2026-12-08
+
+- Git connection options. `GitConnectionOption` gains `manage_url`: where the account's owner chooses which repositories Vented can see, null when the provider has no such page.
+
 ## 0.88.0 - 2026-12-08
 
 - App slots. `AppsIndexMeta` gains `capacity` (`ResourceUsageMetricData`): apps and counted services across the project against its plan's slots, null without a settled plan.

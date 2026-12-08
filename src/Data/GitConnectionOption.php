@@ -13,6 +13,7 @@ final readonly class GitConnectionOption
         public string $label,
         public bool $lists_branches,
         public bool $lists_repositories,
+        public ?string $manage_url,
         public string $provider,
         public bool $receives_pushes,
         public ?string $repository_url,
@@ -31,6 +32,7 @@ final readonly class GitConnectionOption
             label: (string) $data['label'],
             lists_branches: (bool) $data['lists_branches'],
             lists_repositories: (bool) $data['lists_repositories'],
+            manage_url: $data['manage_url'] === null ? null : (string) $data['manage_url'],
             provider: (string) $data['provider'],
             receives_pushes: (bool) $data['receives_pushes'],
             repository_url: $data['repository_url'] === null ? null : (string) $data['repository_url'],
@@ -50,6 +52,7 @@ final readonly class GitConnectionOption
         $data['label'] = $this->label;
         $data['lists_branches'] = $this->lists_branches;
         $data['lists_repositories'] = $this->lists_repositories;
+        $data['manage_url'] = $this->manage_url === null ? null : $this->manage_url;
         $data['provider'] = $this->provider;
         $data['receives_pushes'] = $this->receives_pushes;
         $data['repository_url'] = $this->repository_url === null ? null : $this->repository_url;
