@@ -2,6 +2,11 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.91.0 - 2026-12-08
+
+- Access. A project's access resource (`AccessResource`: show, update with `UpdateAccessData`, `UpdateAccessTargetData` and `UpdateAccessPolicyData`, sign-ins list, and sign everyone out) as `AccessData` with `AccessTargetData`, `AccessPolicyData`, `AccessSignInData`, `AccessShowMeta`, `AccessFormOptions` and `AccessDomainsData`. New enums `AccessMethod`, `AccessStatus` and `AccessTargetType`, each operation with its command.
+- `AppBindingsForAppIndexMeta` gains `access` (`AccessDomainsData`) for the app and static-site Domains pages.
+
 ## 0.90.0 - 2026-12-08
 
 - Firewall. A project's firewall resource (show, update with `UpdateFirewallData`, `UpdateFirewallTargetData` and `UpdateFirewallPolicyData`) as `FirewallData`: the default policy, each app's and site's `FirewallTargetData`, the shared allow and deny lists, counts (`FirewallCountsData`, `FirewallCategoryCountData`, `FirewallRuleCountData`) and `FirewallShowMeta` with `FirewallFormOptions`. Custom rulesets (list, create with `StoreFirewallRulesetData`, show, update with `UpdateFirewallRulesetData`, delete) as `FirewallRulesetData` with `FirewallRuleData`, `FirewallRuleConditionData`, `FirewallRuleMatchData`, `FirewallRulesetUseData`, `FirewallRulesetsMeta` and `FirewallRulesetShowMeta`; rule checks (`CheckFirewallRulesData` → `FirewallRuleCheckData`, `FirewallRuleProblemData`); and the IP Filtering page. New enums `FirewallMode`, `FirewallLevel` and `FirewallTargetType`, each operation with its command.

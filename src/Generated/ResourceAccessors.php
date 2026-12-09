@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Vented\Generated;
 
+use Vented\Resources\AccessResource;
+use Vented\Resources\AccessSignInsResource;
+use Vented\Resources\AccessSignOutsResource;
 use Vented\Resources\AccountAppsResource;
 use Vented\Resources\AccountBillingResource;
 use Vented\Resources\AccountInvoicesResource;
@@ -118,6 +121,21 @@ use Vented\Resources\TwoFactorResource;
 
 trait ResourceAccessors
 {
+    public function access(): AccessResource
+    {
+        return new AccessResource($this);
+    }
+
+    public function accessSignIns(): AccessSignInsResource
+    {
+        return new AccessSignInsResource($this);
+    }
+
+    public function accessSignOuts(): AccessSignOutsResource
+    {
+        return new AccessSignOutsResource($this);
+    }
+
     public function account(): AccountResource
     {
         return new AccountResource($this);

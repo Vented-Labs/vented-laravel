@@ -52,6 +52,10 @@ use Vented\Commands\NotificationsIndexCommand;
 use Vented\Commands\NotificationsReadAllCommand;
 use Vented\Commands\NotificationsReadCommand;
 use Vented\Commands\PlatformLocationsIndexCommand;
+use Vented\Commands\ProjectsAccessShowCommand;
+use Vented\Commands\ProjectsAccessSignInsIndexCommand;
+use Vented\Commands\ProjectsAccessSignOutsStoreCommand;
+use Vented\Commands\ProjectsAccessUpdateCommand;
 use Vented\Commands\ProjectsAppsBindingsCommand;
 use Vented\Commands\ProjectsAppsBindingsDestroyCommand;
 use Vented\Commands\ProjectsAppsBindingsRotateCommand;
@@ -783,6 +787,50 @@ final class OperationRegistry
             'commandClass' => PlatformLocationsIndexCommand::class,
             'pathParameters' => [],
             'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.access.show' => [
+            'operationId' => 'projects.access.show',
+            'resource' => 'access',
+            'action' => 'find',
+            'commandName' => 'vented:access:show',
+            'commandClass' => ProjectsAccessShowCommand::class,
+            'pathParameters' => ['project'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.access.sign-ins.index' => [
+            'operationId' => 'projects.access.sign-ins.index',
+            'resource' => 'accessSignIns',
+            'action' => 'list',
+            'commandName' => 'vented:access-sign-ins:list',
+            'commandClass' => ProjectsAccessSignInsIndexCommand::class,
+            'pathParameters' => ['project', 'accessPolicy'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.access.sign-outs.store' => [
+            'operationId' => 'projects.access.sign-outs.store',
+            'resource' => 'accessSignOuts',
+            'action' => 'create',
+            'commandName' => 'vented:access-sign-outs:create',
+            'commandClass' => ProjectsAccessSignOutsStoreCommand::class,
+            'pathParameters' => ['project', 'accessPolicy'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.access.update' => [
+            'operationId' => 'projects.access.update',
+            'resource' => 'access',
+            'action' => 'update',
+            'commandName' => 'vented:access:update',
+            'commandClass' => ProjectsAccessUpdateCommand::class,
+            'pathParameters' => ['project'],
+            'hasBody' => true,
             'destructive' => false,
             'binary' => false,
         ],

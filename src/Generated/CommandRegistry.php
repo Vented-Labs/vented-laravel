@@ -52,6 +52,10 @@ use Vented\Commands\NotificationsIndexCommand;
 use Vented\Commands\NotificationsReadAllCommand;
 use Vented\Commands\NotificationsReadCommand;
 use Vented\Commands\PlatformLocationsIndexCommand;
+use Vented\Commands\ProjectsAccessShowCommand;
+use Vented\Commands\ProjectsAccessSignInsIndexCommand;
+use Vented\Commands\ProjectsAccessSignOutsStoreCommand;
+use Vented\Commands\ProjectsAccessUpdateCommand;
 use Vented\Commands\ProjectsAppsBindingsCommand;
 use Vented\Commands\ProjectsAppsBindingsDestroyCommand;
 use Vented\Commands\ProjectsAppsBindingsRotateCommand;
@@ -316,6 +320,10 @@ final class CommandRegistry
         NotificationsReadCommand::class,
         NotificationsReadAllCommand::class,
         PlatformLocationsIndexCommand::class,
+        ProjectsAccessShowCommand::class,
+        ProjectsAccessSignInsIndexCommand::class,
+        ProjectsAccessSignOutsStoreCommand::class,
+        ProjectsAccessUpdateCommand::class,
         ProjectsAppsBindingsCommand::class,
         ProjectsAppsBindingsDestroyCommand::class,
         ProjectsAppsBindingsRotateCommand::class,

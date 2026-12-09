@@ -49,6 +49,7 @@ use Vented\Data\StoreTicketData;
 use Vented\Data\StoreTunnelData;
 use Vented\Data\StoreZoneData;
 use Vented\Data\TransferOrganizationData;
+use Vented\Data\UpdateAccessData;
 use Vented\Data\UpdateAccountSettingsData;
 use Vented\Data\UpdateApiTokenData;
 use Vented\Data\UpdateAppBindingData;
@@ -279,6 +280,25 @@ final class GeneratedCommandDispatcher
                 query: $query,
             ),
             'platform-locations.index' => $client->platformLocations()->list(
+                query: $query,
+            ),
+            'projects.access.show' => $client->access()->find(
+                project: self::stringPath($path, 'project'),
+                query: $query,
+            ),
+            'projects.access.sign-ins.index' => $client->accessSignIns()->list(
+                project: self::stringPath($path, 'project'),
+                accessPolicy: self::stringPath($path, 'accessPolicy'),
+                query: $query,
+            ),
+            'projects.access.sign-outs.store' => $client->accessSignOuts()->create(
+                project: self::stringPath($path, 'project'),
+                accessPolicy: self::stringPath($path, 'accessPolicy'),
+                query: $query,
+            ),
+            'projects.access.update' => $client->access()->update(
+                project: self::stringPath($path, 'project'),
+                data: UpdateAccessData::fromArray($data),
                 query: $query,
             ),
             'projects.apps.bindings' => $client->appBindings()->list(

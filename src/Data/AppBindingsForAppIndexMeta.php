@@ -10,6 +10,7 @@ final readonly class AppBindingsForAppIndexMeta
      * @param  list<TelemetryRequestDomain>|null  $requests
      */
     public function __construct(
+        public ?AccessDomainsData $access,
         public ?FormOption $current_app,
         public AppBindingsForAppIndexMetaFormOptions $form_options,
         public ?array $requests,
@@ -22,6 +23,7 @@ final readonly class AppBindingsForAppIndexMeta
     public static function fromArray(array $data): self
     {
         return new self(
+            access: $data['access'] === null ? null : AccessDomainsData::fromArray(self::objectValue($data['access'])),
             current_app: $data['current_app'] === null ? null : FormOption::fromArray(self::objectValue($data['current_app'])),
             form_options: AppBindingsForAppIndexMetaFormOptions::fromArray(self::objectValue($data['form_options'])),
             requests: $data['requests'] === null ? null : array_map(static fn (mixed $value): TelemetryRequestDomain => TelemetryRequestDomain::fromArray(self::objectValue($value)), self::listValue($data['requests'])),
@@ -35,6 +37,7 @@ final readonly class AppBindingsForAppIndexMeta
     public function toArray(): array
     {
         $data = [];
+        $data['access'] = $this->access === null ? null : $this->access->toArray();
         $data['current_app'] = $this->current_app === null ? null : $this->current_app->toArray();
         $data['form_options'] = $this->form_options->toArray();
         $data['requests'] = $this->requests === null ? null : array_map(static fn (TelemetryRequestDomain $value) => $value->toArray(), $this->requests);
