@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Vented\Data;
 
+use Vented\Enums\BuildPreset;
 use Vented\Enums\DeployType;
 
 final readonly class StoreBuildConfigData
@@ -24,6 +25,7 @@ final readonly class StoreBuildConfigData
         public ?string $install_command,
         public string $name,
         public ?string $post_release_command,
+        public ?BuildPreset $preset,
         public ?string $publish_directory,
         public ?string $release_command,
         public ?string $repository,
@@ -52,6 +54,7 @@ final readonly class StoreBuildConfigData
             install_command: $data['install_command'] === null ? null : (string) $data['install_command'],
             name: (string) $data['name'],
             post_release_command: $data['post_release_command'] === null ? null : (string) $data['post_release_command'],
+            preset: $data['preset'] === null ? null : BuildPreset::from((string) $data['preset']),
             publish_directory: $data['publish_directory'] === null ? null : (string) $data['publish_directory'],
             release_command: $data['release_command'] === null ? null : (string) $data['release_command'],
             repository: $data['repository'] === null ? null : (string) $data['repository'],
@@ -81,6 +84,7 @@ final readonly class StoreBuildConfigData
         $data['install_command'] = $this->install_command === null ? null : $this->install_command;
         $data['name'] = $this->name;
         $data['post_release_command'] = $this->post_release_command === null ? null : $this->post_release_command;
+        $data['preset'] = $this->preset === null ? null : $this->preset->value;
         $data['publish_directory'] = $this->publish_directory === null ? null : $this->publish_directory;
         $data['release_command'] = $this->release_command === null ? null : $this->release_command;
         $data['repository'] = $this->repository === null ? null : $this->repository;

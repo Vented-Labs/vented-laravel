@@ -2,6 +2,30 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.97.0 - 2026-12-11
+
+- DNS and edge providers. `DnsZonesResource` gains `detectProvider`, `providerSyncPlan`, `syncProvider`, `edgeSettings`, `updateEdgeSettings`, `updateAuthenticatedOriginPulls`, `updateCachePurgeOnDeploy`, `purgeCache`, `installOriginCertificate`, `bindingConflicts` and `updateBindingProxy`; `CertificatesResource` gains `rotate`; `OrganizationsResource` gains `dnsProviders`, `connectDnsProvider`, `verifyDnsProvider`, `shareDnsProvider` and `disconnectDnsProvider`. `DnsZoneData` replaces `services` with `dns_mode` (`DnsManagementMode`) and linked provider status, `DnsZoneBindingData` gains `proxy_mode` (`ProxyMode`), and `CertificateData` gains `provider`, `managed_by_provider` and `can_rotate`.
+
+## 0.96.0 - 2026-12-10
+
+- `DeployData` gains `environment` (`PortfolioEnvironmentRef`), whose `slug` is the environment segment of the deploy's URLs. `ProjectsHomeMeta` gains `mcp_server_url` and `agent_clients`.
+
+## 0.95.0 - 2026-12-10
+
+- App overview. `AppShowMeta` gains `state` (`AppOverviewStateData` with `AppOverviewActionData`), `serving` (`AppServingData`), `deploy_history` (`AppDeployRunData`), `deploy_stats` (`AppDeployStatsData`), `readiness` (`AppReadinessStepData`) and `domains` (`AppDomainData` with `AppDomainRecordData`). New enums `AppOverviewState`, `AppOverviewAction`, `AppReadinessStep` and `AppReadinessStepState`.
+
+## 0.94.0 - 2026-12-09
+
+- Cross-region environment moves. `EnvironmentsResource` gains `preflightLocationMove`, `startLocationMove` and `cancelLocationMove`, backed by `EnvironmentMoveData`, `EnvironmentMovePreflightData`, `RequestEnvironmentMoveData`, `EnvironmentMoveStatus` and `ProjectRegionMoveMeta` on `SettingsShowMeta` and `EnvironmentData`.
+
+## 0.93.0 - 2026-12-09
+
+- `GitRepositoryData` gains `builds` (`GitRepositoryBuildData`): the build configurations in the environment that build the repository, each with its branch. `GitRepositoriesIndexMeta` gains `build_configs_url`.
+
+## 0.92.0 - 2026-12-09
+
+- `AgentApprovalData` gains `steps`: the changes a plan approval makes, one entry per step.
+
 ## 0.91.0 - 2026-12-08
 
 - Access. A project's access resource (`AccessResource`: show, update with `UpdateAccessData`, `UpdateAccessTargetData` and `UpdateAccessPolicyData`, sign-ins list, and sign everyone out) as `AccessData` with `AccessTargetData`, `AccessPolicyData`, `AccessSignInData`, `AccessShowMeta`, `AccessFormOptions` and `AccessDomainsData`. New enums `AccessMethod`, `AccessStatus` and `AccessTargetType`, each operation with its command.

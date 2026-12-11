@@ -6,6 +6,7 @@ namespace Vented\Resources;
 
 use Vented\Data\AppData;
 use Vented\Data\AppLifecycleData;
+use Vented\Data\AppSecurityData;
 use Vented\Data\AppSetupData;
 use Vented\Data\StoreAppData;
 use Vented\Data\UpdateAppData;
@@ -129,6 +130,23 @@ final readonly class AppsResource
             ->withQuery($query);
 
         return $operation->resource(static fn (array $resource): AppData => AppData::fromArray(self::attributes($resource, true)));
+    }
+
+    /**
+     * Show app security
+     *
+     * Operation: projects.apps.security
+     *
+     * @param  array<string, mixed>  $query
+     * @return ResourceResult<AppSecurityData>
+     */
+    public function security(string $project, string $environment, string $app, array $query = []): ResourceResult
+    {
+        $operation = $this->client->operation('GET', '/projects/{project}/{environment}/apps/{app}/security')
+            ->withPathParameters(['project' => $project, 'environment' => $environment, 'app' => $app])
+            ->withQuery($query);
+
+        return $operation->resource(static fn (array $resource): AppSecurityData => AppSecurityData::fromArray(self::attributes($resource, true)));
     }
 
     /**

@@ -11,6 +11,7 @@ final readonly class SettingsShowMeta
      */
     public function __construct(
         public SettingsShowMetaCapabilities $capabilities,
+        public ?ProjectRegionMoveMeta $region,
         public array $settings_groups,
     ) {}
 
@@ -21,6 +22,7 @@ final readonly class SettingsShowMeta
     {
         return new self(
             capabilities: SettingsShowMetaCapabilities::fromArray(self::objectValue($data['capabilities'])),
+            region: $data['region'] === null ? null : ProjectRegionMoveMeta::fromArray(self::objectValue($data['region'])),
             settings_groups: array_map(static fn (mixed $value): SettingsGroup => SettingsGroup::fromArray(self::objectValue($value)), self::listValue($data['settings_groups'])),
         );
     }
@@ -32,6 +34,7 @@ final readonly class SettingsShowMeta
     {
         $data = [];
         $data['capabilities'] = $this->capabilities->toArray();
+        $data['region'] = $this->region === null ? null : $this->region->toArray();
         $data['settings_groups'] = array_map(static fn (SettingsGroup $value) => $value->toArray(), $this->settings_groups);
 
         return $data;

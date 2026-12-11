@@ -14,6 +14,7 @@ final readonly class StoreAppBindingData
         public string $bindable_id,
         public BindableType $bindable_type,
         public ?string $certificate_id,
+        public bool $confirm_replace_existing_records,
         public string $environment_id,
         public string $hostname,
         public ?int $port,
@@ -30,6 +31,7 @@ final readonly class StoreAppBindingData
             bindable_id: (string) $data['bindable_id'],
             bindable_type: BindableType::from((string) $data['bindable_type']),
             certificate_id: $data['certificate_id'] === null ? null : (string) $data['certificate_id'],
+            confirm_replace_existing_records: (bool) $data['confirm_replace_existing_records'],
             environment_id: (string) $data['environment_id'],
             hostname: (string) $data['hostname'],
             port: $data['port'] === null ? null : (int) $data['port'],
@@ -47,6 +49,7 @@ final readonly class StoreAppBindingData
         $data['bindable_id'] = $this->bindable_id;
         $data['bindable_type'] = $this->bindable_type->value;
         $data['certificate_id'] = $this->certificate_id === null ? null : $this->certificate_id;
+        $data['confirm_replace_existing_records'] = $this->confirm_replace_existing_records;
         $data['environment_id'] = $this->environment_id;
         $data['hostname'] = $this->hostname;
         $data['port'] = $this->port === null ? null : $this->port;

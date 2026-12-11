@@ -23,6 +23,7 @@ use Vented\Commands\AccountFlowsUpdateCommand;
 use Vented\Commands\AccountGettingStartedShowCommand;
 use Vented\Commands\AccountGettingStartedUpdateCommand;
 use Vented\Commands\AccountOrganizationsDestroyCommand;
+use Vented\Commands\AccountOrganizationsDnsProvidersIndexCommand;
 use Vented\Commands\AccountOrganizationsGitConnectionsIndexCommand;
 use Vented\Commands\AccountOrganizationsIndexCommand;
 use Vented\Commands\AccountOrganizationsInvitationsDestroyCommand;
@@ -68,6 +69,10 @@ use Vented\Commands\ProjectsAppsDomainsCommand;
 use Vented\Commands\ProjectsAppsIndexCommand;
 use Vented\Commands\ProjectsAppsLogsCommand;
 use Vented\Commands\ProjectsAppsRestartCommand;
+use Vented\Commands\ProjectsAppsSecurityCommand;
+use Vented\Commands\ProjectsAppsSecurityFindingsNotMalwareCommand;
+use Vented\Commands\ProjectsAppsSecurityFindingsQuarantineCommand;
+use Vented\Commands\ProjectsAppsSecurityFindingsRestoreCommand;
 use Vented\Commands\ProjectsAppsSetupCommand;
 use Vented\Commands\ProjectsAppsShowCommand;
 use Vented\Commands\ProjectsAppsSleepCommand;
@@ -134,18 +139,30 @@ use Vented\Commands\ProjectsDnsCertificatesBindingsDestroyCommand;
 use Vented\Commands\ProjectsDnsCertificatesBindingsUpdateCommand;
 use Vented\Commands\ProjectsDnsCertificatesDestroyCommand;
 use Vented\Commands\ProjectsDnsCertificatesIndexCommand;
+use Vented\Commands\ProjectsDnsCertificatesRotateCommand;
 use Vented\Commands\ProjectsDnsCertificatesShowCommand;
 use Vented\Commands\ProjectsDnsCertificatesStoreCommand;
 use Vented\Commands\ProjectsDnsCertificatesUpdateCommand;
+use Vented\Commands\ProjectsDnsProviderDetectIndexCommand;
 use Vented\Commands\ProjectsDnsSubdomainsIndexCommand;
+use Vented\Commands\ProjectsDnsZonesAopUpdateCommand;
+use Vented\Commands\ProjectsDnsZonesBindingsConflictsCommand;
 use Vented\Commands\ProjectsDnsZonesBindingsDestroyCommand;
 use Vented\Commands\ProjectsDnsZonesBindingsIndexCommand;
+use Vented\Commands\ProjectsDnsZonesBindingsProxyUpdateCommand;
 use Vented\Commands\ProjectsDnsZonesBindingsStoreCommand;
 use Vented\Commands\ProjectsDnsZonesBindingsTlsUpdateCommand;
 use Vented\Commands\ProjectsDnsZonesBindingsUpdateCommand;
+use Vented\Commands\ProjectsDnsZonesCachePurgeSettingUpdateCommand;
 use Vented\Commands\ProjectsDnsZonesDestroyCommand;
 use Vented\Commands\ProjectsDnsZonesExportCommand;
 use Vented\Commands\ProjectsDnsZonesIndexCommand;
+use Vented\Commands\ProjectsDnsZonesOriginCertificateStoreCommand;
+use Vented\Commands\ProjectsDnsZonesProviderEdgeSettingsShowCommand;
+use Vented\Commands\ProjectsDnsZonesProviderEdgeSettingsUpdateCommand;
+use Vented\Commands\ProjectsDnsZonesProviderPlanCommand;
+use Vented\Commands\ProjectsDnsZonesProviderSyncCommand;
+use Vented\Commands\ProjectsDnsZonesPurgeCacheStoreCommand;
 use Vented\Commands\ProjectsDnsZonesRecordsDestroyCommand;
 use Vented\Commands\ProjectsDnsZonesRecordsIndexCommand;
 use Vented\Commands\ProjectsDnsZonesRecordsStoreCommand;
@@ -176,6 +193,9 @@ use Vented\Commands\ProjectsGitConnectionsFrameworkCommand;
 use Vented\Commands\ProjectsGitConnectionsRepositoriesCommand;
 use Vented\Commands\ProjectsGitRepositoriesHostKeyTrustCommand;
 use Vented\Commands\ProjectsIndexCommand;
+use Vented\Commands\ProjectsLocationMovesCancelCommand;
+use Vented\Commands\ProjectsLocationMovesPreflightCommand;
+use Vented\Commands\ProjectsLocationMovesStoreCommand;
 use Vented\Commands\ProjectsMembersDestroyCommand;
 use Vented\Commands\ProjectsMembersIndexCommand;
 use Vented\Commands\ProjectsMembersInvitationsDestroyCommand;
@@ -291,6 +311,7 @@ final class CommandRegistry
         AccountGettingStartedShowCommand::class,
         AccountGettingStartedUpdateCommand::class,
         AccountOrganizationsDestroyCommand::class,
+        AccountOrganizationsDnsProvidersIndexCommand::class,
         AccountOrganizationsGitConnectionsIndexCommand::class,
         AccountOrganizationsIndexCommand::class,
         AccountOrganizationsInvitationsDestroyCommand::class,
@@ -336,6 +357,10 @@ final class CommandRegistry
         ProjectsAppsIndexCommand::class,
         ProjectsAppsLogsCommand::class,
         ProjectsAppsRestartCommand::class,
+        ProjectsAppsSecurityCommand::class,
+        ProjectsAppsSecurityFindingsNotMalwareCommand::class,
+        ProjectsAppsSecurityFindingsQuarantineCommand::class,
+        ProjectsAppsSecurityFindingsRestoreCommand::class,
         ProjectsAppsSetupCommand::class,
         ProjectsAppsShowCommand::class,
         ProjectsAppsSleepCommand::class,
@@ -402,18 +427,30 @@ final class CommandRegistry
         ProjectsDnsCertificatesBindingsUpdateCommand::class,
         ProjectsDnsCertificatesDestroyCommand::class,
         ProjectsDnsCertificatesIndexCommand::class,
+        ProjectsDnsCertificatesRotateCommand::class,
         ProjectsDnsCertificatesShowCommand::class,
         ProjectsDnsCertificatesStoreCommand::class,
         ProjectsDnsCertificatesUpdateCommand::class,
+        ProjectsDnsProviderDetectIndexCommand::class,
         ProjectsDnsSubdomainsIndexCommand::class,
+        ProjectsDnsZonesAopUpdateCommand::class,
+        ProjectsDnsZonesBindingsConflictsCommand::class,
         ProjectsDnsZonesBindingsDestroyCommand::class,
         ProjectsDnsZonesBindingsIndexCommand::class,
+        ProjectsDnsZonesBindingsProxyUpdateCommand::class,
         ProjectsDnsZonesBindingsStoreCommand::class,
         ProjectsDnsZonesBindingsTlsUpdateCommand::class,
         ProjectsDnsZonesBindingsUpdateCommand::class,
+        ProjectsDnsZonesCachePurgeSettingUpdateCommand::class,
         ProjectsDnsZonesDestroyCommand::class,
         ProjectsDnsZonesExportCommand::class,
         ProjectsDnsZonesIndexCommand::class,
+        ProjectsDnsZonesOriginCertificateStoreCommand::class,
+        ProjectsDnsZonesProviderEdgeSettingsShowCommand::class,
+        ProjectsDnsZonesProviderEdgeSettingsUpdateCommand::class,
+        ProjectsDnsZonesProviderPlanCommand::class,
+        ProjectsDnsZonesProviderSyncCommand::class,
+        ProjectsDnsZonesPurgeCacheStoreCommand::class,
         ProjectsDnsZonesRecordsDestroyCommand::class,
         ProjectsDnsZonesRecordsIndexCommand::class,
         ProjectsDnsZonesRecordsStoreCommand::class,
@@ -444,6 +481,9 @@ final class CommandRegistry
         ProjectsGitConnectionsRepositoriesCommand::class,
         ProjectsGitRepositoriesHostKeyTrustCommand::class,
         ProjectsIndexCommand::class,
+        ProjectsLocationMovesCancelCommand::class,
+        ProjectsLocationMovesPreflightCommand::class,
+        ProjectsLocationMovesStoreCommand::class,
         ProjectsMembersDestroyCommand::class,
         ProjectsMembersIndexCommand::class,
         ProjectsMembersInvitationsDestroyCommand::class,

@@ -11,6 +11,7 @@ final readonly class DnsZonesShowMeta
      */
     public function __construct(
         public DnsZonesIndexMetaFormOptions $form_options,
+        public ?ZoneProviderMeta $provider,
         public array $required_records,
     ) {}
 
@@ -21,6 +22,7 @@ final readonly class DnsZonesShowMeta
     {
         return new self(
             form_options: DnsZonesIndexMetaFormOptions::fromArray(self::objectValue($data['form_options'])),
+            provider: $data['provider'] === null ? null : ZoneProviderMeta::fromArray(self::objectValue($data['provider'])),
             required_records: array_map(static fn (mixed $value): DnsZoneRequiredRecord => DnsZoneRequiredRecord::fromArray(self::objectValue($value)), self::listValue($data['required_records'])),
         );
     }
@@ -32,6 +34,7 @@ final readonly class DnsZonesShowMeta
     {
         $data = [];
         $data['form_options'] = $this->form_options->toArray();
+        $data['provider'] = $this->provider === null ? null : $this->provider->toArray();
         $data['required_records'] = array_map(static fn (DnsZoneRequiredRecord $value) => $value->toArray(), $this->required_records);
 
         return $data;

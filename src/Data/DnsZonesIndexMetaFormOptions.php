@@ -7,11 +7,16 @@ namespace Vented\Data;
 final readonly class DnsZonesIndexMetaFormOptions
 {
     /**
-     * @param  list<FormOption>  $services
+     * @param  list<DnsManagementModeOption>  $dns_modes
+     * @param  list<DnsProviderOption>  $providers
      * @param  list<DnsZoneTypeOption>  $types
      */
     public function __construct(
-        public array $services,
+        public bool $can_manage_org_providers,
+        public array $dns_modes,
+        public ?string $org_providers_store_url,
+        public ?string $org_providers_url,
+        public array $providers,
         public array $types,
     ) {}
 
@@ -21,7 +26,11 @@ final readonly class DnsZonesIndexMetaFormOptions
     public static function fromArray(array $data): self
     {
         return new self(
-            services: array_map(static fn (mixed $value): FormOption => FormOption::fromArray(self::objectValue($value)), self::listValue($data['services'])),
+            can_manage_org_providers: (bool) $data['can_manage_org_providers'],
+            dns_modes: array_map(static fn (mixed $value): DnsManagementModeOption => DnsManagementModeOption::fromArray(self::objectValue($value)), self::listValue($data['dns_modes'])),
+            org_providers_store_url: $data['org_providers_store_url'] === null ? null : (string) $data['org_providers_store_url'],
+            org_providers_url: $data['org_providers_url'] === null ? null : (string) $data['org_providers_url'],
+            providers: array_map(static fn (mixed $value): DnsProviderOption => DnsProviderOption::fromArray(self::objectValue($value)), self::listValue($data['providers'])),
             types: array_map(static fn (mixed $value): DnsZoneTypeOption => DnsZoneTypeOption::fromArray(self::objectValue($value)), self::listValue($data['types'])),
         );
     }
@@ -32,7 +41,11 @@ final readonly class DnsZonesIndexMetaFormOptions
     public function toArray(): array
     {
         $data = [];
-        $data['services'] = array_map(static fn (FormOption $value) => $value->toArray(), $this->services);
+        $data['can_manage_org_providers'] = $this->can_manage_org_providers;
+        $data['dns_modes'] = array_map(static fn (DnsManagementModeOption $value) => $value->toArray(), $this->dns_modes);
+        $data['org_providers_store_url'] = $this->org_providers_store_url === null ? null : $this->org_providers_store_url;
+        $data['org_providers_url'] = $this->org_providers_url === null ? null : $this->org_providers_url;
+        $data['providers'] = array_map(static fn (DnsProviderOption $value) => $value->toArray(), $this->providers);
         $data['types'] = array_map(static fn (DnsZoneTypeOption $value) => $value->toArray(), $this->types);
 
         return $data;

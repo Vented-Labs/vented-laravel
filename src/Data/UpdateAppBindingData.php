@@ -14,6 +14,7 @@ final readonly class UpdateAppBindingData
     public function __construct(
         public string $bindable_id,
         public BindableType $bindable_type,
+        public bool $confirm_replace_existing_records,
         public string $environment_id,
         public string $hostname,
         public ?int $port,
@@ -30,6 +31,7 @@ final readonly class UpdateAppBindingData
         return new self(
             bindable_id: (string) $data['bindable_id'],
             bindable_type: BindableType::from((string) $data['bindable_type']),
+            confirm_replace_existing_records: (bool) $data['confirm_replace_existing_records'],
             environment_id: (string) $data['environment_id'],
             hostname: (string) $data['hostname'],
             port: $data['port'] === null ? null : (int) $data['port'],
@@ -47,6 +49,7 @@ final readonly class UpdateAppBindingData
         $data = [];
         $data['bindable_id'] = $this->bindable_id;
         $data['bindable_type'] = $this->bindable_type->value;
+        $data['confirm_replace_existing_records'] = $this->confirm_replace_existing_records;
         $data['environment_id'] = $this->environment_id;
         $data['hostname'] = $this->hostname;
         $data['port'] = $this->port === null ? null : $this->port;

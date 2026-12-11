@@ -12,6 +12,8 @@ use Vented\Data\CancelSubscriptionData;
 use Vented\Data\CheckFirewallRulesData;
 use Vented\Data\CommitQuoteData;
 use Vented\Data\CreateQuoteData;
+use Vented\Data\InstallOriginCertificateData;
+use Vented\Data\RequestEnvironmentMoveData;
 use Vented\Data\RestoreServiceData;
 use Vented\Data\StoreApiTokenData;
 use Vented\Data\StoreAppBindingData;
@@ -48,12 +50,14 @@ use Vented\Data\StoreSshKeyData;
 use Vented\Data\StoreTicketData;
 use Vented\Data\StoreTunnelData;
 use Vented\Data\StoreZoneData;
+use Vented\Data\SyncZoneDnsRecordsData;
 use Vented\Data\TransferOrganizationData;
 use Vented\Data\UpdateAccessData;
 use Vented\Data\UpdateAccountSettingsData;
 use Vented\Data\UpdateApiTokenData;
 use Vented\Data\UpdateAppBindingData;
 use Vented\Data\UpdateAppData;
+use Vented\Data\UpdateBindingProxyData;
 use Vented\Data\UpdateBindingPurposeData;
 use Vented\Data\UpdateBindingTlsData;
 use Vented\Data\UpdateBuildConfigData;
@@ -81,7 +85,10 @@ use Vented\Data\UpdateReplyData;
 use Vented\Data\UpdateServiceData;
 use Vented\Data\UpdateStaticSiteData;
 use Vented\Data\UpdateStorageSettingsData;
+use Vented\Data\UpdateZoneAopData;
+use Vented\Data\UpdateZoneCachePurgeData;
 use Vented\Data\UpdateZoneData;
+use Vented\Data\UpdateZoneEdgeSettingsData;
 use Vented\Results\BinaryResult;
 use Vented\Results\CollectionResult;
 use Vented\Results\NoContentResult;
@@ -167,6 +174,10 @@ final class GeneratedCommandDispatcher
                 query: $query,
             ),
             'account.organizations.destroy' => $client->organizations()->delete(
+                organization: self::stringPath($path, 'organization'),
+                query: $query,
+            ),
+            'account.organizations.dns-providers.index' => $client->organizationDnsProviders()->list(
                 organization: self::stringPath($path, 'organization'),
                 query: $query,
             ),
@@ -376,6 +387,33 @@ final class GeneratedCommandDispatcher
                 environment: self::stringPath($path, 'environment'),
                 app: self::stringPath($path, 'app'),
                 data: AppLifecycleData::fromArray($data),
+                query: $query,
+            ),
+            'projects.apps.security' => $client->apps()->security(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                app: self::stringPath($path, 'app'),
+                query: $query,
+            ),
+            'projects.apps.security.findings.not-malware' => $client->appSecurityFindings()->notMalware(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                app: self::stringPath($path, 'app'),
+                finding: self::stringPath($path, 'finding'),
+                query: $query,
+            ),
+            'projects.apps.security.findings.quarantine' => $client->appSecurityFindings()->quarantine(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                app: self::stringPath($path, 'app'),
+                finding: self::stringPath($path, 'finding'),
+                query: $query,
+            ),
+            'projects.apps.security.findings.restore' => $client->appSecurityFindings()->restore(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                app: self::stringPath($path, 'app'),
+                finding: self::stringPath($path, 'finding'),
                 query: $query,
             ),
             'projects.apps.setup' => $client->apps()->setup(
@@ -761,6 +799,11 @@ final class GeneratedCommandDispatcher
                 project: self::stringPath($path, 'project'),
                 query: $query,
             ),
+            'projects.dns.certificates.rotate' => $client->dnsCertificates()->rotate(
+                project: self::stringPath($path, 'project'),
+                certificate: self::stringPath($path, 'certificate'),
+                query: $query,
+            ),
             'projects.dns.certificates.show' => $client->dnsCertificates()->find(
                 project: self::stringPath($path, 'project'),
                 certificate: self::stringPath($path, 'certificate'),
@@ -777,8 +820,23 @@ final class GeneratedCommandDispatcher
                 data: UpdateCertificateData::fromArray($data),
                 query: $query,
             ),
+            'projects.dns.provider-detect.index' => $client->dnsProviderDetect()->list(
+                project: self::stringPath($path, 'project'),
+                query: $query,
+            ),
             'projects.dns.subdomains.index' => $client->dnsSubdomains()->list(
                 project: self::stringPath($path, 'project'),
+                query: $query,
+            ),
+            'projects.dns.zones.aop.update' => $client->dnsZoneAop()->update(
+                project: self::stringPath($path, 'project'),
+                zone: self::stringPath($path, 'zone'),
+                data: UpdateZoneAopData::fromArray($data),
+                query: $query,
+            ),
+            'projects.dns.zones.bindings.conflicts' => $client->dnsZoneBindingConflicts()->list(
+                project: self::stringPath($path, 'project'),
+                zone: self::stringPath($path, 'zone'),
                 query: $query,
             ),
             'projects.dns.zones.bindings.destroy' => $client->dnsZoneBindings()->delete(
@@ -790,6 +848,13 @@ final class GeneratedCommandDispatcher
             'projects.dns.zones.bindings.index' => $client->dnsZoneBindings()->list(
                 project: self::stringPath($path, 'project'),
                 zone: self::stringPath($path, 'zone'),
+                query: $query,
+            ),
+            'projects.dns.zones.bindings.proxy.update' => $client->dnsZoneBindingProxy()->update(
+                project: self::stringPath($path, 'project'),
+                zone: self::stringPath($path, 'zone'),
+                binding: self::stringPath($path, 'binding'),
+                data: UpdateBindingProxyData::fromArray($data),
                 query: $query,
             ),
             'projects.dns.zones.bindings.store' => $client->dnsZoneBindings()->create(
@@ -812,6 +877,12 @@ final class GeneratedCommandDispatcher
                 data: UpdateAppBindingData::fromArray($data),
                 query: $query,
             ),
+            'projects.dns.zones.cache-purge-setting.update' => $client->dnsZoneCachePurgeSetting()->update(
+                project: self::stringPath($path, 'project'),
+                zone: self::stringPath($path, 'zone'),
+                data: UpdateZoneCachePurgeData::fromArray($data),
+                query: $query,
+            ),
             'projects.dns.zones.destroy' => $client->dnsZones()->delete(
                 project: self::stringPath($path, 'project'),
                 zone: self::stringPath($path, 'zone'),
@@ -824,6 +895,39 @@ final class GeneratedCommandDispatcher
             ),
             'projects.dns.zones.index' => $client->dnsZones()->list(
                 project: self::stringPath($path, 'project'),
+                query: $query,
+            ),
+            'projects.dns.zones.origin-certificate.store' => $client->dnsZoneOriginCertificate()->create(
+                project: self::stringPath($path, 'project'),
+                zone: self::stringPath($path, 'zone'),
+                data: InstallOriginCertificateData::fromArray($data),
+                query: $query,
+            ),
+            'projects.dns.zones.provider.edge-settings.show' => $client->dnsZoneProviderEdgeSettings()->find(
+                project: self::stringPath($path, 'project'),
+                zone: self::stringPath($path, 'zone'),
+                query: $query,
+            ),
+            'projects.dns.zones.provider.edge-settings.update' => $client->dnsZoneProviderEdgeSettings()->update(
+                project: self::stringPath($path, 'project'),
+                zone: self::stringPath($path, 'zone'),
+                data: UpdateZoneEdgeSettingsData::fromArray($data),
+                query: $query,
+            ),
+            'projects.dns.zones.provider.plan' => $client->dnsZoneProviderPlan()->list(
+                project: self::stringPath($path, 'project'),
+                zone: self::stringPath($path, 'zone'),
+                query: $query,
+            ),
+            'projects.dns.zones.provider.sync' => $client->dnsZoneProvider()->sync(
+                project: self::stringPath($path, 'project'),
+                zone: self::stringPath($path, 'zone'),
+                data: SyncZoneDnsRecordsData::fromArray($data),
+                query: $query,
+            ),
+            'projects.dns.zones.purge-cache.store' => $client->dnsZonePurgeCache()->create(
+                project: self::stringPath($path, 'project'),
+                zone: self::stringPath($path, 'zone'),
                 query: $query,
             ),
             'projects.dns.zones.records.destroy' => $client->dnsZoneRecords()->delete(
@@ -979,6 +1083,23 @@ final class GeneratedCommandDispatcher
                 query: $query,
             ),
             'projects.index' => $client->projects()->list(
+                query: $query,
+            ),
+            'projects.location-moves.cancel' => $client->locationMoves()->cancel(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                move: self::stringPath($path, 'move'),
+                query: $query,
+            ),
+            'projects.location-moves.preflight' => $client->locationMovePreflight()->list(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                query: $query,
+            ),
+            'projects.location-moves.store' => $client->locationMoves()->create(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                data: RequestEnvironmentMoveData::fromArray($data),
                 query: $query,
             ),
             'projects.members.destroy' => $client->members()->delete(

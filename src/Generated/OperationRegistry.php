@@ -23,6 +23,7 @@ use Vented\Commands\AccountFlowsUpdateCommand;
 use Vented\Commands\AccountGettingStartedShowCommand;
 use Vented\Commands\AccountGettingStartedUpdateCommand;
 use Vented\Commands\AccountOrganizationsDestroyCommand;
+use Vented\Commands\AccountOrganizationsDnsProvidersIndexCommand;
 use Vented\Commands\AccountOrganizationsGitConnectionsIndexCommand;
 use Vented\Commands\AccountOrganizationsIndexCommand;
 use Vented\Commands\AccountOrganizationsInvitationsDestroyCommand;
@@ -68,6 +69,10 @@ use Vented\Commands\ProjectsAppsDomainsCommand;
 use Vented\Commands\ProjectsAppsIndexCommand;
 use Vented\Commands\ProjectsAppsLogsCommand;
 use Vented\Commands\ProjectsAppsRestartCommand;
+use Vented\Commands\ProjectsAppsSecurityCommand;
+use Vented\Commands\ProjectsAppsSecurityFindingsNotMalwareCommand;
+use Vented\Commands\ProjectsAppsSecurityFindingsQuarantineCommand;
+use Vented\Commands\ProjectsAppsSecurityFindingsRestoreCommand;
 use Vented\Commands\ProjectsAppsSetupCommand;
 use Vented\Commands\ProjectsAppsShowCommand;
 use Vented\Commands\ProjectsAppsSleepCommand;
@@ -134,18 +139,30 @@ use Vented\Commands\ProjectsDnsCertificatesBindingsDestroyCommand;
 use Vented\Commands\ProjectsDnsCertificatesBindingsUpdateCommand;
 use Vented\Commands\ProjectsDnsCertificatesDestroyCommand;
 use Vented\Commands\ProjectsDnsCertificatesIndexCommand;
+use Vented\Commands\ProjectsDnsCertificatesRotateCommand;
 use Vented\Commands\ProjectsDnsCertificatesShowCommand;
 use Vented\Commands\ProjectsDnsCertificatesStoreCommand;
 use Vented\Commands\ProjectsDnsCertificatesUpdateCommand;
+use Vented\Commands\ProjectsDnsProviderDetectIndexCommand;
 use Vented\Commands\ProjectsDnsSubdomainsIndexCommand;
+use Vented\Commands\ProjectsDnsZonesAopUpdateCommand;
+use Vented\Commands\ProjectsDnsZonesBindingsConflictsCommand;
 use Vented\Commands\ProjectsDnsZonesBindingsDestroyCommand;
 use Vented\Commands\ProjectsDnsZonesBindingsIndexCommand;
+use Vented\Commands\ProjectsDnsZonesBindingsProxyUpdateCommand;
 use Vented\Commands\ProjectsDnsZonesBindingsStoreCommand;
 use Vented\Commands\ProjectsDnsZonesBindingsTlsUpdateCommand;
 use Vented\Commands\ProjectsDnsZonesBindingsUpdateCommand;
+use Vented\Commands\ProjectsDnsZonesCachePurgeSettingUpdateCommand;
 use Vented\Commands\ProjectsDnsZonesDestroyCommand;
 use Vented\Commands\ProjectsDnsZonesExportCommand;
 use Vented\Commands\ProjectsDnsZonesIndexCommand;
+use Vented\Commands\ProjectsDnsZonesOriginCertificateStoreCommand;
+use Vented\Commands\ProjectsDnsZonesProviderEdgeSettingsShowCommand;
+use Vented\Commands\ProjectsDnsZonesProviderEdgeSettingsUpdateCommand;
+use Vented\Commands\ProjectsDnsZonesProviderPlanCommand;
+use Vented\Commands\ProjectsDnsZonesProviderSyncCommand;
+use Vented\Commands\ProjectsDnsZonesPurgeCacheStoreCommand;
 use Vented\Commands\ProjectsDnsZonesRecordsDestroyCommand;
 use Vented\Commands\ProjectsDnsZonesRecordsIndexCommand;
 use Vented\Commands\ProjectsDnsZonesRecordsStoreCommand;
@@ -176,6 +193,9 @@ use Vented\Commands\ProjectsGitConnectionsFrameworkCommand;
 use Vented\Commands\ProjectsGitConnectionsRepositoriesCommand;
 use Vented\Commands\ProjectsGitRepositoriesHostKeyTrustCommand;
 use Vented\Commands\ProjectsIndexCommand;
+use Vented\Commands\ProjectsLocationMovesCancelCommand;
+use Vented\Commands\ProjectsLocationMovesPreflightCommand;
+use Vented\Commands\ProjectsLocationMovesStoreCommand;
 use Vented\Commands\ProjectsMembersDestroyCommand;
 use Vented\Commands\ProjectsMembersIndexCommand;
 use Vented\Commands\ProjectsMembersInvitationsDestroyCommand;
@@ -469,6 +489,17 @@ final class OperationRegistry
             'pathParameters' => ['organization'],
             'hasBody' => false,
             'destructive' => true,
+            'binary' => false,
+        ],
+        'account.organizations.dns-providers.index' => [
+            'operationId' => 'account.organizations.dns-providers.index',
+            'resource' => 'organizationDnsProviders',
+            'action' => 'list',
+            'commandName' => 'vented:organization-dns-providers:list',
+            'commandClass' => AccountOrganizationsDnsProvidersIndexCommand::class,
+            'pathParameters' => ['organization'],
+            'hasBody' => false,
+            'destructive' => false,
             'binary' => false,
         ],
         'account.organizations.git-connections.index' => [
@@ -963,6 +994,50 @@ final class OperationRegistry
             'commandClass' => ProjectsAppsRestartCommand::class,
             'pathParameters' => ['project', 'environment', 'app'],
             'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.apps.security' => [
+            'operationId' => 'projects.apps.security',
+            'resource' => 'apps',
+            'action' => 'security',
+            'commandName' => 'vented:apps:security',
+            'commandClass' => ProjectsAppsSecurityCommand::class,
+            'pathParameters' => ['project', 'environment', 'app'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.apps.security.findings.not-malware' => [
+            'operationId' => 'projects.apps.security.findings.not-malware',
+            'resource' => 'appSecurityFindings',
+            'action' => 'notMalware',
+            'commandName' => 'vented:app-security-findings:not-malware',
+            'commandClass' => ProjectsAppsSecurityFindingsNotMalwareCommand::class,
+            'pathParameters' => ['project', 'environment', 'app', 'finding'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.apps.security.findings.quarantine' => [
+            'operationId' => 'projects.apps.security.findings.quarantine',
+            'resource' => 'appSecurityFindings',
+            'action' => 'quarantine',
+            'commandName' => 'vented:app-security-findings:quarantine',
+            'commandClass' => ProjectsAppsSecurityFindingsQuarantineCommand::class,
+            'pathParameters' => ['project', 'environment', 'app', 'finding'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.apps.security.findings.restore' => [
+            'operationId' => 'projects.apps.security.findings.restore',
+            'resource' => 'appSecurityFindings',
+            'action' => 'restore',
+            'commandName' => 'vented:app-security-findings:restore',
+            'commandClass' => ProjectsAppsSecurityFindingsRestoreCommand::class,
+            'pathParameters' => ['project', 'environment', 'app', 'finding'],
+            'hasBody' => false,
             'destructive' => false,
             'binary' => false,
         ],
@@ -1692,6 +1767,17 @@ final class OperationRegistry
             'destructive' => false,
             'binary' => false,
         ],
+        'projects.dns.certificates.rotate' => [
+            'operationId' => 'projects.dns.certificates.rotate',
+            'resource' => 'dnsCertificates',
+            'action' => 'rotate',
+            'commandName' => 'vented:dns-certificates:rotate',
+            'commandClass' => ProjectsDnsCertificatesRotateCommand::class,
+            'pathParameters' => ['project', 'certificate'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
         'projects.dns.certificates.show' => [
             'operationId' => 'projects.dns.certificates.show',
             'resource' => 'dnsCertificates',
@@ -1725,6 +1811,17 @@ final class OperationRegistry
             'destructive' => false,
             'binary' => false,
         ],
+        'projects.dns.provider-detect.index' => [
+            'operationId' => 'projects.dns.provider-detect.index',
+            'resource' => 'dnsProviderDetect',
+            'action' => 'list',
+            'commandName' => 'vented:dns-provider-detect:list',
+            'commandClass' => ProjectsDnsProviderDetectIndexCommand::class,
+            'pathParameters' => ['project'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
         'projects.dns.subdomains.index' => [
             'operationId' => 'projects.dns.subdomains.index',
             'resource' => 'dnsSubdomains',
@@ -1732,6 +1829,28 @@ final class OperationRegistry
             'commandName' => 'vented:dns-subdomains:list',
             'commandClass' => ProjectsDnsSubdomainsIndexCommand::class,
             'pathParameters' => ['project'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.dns.zones.aop.update' => [
+            'operationId' => 'projects.dns.zones.aop.update',
+            'resource' => 'dnsZoneAop',
+            'action' => 'update',
+            'commandName' => 'vented:dns-zone-aop:update',
+            'commandClass' => ProjectsDnsZonesAopUpdateCommand::class,
+            'pathParameters' => ['project', 'zone'],
+            'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.dns.zones.bindings.conflicts' => [
+            'operationId' => 'projects.dns.zones.bindings.conflicts',
+            'resource' => 'dnsZoneBindingConflicts',
+            'action' => 'list',
+            'commandName' => 'vented:dns-zone-binding-conflicts:list',
+            'commandClass' => ProjectsDnsZonesBindingsConflictsCommand::class,
+            'pathParameters' => ['project', 'zone'],
             'hasBody' => false,
             'destructive' => false,
             'binary' => false,
@@ -1755,6 +1874,17 @@ final class OperationRegistry
             'commandClass' => ProjectsDnsZonesBindingsIndexCommand::class,
             'pathParameters' => ['project', 'zone'],
             'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.dns.zones.bindings.proxy.update' => [
+            'operationId' => 'projects.dns.zones.bindings.proxy.update',
+            'resource' => 'dnsZoneBindingProxy',
+            'action' => 'update',
+            'commandName' => 'vented:dns-zone-binding-proxy:update',
+            'commandClass' => ProjectsDnsZonesBindingsProxyUpdateCommand::class,
+            'pathParameters' => ['project', 'zone', 'binding'],
+            'hasBody' => true,
             'destructive' => false,
             'binary' => false,
         ],
@@ -1791,6 +1921,17 @@ final class OperationRegistry
             'destructive' => false,
             'binary' => false,
         ],
+        'projects.dns.zones.cache-purge-setting.update' => [
+            'operationId' => 'projects.dns.zones.cache-purge-setting.update',
+            'resource' => 'dnsZoneCachePurgeSetting',
+            'action' => 'update',
+            'commandName' => 'vented:dns-zone-cache-purge-setting:update',
+            'commandClass' => ProjectsDnsZonesCachePurgeSettingUpdateCommand::class,
+            'pathParameters' => ['project', 'zone'],
+            'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
         'projects.dns.zones.destroy' => [
             'operationId' => 'projects.dns.zones.destroy',
             'resource' => 'dnsZones',
@@ -1820,6 +1961,72 @@ final class OperationRegistry
             'commandName' => 'vented:dns-zones:list',
             'commandClass' => ProjectsDnsZonesIndexCommand::class,
             'pathParameters' => ['project'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.dns.zones.origin-certificate.store' => [
+            'operationId' => 'projects.dns.zones.origin-certificate.store',
+            'resource' => 'dnsZoneOriginCertificate',
+            'action' => 'create',
+            'commandName' => 'vented:dns-zone-origin-certificate:create',
+            'commandClass' => ProjectsDnsZonesOriginCertificateStoreCommand::class,
+            'pathParameters' => ['project', 'zone'],
+            'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.dns.zones.provider.edge-settings.show' => [
+            'operationId' => 'projects.dns.zones.provider.edge-settings.show',
+            'resource' => 'dnsZoneProviderEdgeSettings',
+            'action' => 'find',
+            'commandName' => 'vented:dns-zone-provider-edge-settings:show',
+            'commandClass' => ProjectsDnsZonesProviderEdgeSettingsShowCommand::class,
+            'pathParameters' => ['project', 'zone'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.dns.zones.provider.edge-settings.update' => [
+            'operationId' => 'projects.dns.zones.provider.edge-settings.update',
+            'resource' => 'dnsZoneProviderEdgeSettings',
+            'action' => 'update',
+            'commandName' => 'vented:dns-zone-provider-edge-settings:update',
+            'commandClass' => ProjectsDnsZonesProviderEdgeSettingsUpdateCommand::class,
+            'pathParameters' => ['project', 'zone'],
+            'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.dns.zones.provider.plan' => [
+            'operationId' => 'projects.dns.zones.provider.plan',
+            'resource' => 'dnsZoneProviderPlan',
+            'action' => 'list',
+            'commandName' => 'vented:dns-zone-provider-plan:list',
+            'commandClass' => ProjectsDnsZonesProviderPlanCommand::class,
+            'pathParameters' => ['project', 'zone'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.dns.zones.provider.sync' => [
+            'operationId' => 'projects.dns.zones.provider.sync',
+            'resource' => 'dnsZoneProvider',
+            'action' => 'sync',
+            'commandName' => 'vented:dns-zone-provider:sync',
+            'commandClass' => ProjectsDnsZonesProviderSyncCommand::class,
+            'pathParameters' => ['project', 'zone'],
+            'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.dns.zones.purge-cache.store' => [
+            'operationId' => 'projects.dns.zones.purge-cache.store',
+            'resource' => 'dnsZonePurgeCache',
+            'action' => 'create',
+            'commandName' => 'vented:dns-zone-purge-cache:create',
+            'commandClass' => ProjectsDnsZonesPurgeCacheStoreCommand::class,
+            'pathParameters' => ['project', 'zone'],
             'hasBody' => false,
             'destructive' => false,
             'binary' => false,
@@ -2151,6 +2358,39 @@ final class OperationRegistry
             'commandClass' => ProjectsIndexCommand::class,
             'pathParameters' => [],
             'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.location-moves.cancel' => [
+            'operationId' => 'projects.location-moves.cancel',
+            'resource' => 'locationMoves',
+            'action' => 'cancel',
+            'commandName' => 'vented:location-moves:cancel',
+            'commandClass' => ProjectsLocationMovesCancelCommand::class,
+            'pathParameters' => ['project', 'environment', 'move'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.location-moves.preflight' => [
+            'operationId' => 'projects.location-moves.preflight',
+            'resource' => 'locationMovePreflight',
+            'action' => 'list',
+            'commandName' => 'vented:location-move-preflight:list',
+            'commandClass' => ProjectsLocationMovesPreflightCommand::class,
+            'pathParameters' => ['project', 'environment'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.location-moves.store' => [
+            'operationId' => 'projects.location-moves.store',
+            'resource' => 'locationMoves',
+            'action' => 'create',
+            'commandName' => 'vented:location-moves:create',
+            'commandClass' => ProjectsLocationMovesStoreCommand::class,
+            'pathParameters' => ['project', 'environment'],
+            'hasBody' => true,
             'destructive' => false,
             'binary' => false,
         ],

@@ -16,6 +16,8 @@ final readonly class SendingDomainShowMeta
         public bool $can_update,
         public ServiceLiveData $live,
         public bool $rejected,
+        public ?string $sync_provider_label,
+        public ?string $sync_zone_id,
     ) {}
 
     /**
@@ -30,6 +32,8 @@ final readonly class SendingDomainShowMeta
             can_update: (bool) $data['can_update'],
             live: ServiceLiveData::fromArray(self::objectValue($data['live'])),
             rejected: (bool) $data['rejected'],
+            sync_provider_label: $data['sync_provider_label'] === null ? null : (string) $data['sync_provider_label'],
+            sync_zone_id: $data['sync_zone_id'] === null ? null : (string) $data['sync_zone_id'],
         );
     }
 
@@ -45,6 +49,8 @@ final readonly class SendingDomainShowMeta
         $data['can_update'] = $this->can_update;
         $data['live'] = $this->live->toArray();
         $data['rejected'] = $this->rejected;
+        $data['sync_provider_label'] = $this->sync_provider_label === null ? null : $this->sync_provider_label;
+        $data['sync_zone_id'] = $this->sync_zone_id === null ? null : $this->sync_zone_id;
 
         return $data;
     }

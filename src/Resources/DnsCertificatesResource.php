@@ -90,6 +90,23 @@ final readonly class DnsCertificatesResource
     }
 
     /**
+     * Rotate a provider-managed Origin Certificate
+     *
+     * Operation: projects.dns.certificates.rotate
+     *
+     * @param  array<string, mixed>  $query
+     * @return ResourceResult<CertificateData>
+     */
+    public function rotate(string $project, string $certificate, array $query = []): ResourceResult
+    {
+        $operation = $this->client->operation('POST', '/projects/{project}/dns/certificates/{certificate}/rotate')
+            ->withPathParameters(['project' => $project, 'certificate' => $certificate])
+            ->withQuery($query);
+
+        return $operation->resource(static fn (array $resource): CertificateData => CertificateData::fromArray(self::attributes($resource, true)));
+    }
+
+    /**
      * Rename or replace a custom certificate
      *
      * Operation: projects.dns.certificates.update

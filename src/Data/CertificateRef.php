@@ -9,6 +9,7 @@ final readonly class CertificateRef
     public function __construct(
         public string $id,
         public string $name,
+        public bool $publicly_trusted,
     ) {}
 
     /**
@@ -19,6 +20,7 @@ final readonly class CertificateRef
         return new self(
             id: (string) $data['id'],
             name: (string) $data['name'],
+            publicly_trusted: (bool) $data['publicly_trusted'],
         );
     }
 
@@ -30,6 +32,7 @@ final readonly class CertificateRef
         $data = [];
         $data['id'] = $this->id;
         $data['name'] = $this->name;
+        $data['publicly_trusted'] = $this->publicly_trusted;
 
         return $data;
     }

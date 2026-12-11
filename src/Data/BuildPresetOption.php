@@ -11,6 +11,7 @@ final readonly class BuildPresetOption
 {
     /**
      * @param  list<string>  $shared_paths
+     * @param  array<string, mixed>  $variables
      */
     public function __construct(
         public ?string $build_command,
@@ -24,6 +25,7 @@ final readonly class BuildPresetOption
         public ?string $release_command,
         public array $shared_paths,
         public BuildPreset $value,
+        public array $variables,
     ) {}
 
     /**
@@ -43,6 +45,7 @@ final readonly class BuildPresetOption
             release_command: $data['release_command'] === null ? null : (string) $data['release_command'],
             shared_paths: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['shared_paths'])),
             value: BuildPreset::from((string) $data['value']),
+            variables: self::objectValue($data['variables']),
         );
     }
 
@@ -63,8 +66,22 @@ final readonly class BuildPresetOption
         $data['release_command'] = $this->release_command === null ? null : $this->release_command;
         $data['shared_paths'] = $this->shared_paths;
         $data['value'] = $this->value->value;
+        $data['variables'] = $this->variables;
 
         return $data;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private static function objectValue(mixed $value): array
+    {
+        if (! is_array($value)) {
+            throw new \InvalidArgumentException('Expected an object value.');
+        }
+
+        /** @var array<string, mixed> $value */
+        return $value;
     }
 
     /**

@@ -20,6 +20,7 @@ final readonly class FirewallPolicyData
         public bool $ip_filter,
         public FirewallLevel $level,
         public FirewallMode $mode,
+        public FirewallMode $php,
         public array $rules,
         public string $ruleset,
     ) {}
@@ -35,6 +36,7 @@ final readonly class FirewallPolicyData
             ip_filter: (bool) $data['ip_filter'],
             level: FirewallLevel::from((string) $data['level']),
             mode: FirewallMode::from((string) $data['mode']),
+            php: FirewallMode::from((string) $data['php']),
             rules: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['rules'])),
             ruleset: (string) $data['ruleset'],
         );
@@ -51,6 +53,7 @@ final readonly class FirewallPolicyData
         $data['ip_filter'] = $this->ip_filter;
         $data['level'] = $this->level->value;
         $data['mode'] = $this->mode->value;
+        $data['php'] = $this->php->value;
         $data['rules'] = $this->rules;
         $data['ruleset'] = $this->ruleset;
 

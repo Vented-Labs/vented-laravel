@@ -21,6 +21,7 @@ use Vented\Resources\AppDomainsResource;
 use Vented\Resources\AppLogsResource;
 use Vented\Resources\ApprovalDeviceDecisionsResource;
 use Vented\Resources\ApprovalDevicesResource;
+use Vented\Resources\AppSecurityFindingsResource;
 use Vented\Resources\AppsResource;
 use Vented\Resources\AppStorageSlotsResource;
 use Vented\Resources\BackupsResource;
@@ -52,9 +53,19 @@ use Vented\Resources\DeveloperRepositoriesResource;
 use Vented\Resources\DevelopersResource;
 use Vented\Resources\DnsCertificateBindingsResource;
 use Vented\Resources\DnsCertificatesResource;
+use Vented\Resources\DnsProviderDetectResource;
 use Vented\Resources\DnsSubdomainsResource;
+use Vented\Resources\DnsZoneAopResource;
+use Vented\Resources\DnsZoneBindingConflictsResource;
+use Vented\Resources\DnsZoneBindingProxyResource;
 use Vented\Resources\DnsZoneBindingsResource;
 use Vented\Resources\DnsZoneBindingTlsResource;
+use Vented\Resources\DnsZoneCachePurgeSettingResource;
+use Vented\Resources\DnsZoneOriginCertificateResource;
+use Vented\Resources\DnsZoneProviderEdgeSettingsResource;
+use Vented\Resources\DnsZoneProviderPlanResource;
+use Vented\Resources\DnsZoneProviderResource;
+use Vented\Resources\DnsZonePurgeCacheResource;
 use Vented\Resources\DnsZoneRecordsResource;
 use Vented\Resources\DnsZonesResource;
 use Vented\Resources\EmailDomainAccessResource;
@@ -73,11 +84,14 @@ use Vented\Resources\GitConnectionRepositoriesResource;
 use Vented\Resources\GitConnectionsResource;
 use Vented\Resources\GitRepositoryHostKeyResource;
 use Vented\Resources\KbSearchResource;
+use Vented\Resources\LocationMovePreflightResource;
+use Vented\Resources\LocationMovesResource;
 use Vented\Resources\MemberInvitationsResource;
 use Vented\Resources\MembersResource;
 use Vented\Resources\NotificationsResource;
 use Vented\Resources\ObjectStorageBackupsResource;
 use Vented\Resources\ObjectStoragesResource;
+use Vented\Resources\OrganizationDnsProvidersResource;
 use Vented\Resources\OrganizationGitConnectionsResource;
 use Vented\Resources\OrganizationInvitationsResource;
 use Vented\Resources\OrganizationMembersResource;
@@ -194,6 +208,11 @@ trait ResourceAccessors
     public function appLogs(): AppLogsResource
     {
         return new AppLogsResource($this);
+    }
+
+    public function appSecurityFindings(): AppSecurityFindingsResource
+    {
+        return new AppSecurityFindingsResource($this);
     }
 
     public function appStorageSlots(): AppStorageSlotsResource
@@ -361,9 +380,29 @@ trait ResourceAccessors
         return new DnsCertificatesResource($this);
     }
 
+    public function dnsProviderDetect(): DnsProviderDetectResource
+    {
+        return new DnsProviderDetectResource($this);
+    }
+
     public function dnsSubdomains(): DnsSubdomainsResource
     {
         return new DnsSubdomainsResource($this);
+    }
+
+    public function dnsZoneAop(): DnsZoneAopResource
+    {
+        return new DnsZoneAopResource($this);
+    }
+
+    public function dnsZoneBindingConflicts(): DnsZoneBindingConflictsResource
+    {
+        return new DnsZoneBindingConflictsResource($this);
+    }
+
+    public function dnsZoneBindingProxy(): DnsZoneBindingProxyResource
+    {
+        return new DnsZoneBindingProxyResource($this);
     }
 
     public function dnsZoneBindingTls(): DnsZoneBindingTlsResource
@@ -374,6 +413,36 @@ trait ResourceAccessors
     public function dnsZoneBindings(): DnsZoneBindingsResource
     {
         return new DnsZoneBindingsResource($this);
+    }
+
+    public function dnsZoneCachePurgeSetting(): DnsZoneCachePurgeSettingResource
+    {
+        return new DnsZoneCachePurgeSettingResource($this);
+    }
+
+    public function dnsZoneOriginCertificate(): DnsZoneOriginCertificateResource
+    {
+        return new DnsZoneOriginCertificateResource($this);
+    }
+
+    public function dnsZoneProvider(): DnsZoneProviderResource
+    {
+        return new DnsZoneProviderResource($this);
+    }
+
+    public function dnsZoneProviderEdgeSettings(): DnsZoneProviderEdgeSettingsResource
+    {
+        return new DnsZoneProviderEdgeSettingsResource($this);
+    }
+
+    public function dnsZoneProviderPlan(): DnsZoneProviderPlanResource
+    {
+        return new DnsZoneProviderPlanResource($this);
+    }
+
+    public function dnsZonePurgeCache(): DnsZonePurgeCacheResource
+    {
+        return new DnsZonePurgeCacheResource($this);
     }
 
     public function dnsZoneRecords(): DnsZoneRecordsResource
@@ -466,6 +535,16 @@ trait ResourceAccessors
         return new KbSearchResource($this);
     }
 
+    public function locationMovePreflight(): LocationMovePreflightResource
+    {
+        return new LocationMovePreflightResource($this);
+    }
+
+    public function locationMoves(): LocationMovesResource
+    {
+        return new LocationMovesResource($this);
+    }
+
     public function memberInvitations(): MemberInvitationsResource
     {
         return new MemberInvitationsResource($this);
@@ -489,6 +568,11 @@ trait ResourceAccessors
     public function objectStorages(): ObjectStoragesResource
     {
         return new ObjectStoragesResource($this);
+    }
+
+    public function organizationDnsProviders(): OrganizationDnsProvidersResource
+    {
+        return new OrganizationDnsProvidersResource($this);
     }
 
     public function organizationGitConnections(): OrganizationGitConnectionsResource

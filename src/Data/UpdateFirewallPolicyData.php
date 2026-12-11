@@ -21,6 +21,7 @@ final readonly class UpdateFirewallPolicyData
         public bool|OptionalValue $ip_filter = OptionalValue::Missing,
         public FirewallLevel|OptionalValue $level = OptionalValue::Missing,
         public FirewallMode|OptionalValue $mode = OptionalValue::Missing,
+        public FirewallMode|OptionalValue $php = OptionalValue::Missing,
         public array|OptionalValue $rules = OptionalValue::Missing,
         public string|OptionalValue $ruleset = OptionalValue::Missing,
     ) {}
@@ -36,6 +37,7 @@ final readonly class UpdateFirewallPolicyData
             ip_filter: array_key_exists('ip_filter', $data) ? (bool) $data['ip_filter'] : OptionalValue::Missing,
             level: array_key_exists('level', $data) ? FirewallLevel::from((string) $data['level']) : OptionalValue::Missing,
             mode: array_key_exists('mode', $data) ? FirewallMode::from((string) $data['mode']) : OptionalValue::Missing,
+            php: array_key_exists('php', $data) ? FirewallMode::from((string) $data['php']) : OptionalValue::Missing,
             rules: array_key_exists('rules', $data) ? array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['rules'])) : OptionalValue::Missing,
             ruleset: array_key_exists('ruleset', $data) ? (string) $data['ruleset'] : OptionalValue::Missing,
         );
@@ -61,6 +63,9 @@ final readonly class UpdateFirewallPolicyData
         }
         if ($this->mode !== OptionalValue::Missing) {
             $data['mode'] = $this->mode->value;
+        }
+        if ($this->php !== OptionalValue::Missing) {
+            $data['php'] = $this->php->value;
         }
         if ($this->rules !== OptionalValue::Missing) {
             $data['rules'] = $this->rules;

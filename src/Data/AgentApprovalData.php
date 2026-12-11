@@ -7,6 +7,7 @@ namespace Vented\Data;
 final readonly class AgentApprovalData
 {
     /**
+     * @param  list<array<string, mixed>>  $steps
      * @param  list<array<string, mixed>>  $targets
      */
     public function __construct(
@@ -22,6 +23,7 @@ final readonly class AgentApprovalData
         public bool $permanent,
         public ?string $result_message,
         public StatusData $status,
+        public array $steps,
         public array $targets,
         public string $url,
     ) {}
@@ -44,6 +46,7 @@ final readonly class AgentApprovalData
             permanent: (bool) $data['permanent'],
             result_message: $data['result_message'] === null ? null : (string) $data['result_message'],
             status: StatusData::fromArray(self::objectValue($data['status'])),
+            steps: array_map(static fn (mixed $value): array => self::objectValue($value), self::listValue($data['steps'])),
             targets: array_map(static fn (mixed $value): array => self::objectValue($value), self::listValue($data['targets'])),
             url: (string) $data['url'],
         );
@@ -67,6 +70,7 @@ final readonly class AgentApprovalData
         $data['permanent'] = $this->permanent;
         $data['result_message'] = $this->result_message === null ? null : $this->result_message;
         $data['status'] = $this->status->toArray();
+        $data['steps'] = $this->steps;
         $data['targets'] = $this->targets;
         $data['url'] = $this->url;
 

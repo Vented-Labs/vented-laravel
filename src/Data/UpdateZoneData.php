@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Vented\Data;
 
+use Vented\Enums\DnsManagementMode;
 use Vented\OptionalValue;
 
 final readonly class UpdateZoneData
 {
-    /**
-     * @param  list<string>|OptionalValue  $services
-     */
     public function __construct(
-        public array|OptionalValue $services = OptionalValue::Missing,
+        public DnsManagementMode|OptionalValue $dns_mode = OptionalValue::Missing,
+        public string|null|OptionalValue $dns_provider_connection_id = OptionalValue::Missing,
+        public string|null|OptionalValue $external_zone_id = OptionalValue::Missing,
     ) {}
 
     /**
@@ -21,7 +21,9 @@ final readonly class UpdateZoneData
     public static function fromArray(array $data): self
     {
         return new self(
-            services: array_key_exists('services', $data) ? array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['services'])) : OptionalValue::Missing,
+            dns_mode: array_key_exists('dns_mode', $data) ? DnsManagementMode::from((string) $data['dns_mode']) : OptionalValue::Missing,
+            dns_provider_connection_id: array_key_exists('dns_provider_connection_id', $data) ? $data['dns_provider_connection_id'] === null ? null : (string) $data['dns_provider_connection_id'] : OptionalValue::Missing,
+            external_zone_id: array_key_exists('external_zone_id', $data) ? $data['external_zone_id'] === null ? null : (string) $data['external_zone_id'] : OptionalValue::Missing,
         );
     }
 
@@ -31,22 +33,16 @@ final readonly class UpdateZoneData
     public function toArray(): array
     {
         $data = [];
-        if ($this->services !== OptionalValue::Missing) {
-            $data['services'] = $this->services;
+        if ($this->dns_mode !== OptionalValue::Missing) {
+            $data['dns_mode'] = $this->dns_mode->value;
+        }
+        if ($this->dns_provider_connection_id !== OptionalValue::Missing) {
+            $data['dns_provider_connection_id'] = $this->dns_provider_connection_id === null ? null : $this->dns_provider_connection_id;
+        }
+        if ($this->external_zone_id !== OptionalValue::Missing) {
+            $data['external_zone_id'] = $this->external_zone_id === null ? null : $this->external_zone_id;
         }
 
         return $data;
-    }
-
-    /**
-     * @return list<mixed>
-     */
-    private static function listValue(mixed $value): array
-    {
-        if (! is_array($value)) {
-            throw new \InvalidArgumentException('Expected an array value.');
-        }
-
-        return array_values($value);
     }
 }

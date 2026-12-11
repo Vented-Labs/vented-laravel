@@ -21,6 +21,7 @@ final readonly class DeployData
         public ?string $commit_sha,
         public ?string $completed_at,
         public string $created_at,
+        public ?PortfolioEnvironmentRef $environment,
         public string $id,
         public ?string $message,
         public ?string $outcome,
@@ -48,6 +49,7 @@ final readonly class DeployData
             commit_sha: $data['commit_sha'] === null ? null : (string) $data['commit_sha'],
             completed_at: $data['completed_at'] === null ? null : (string) $data['completed_at'],
             created_at: (string) $data['created_at'],
+            environment: $data['environment'] === null ? null : PortfolioEnvironmentRef::fromArray(self::objectValue($data['environment'])),
             id: (string) $data['id'],
             message: $data['message'] === null ? null : (string) $data['message'],
             outcome: $data['outcome'] === null ? null : (string) $data['outcome'],
@@ -76,6 +78,7 @@ final readonly class DeployData
         $data['commit_sha'] = $this->commit_sha === null ? null : $this->commit_sha;
         $data['completed_at'] = $this->completed_at === null ? null : $this->completed_at;
         $data['created_at'] = $this->created_at;
+        $data['environment'] = $this->environment === null ? null : $this->environment->toArray();
         $data['id'] = $this->id;
         $data['message'] = $this->message === null ? null : $this->message;
         $data['outcome'] = $this->outcome === null ? null : $this->outcome;
