@@ -416,6 +416,12 @@ final class GeneratedCommandDispatcher
                 finding: self::stringPath($path, 'finding'),
                 query: $query,
             ),
+            'projects.apps.security.refresh' => $client->appSecurity()->refresh(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                app: self::stringPath($path, 'app'),
+                query: $query,
+            ),
             'projects.apps.setup' => $client->apps()->setup(
                 project: self::stringPath($path, 'project'),
                 environment: self::stringPath($path, 'environment'),
@@ -1169,6 +1175,14 @@ final class GeneratedCommandDispatcher
                 query: $query,
             ),
             'projects.pin.store' => $client->projectPins()->create(
+                project: self::stringPath($path, 'project'),
+                query: $query,
+            ),
+            'projects.security.refresh' => $client->security()->refresh(
+                project: self::stringPath($path, 'project'),
+                query: $query,
+            ),
+            'projects.security.show' => $client->security()->find(
                 project: self::stringPath($path, 'project'),
                 query: $query,
             ),

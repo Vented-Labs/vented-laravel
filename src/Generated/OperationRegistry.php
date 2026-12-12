@@ -73,6 +73,7 @@ use Vented\Commands\ProjectsAppsSecurityCommand;
 use Vented\Commands\ProjectsAppsSecurityFindingsNotMalwareCommand;
 use Vented\Commands\ProjectsAppsSecurityFindingsQuarantineCommand;
 use Vented\Commands\ProjectsAppsSecurityFindingsRestoreCommand;
+use Vented\Commands\ProjectsAppsSecurityRefreshCommand;
 use Vented\Commands\ProjectsAppsSetupCommand;
 use Vented\Commands\ProjectsAppsShowCommand;
 use Vented\Commands\ProjectsAppsSleepCommand;
@@ -210,6 +211,8 @@ use Vented\Commands\ProjectsObjectStoragesStoreCommand;
 use Vented\Commands\ProjectsOverviewCommand;
 use Vented\Commands\ProjectsPinDestroyCommand;
 use Vented\Commands\ProjectsPinStoreCommand;
+use Vented\Commands\ProjectsSecurityRefreshCommand;
+use Vented\Commands\ProjectsSecurityShowCommand;
 use Vented\Commands\ProjectsServicesBackupsCommand;
 use Vented\Commands\ProjectsServicesBindingsCommand;
 use Vented\Commands\ProjectsServicesBindingsDestroyCommand;
@@ -1037,6 +1040,17 @@ final class OperationRegistry
             'commandName' => 'vented:app-security-findings:restore',
             'commandClass' => ProjectsAppsSecurityFindingsRestoreCommand::class,
             'pathParameters' => ['project', 'environment', 'app', 'finding'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.apps.security.refresh' => [
+            'operationId' => 'projects.apps.security.refresh',
+            'resource' => 'appSecurity',
+            'action' => 'refresh',
+            'commandName' => 'vented:app-security:refresh',
+            'commandClass' => ProjectsAppsSecurityRefreshCommand::class,
+            'pathParameters' => ['project', 'environment', 'app'],
             'hasBody' => false,
             'destructive' => false,
             'binary' => false,
@@ -2543,6 +2557,28 @@ final class OperationRegistry
             'action' => 'create',
             'commandName' => 'vented:project-pins:create',
             'commandClass' => ProjectsPinStoreCommand::class,
+            'pathParameters' => ['project'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.security.refresh' => [
+            'operationId' => 'projects.security.refresh',
+            'resource' => 'security',
+            'action' => 'refresh',
+            'commandName' => 'vented:security:refresh',
+            'commandClass' => ProjectsSecurityRefreshCommand::class,
+            'pathParameters' => ['project'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.security.show' => [
+            'operationId' => 'projects.security.show',
+            'resource' => 'security',
+            'action' => 'find',
+            'commandName' => 'vented:security:show',
+            'commandClass' => ProjectsSecurityShowCommand::class,
             'pathParameters' => ['project'],
             'hasBody' => false,
             'destructive' => false,

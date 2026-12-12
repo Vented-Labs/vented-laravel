@@ -73,6 +73,7 @@ use Vented\Commands\ProjectsAppsSecurityCommand;
 use Vented\Commands\ProjectsAppsSecurityFindingsNotMalwareCommand;
 use Vented\Commands\ProjectsAppsSecurityFindingsQuarantineCommand;
 use Vented\Commands\ProjectsAppsSecurityFindingsRestoreCommand;
+use Vented\Commands\ProjectsAppsSecurityRefreshCommand;
 use Vented\Commands\ProjectsAppsSetupCommand;
 use Vented\Commands\ProjectsAppsShowCommand;
 use Vented\Commands\ProjectsAppsSleepCommand;
@@ -210,6 +211,8 @@ use Vented\Commands\ProjectsObjectStoragesStoreCommand;
 use Vented\Commands\ProjectsOverviewCommand;
 use Vented\Commands\ProjectsPinDestroyCommand;
 use Vented\Commands\ProjectsPinStoreCommand;
+use Vented\Commands\ProjectsSecurityRefreshCommand;
+use Vented\Commands\ProjectsSecurityShowCommand;
 use Vented\Commands\ProjectsServicesBackupsCommand;
 use Vented\Commands\ProjectsServicesBindingsCommand;
 use Vented\Commands\ProjectsServicesBindingsDestroyCommand;
@@ -361,6 +364,7 @@ final class CommandRegistry
         ProjectsAppsSecurityFindingsNotMalwareCommand::class,
         ProjectsAppsSecurityFindingsQuarantineCommand::class,
         ProjectsAppsSecurityFindingsRestoreCommand::class,
+        ProjectsAppsSecurityRefreshCommand::class,
         ProjectsAppsSetupCommand::class,
         ProjectsAppsShowCommand::class,
         ProjectsAppsSleepCommand::class,
@@ -498,6 +502,8 @@ final class CommandRegistry
         ProjectsOverviewCommand::class,
         ProjectsPinDestroyCommand::class,
         ProjectsPinStoreCommand::class,
+        ProjectsSecurityRefreshCommand::class,
+        ProjectsSecurityShowCommand::class,
         ProjectsServicesBackupsCommand::class,
         ProjectsServicesBindingsCommand::class,
         ProjectsServicesBindingsDestroyCommand::class,

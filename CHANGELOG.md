@@ -2,6 +2,10 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.100.0 - 2026-12-11
+
+- Security posture. `SecurityResource` (`show`, `refresh`) and `AppSecurityResource` (`show`, `refresh`, `quarantine`, `restore`, `notMalware`) read a project's or app's dependencies, vulnerabilities, virtual patch coverage and malware findings, with `view`, `filter[search|status|ecosystem]`, `sort` and `page`; both refreshes answer 202 with no body. New `ProjectSecurityData`, `AppDependencyData`, `AppVulnerabilityData` (with `severity_status`, `firewall_mode`, `firewall_status` and `attributions`: each advisory's copyright notices, to show verbatim beside it), `SecuritySummaryData` and `ProjectSecurityMeta`; `AppSecurityData` gains the same list fields and `open_malware_count`.
+
 ## 0.97.0 - 2026-12-11
 
 - DNS and edge providers. `DnsZonesResource` gains `detectProvider`, `providerSyncPlan`, `syncProvider`, `edgeSettings`, `updateEdgeSettings`, `updateAuthenticatedOriginPulls`, `updateCachePurgeOnDeploy`, `purgeCache`, `installOriginCertificate`, `bindingConflicts` and `updateBindingProxy`; `CertificatesResource` gains `rotate`; `OrganizationsResource` gains `dnsProviders`, `connectDnsProvider`, `verifyDnsProvider`, `shareDnsProvider` and `disconnectDnsProvider`. `DnsZoneData` replaces `services` with `dns_mode` (`DnsManagementMode`) and linked provider status, `DnsZoneBindingData` gains `proxy_mode` (`ProxyMode`), and `CertificateData` gains `provider`, `managed_by_provider` and `can_rotate`.

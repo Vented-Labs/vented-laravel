@@ -22,6 +22,7 @@ use Vented\Resources\AppLogsResource;
 use Vented\Resources\ApprovalDeviceDecisionsResource;
 use Vented\Resources\ApprovalDevicesResource;
 use Vented\Resources\AppSecurityFindingsResource;
+use Vented\Resources\AppSecurityResource;
 use Vented\Resources\AppsResource;
 use Vented\Resources\AppStorageSlotsResource;
 use Vented\Resources\BackupsResource;
@@ -103,6 +104,7 @@ use Vented\Resources\ProjectPinsResource;
 use Vented\Resources\ProjectsResource;
 use Vented\Resources\RealtimeResource;
 use Vented\Resources\SearchResource;
+use Vented\Resources\SecurityResource;
 use Vented\Resources\ServiceBackupsResource;
 use Vented\Resources\ServiceBindingOutputsResource;
 use Vented\Resources\ServiceBindingsResource;
@@ -208,6 +210,11 @@ trait ResourceAccessors
     public function appLogs(): AppLogsResource
     {
         return new AppLogsResource($this);
+    }
+
+    public function appSecurity(): AppSecurityResource
+    {
+        return new AppSecurityResource($this);
     }
 
     public function appSecurityFindings(): AppSecurityFindingsResource
@@ -628,6 +635,11 @@ trait ResourceAccessors
     public function search(): SearchResource
     {
         return new SearchResource($this);
+    }
+
+    public function security(): SecurityResource
+    {
+        return new SecurityResource($this);
     }
 
     public function serviceBackups(): ServiceBackupsResource
