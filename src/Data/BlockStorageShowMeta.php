@@ -11,6 +11,7 @@ final readonly class BlockStorageShowMeta
      */
     public function __construct(
         public array $attached_apps,
+        public bool $can_grow,
         public BlockStorageStatistics $statistics,
     ) {}
 
@@ -21,6 +22,7 @@ final readonly class BlockStorageShowMeta
     {
         return new self(
             attached_apps: array_map(static fn (mixed $value): NamedOption => NamedOption::fromArray(self::objectValue($value)), self::listValue($data['attached_apps'])),
+            can_grow: (bool) $data['can_grow'],
             statistics: BlockStorageStatistics::fromArray(self::objectValue($data['statistics'])),
         );
     }
@@ -32,6 +34,7 @@ final readonly class BlockStorageShowMeta
     {
         $data = [];
         $data['attached_apps'] = array_map(static fn (NamedOption $value) => $value->toArray(), $this->attached_apps);
+        $data['can_grow'] = $this->can_grow;
         $data['statistics'] = $this->statistics->toArray();
 
         return $data;

@@ -6,6 +6,7 @@ namespace Vented\Resources;
 
 use Vented\Data\BlockStorageData;
 use Vented\Data\StoreBlockStorageData;
+use Vented\Data\UpdateBlockStorageData;
 use Vented\Results\CollectionResult;
 use Vented\Results\NoContentResult;
 use Vented\Results\ResourceResult;
@@ -103,6 +104,29 @@ final readonly class BlockStoragesResource
             ->withQuery($query);
 
         return $operation->collection(static fn (array $resource): BlockStorageData => BlockStorageData::fromArray(self::attributes($resource, true)));
+    }
+
+    /**
+     * Grow a block storage volume
+     *
+     * Operation: projects.block-storages.update
+     *
+     * @param  array<string, mixed>  $query
+     * @return ResourceResult<BlockStorageData>
+     */
+    public function update(string $project, string $environment, string $storage, UpdateBlockStorageData $data, array $query = []): ResourceResult
+    {
+        $operation = $this->client->operation('PATCH', '/projects/{project}/{environment}/block-storages/{storage}')
+            ->withPathParameters(['project' => $project, 'environment' => $environment, 'storage' => $storage])
+            ->withBody([
+                'data' => [
+                    'type' => 'block_storages',
+                    'attributes' => $data->toArray(),
+                ],
+            ])
+            ->withQuery($query);
+
+        return $operation->resource(static fn (array $resource): BlockStorageData => BlockStorageData::fromArray(self::attributes($resource, true)));
     }
 
     /**

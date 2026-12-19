@@ -2,6 +2,74 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.121.0 - 2026-12-19
+
+- Traffic per app and per environment. `TrafficResource::find()` and `AppsResource::traffic()` return `EnvironmentTrafficData` and `AppTrafficData` (summary, series, domains and top request paths), and `ResourceUsageData` gains `transfer_bytes` and `transfer_breakdown` (`TransferBreakdownItemData`).
+
+## 0.120.0 - 2026-12-18
+
+- `BuildOutputMeta` gains `queued_reason_description` and `error_message`: why a queued build waits and why a failed build stopped.
+
+## 0.119.0 - 2026-12-17
+
+- `FrameworkDetectionResource` and the `vented:framework-detection:show` command detect a public or linked repository's framework. `StoreAppBindingData` gains `add_router`.
+
+## 0.118.0 - 2026-12-16
+
+- Static sites in the overviews. `OverviewShowMetaStats` gains `static_sites`, `OverviewShowMeta` gains `static_sites`, `DeploysIndexMeta` gains `site_deployments` (`RecentSiteDeploymentData`), and `StaticSiteShowMeta` gains `hostnames`.
+
+## 0.117.0 - 2026-12-16
+
+- `PublishedSiteFileData::$content` is nullable, so an empty file can be published.
+
+## 0.116.0 - 2026-12-16
+
+- Publish a small static site from its files in one request. `PublishSiteFilesData` and `PublishedSiteFileData` describe the files, and `PublishedSiteMeta` returns the site address.
+
+## 0.114.0 - 2026-12-15
+
+- PHP Protection controls and runtime scoping. `PhpProtectionSummaryData` gains `default_mode`, `follows_default` and `has_other_firewall_overrides`, `AppSecurityMeta` gains `can_update_firewall` and `php_protection_modes`, and `FirewallTargetData` gains `supports_php_protection`.
+
+## 0.113.0 - 2026-12-15
+
+- Create dedicated PHP workers from an existing app, inspect background processes and restart individual groups.
+
+## 0.112.0 - 2026-12-15
+
+- Pending account email. `UserOverviewData` and `UserSettingsData` gain nullable `pending_email`.
+
+## 0.111.0 - 2026-12-15
+
+- Support access is browser-only. `SupportTicketAccessResource` and the `vented:support-ticket-access:create` and `:delete` commands are gone, and opening a ticket with `allow_support_access` answers 403 to a token.
+
+## 0.110.0 - 2026-12-14
+
+- Plan gate labels. New `PlanCatalogGateData` carries `label`, `plans` and per-tier `labels`, and `PlanCatalogData` gains `gates`.
+
+## 0.109.0 - 2026-12-14
+
+- Ticket priority. `StoreTicketData` gains an optional `priority` (`SupportTicketPriority`: `low`, `normal`, `high`, `urgent`; default `normal`), `TicketData` gains `priority` and `priority_label`, and `TicketsCreateMetaFormOptions` gains `priorities`.
+
+## 0.108.0 - 2026-12-14
+
+- `BindingsViewer` gains `ready`, false while a service is still being set up and its bound apps have no credentials yet.
+
+## 0.106.0 - 2026-12-12
+
+- Project activity. `ActivityResource::list` reads what AI agents changed, or asked to change, in a project, with `filter[window|environment|include_reads]` and `page[number|size]`. New `ActivityEntryData`, `ActivitySubjectData` and `ActivityIndexMeta`, and the `ActorKind` enum.
+
+## 0.103.0 - 2026-12-12
+
+- Direct file transfers. New `FileUploadMeta` and `FileDirectUploadMeta` describe the presigned part URLs a file upload offers for direct object-storage transfers. `StoreFileUploadData` and `UpdateFileUploadData` gain an optional `if_match`, so an upload only starts or completes while the target is unchanged.
+
+## 0.102.0 - 2026-12-12
+
+- Code storage sizing. `BlockStoragesResource` gains `update` (`UpdateBlockStorageData`, grow only). `BuildConfigData`, `StoreBuildConfigData` and `UpdateBuildConfigData` gain `clean_node_modules`, and `builds_to_keep` defaults to 3. `BlockStorageShowMeta` gains `can_grow`, and `BlockStorageStatistics` gains `severity` and `breakdown` (`BlockStorageUsageBreakdown`).
+
+## 0.101.0 - 2026-12-11
+
+- `BuildConfigData`, `StoreBuildConfigData`, `UpdateBuildConfigData` and `BuildPresetOption` gain `shared_directories`: folders made inside the shared paths on every build and deploy.
+
 ## 0.100.0 - 2026-12-11
 
 - Security posture. `SecurityResource` (`show`, `refresh`) and `AppSecurityResource` (`show`, `refresh`, `quarantine`, `restore`, `notMalware`) read a project's or app's dependencies, vulnerabilities, virtual patch coverage and malware findings, with `view`, `filter[search|status|ecosystem]`, `sort` and `page`; both refreshes answer 202 with no body. New `ProjectSecurityData`, `AppDependencyData`, `AppVulnerabilityData` (with `severity_status`, `firewall_mode`, `firewall_status` and `attributions`: each advisory's copyright notices, to show verbatim beside it), `SecuritySummaryData` and `ProjectSecurityMeta`; `AppSecurityData` gains the same list fields and `open_malware_count`.

@@ -20,6 +20,7 @@ final readonly class GitRepositoryData
         public string $id,
         public bool $private,
         public GitProvider $provider,
+        public StatusData $status,
     ) {}
 
     /**
@@ -36,6 +37,7 @@ final readonly class GitRepositoryData
             id: (string) $data['id'],
             private: (bool) $data['private'],
             provider: GitProvider::from((string) $data['provider']),
+            status: StatusData::fromArray(self::objectValue($data['status'])),
         );
     }
 
@@ -53,6 +55,7 @@ final readonly class GitRepositoryData
         $data['id'] = $this->id;
         $data['private'] = $this->private;
         $data['provider'] = $this->provider->value;
+        $data['status'] = $this->status->toArray();
 
         return $data;
     }

@@ -29,6 +29,7 @@ final readonly class AppInstallableOption
         public InstallableType $type,
         public array $version_options,
         public array $versions,
+        public ?string $warning,
     ) {}
 
     /**
@@ -50,6 +51,7 @@ final readonly class AppInstallableOption
             type: InstallableType::from((string) $data['type']),
             version_options: array_map(static fn (mixed $value): AppVersionOption => AppVersionOption::fromArray(self::objectValue($value)), self::listValue($data['version_options'])),
             versions: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['versions'])),
+            warning: $data['warning'] === null ? null : (string) $data['warning'],
         );
     }
 
@@ -72,6 +74,7 @@ final readonly class AppInstallableOption
         $data['type'] = $this->type->value;
         $data['version_options'] = array_map(static fn (AppVersionOption $value) => $value->toArray(), $this->version_options);
         $data['versions'] = $this->versions;
+        $data['warning'] = $this->warning === null ? null : $this->warning;
 
         return $data;
     }

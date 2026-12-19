@@ -8,7 +8,7 @@ final readonly class PlanCatalogData
 {
     /**
      * @param  list<PlanCatalogExtraData>  $extras
-     * @param  list<string>  $gates
+     * @param  list<PlanCatalogGateData>  $gates
      * @param  list<string>  $includes
      * @param  list<PlanCatalogTierData>  $plans
      */
@@ -27,7 +27,7 @@ final readonly class PlanCatalogData
     {
         return new self(
             extras: array_map(static fn (mixed $value): PlanCatalogExtraData => PlanCatalogExtraData::fromArray(self::objectValue($value)), self::listValue($data['extras'])),
-            gates: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['gates'])),
+            gates: array_map(static fn (mixed $value): PlanCatalogGateData => PlanCatalogGateData::fromArray(self::objectValue($value)), self::listValue($data['gates'])),
             hobby: PlanCatalogTierData::fromArray(self::objectValue($data['hobby'])),
             includes: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['includes'])),
             plans: array_map(static fn (mixed $value): PlanCatalogTierData => PlanCatalogTierData::fromArray(self::objectValue($value)), self::listValue($data['plans'])),
@@ -41,7 +41,7 @@ final readonly class PlanCatalogData
     {
         $data = [];
         $data['extras'] = array_map(static fn (PlanCatalogExtraData $value) => $value->toArray(), $this->extras);
-        $data['gates'] = $this->gates;
+        $data['gates'] = array_map(static fn (PlanCatalogGateData $value) => $value->toArray(), $this->gates);
         $data['hobby'] = $this->hobby->toArray();
         $data['includes'] = $this->includes;
         $data['plans'] = array_map(static fn (PlanCatalogTierData $value) => $value->toArray(), $this->plans);

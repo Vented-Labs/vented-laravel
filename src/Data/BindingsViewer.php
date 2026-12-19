@@ -16,6 +16,7 @@ final readonly class BindingsViewer
         public ?string $icon,
         public string $id,
         public string $name,
+        public bool $ready,
         public string $subtitle,
         public BindableType $type,
     ) {}
@@ -32,6 +33,7 @@ final readonly class BindingsViewer
             icon: $data['icon'] === null ? null : (string) $data['icon'],
             id: (string) $data['id'],
             name: (string) $data['name'],
+            ready: (bool) $data['ready'],
             subtitle: (string) $data['subtitle'],
             type: BindableType::from((string) $data['type']),
         );
@@ -49,6 +51,7 @@ final readonly class BindingsViewer
         $data['icon'] = $this->icon === null ? null : $this->icon;
         $data['id'] = $this->id;
         $data['name'] = $this->name;
+        $data['ready'] = $this->ready;
         $data['subtitle'] = $this->subtitle;
         $data['type'] = $this->type->value;
 

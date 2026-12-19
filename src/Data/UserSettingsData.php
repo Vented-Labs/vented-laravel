@@ -10,6 +10,7 @@ final readonly class UserSettingsData
         public string $email,
         public string $id,
         public string $name,
+        public ?string $pending_email,
     ) {}
 
     /**
@@ -21,6 +22,7 @@ final readonly class UserSettingsData
             email: (string) $data['email'],
             id: (string) $data['id'],
             name: (string) $data['name'],
+            pending_email: $data['pending_email'] === null ? null : (string) $data['pending_email'],
         );
     }
 
@@ -33,6 +35,7 @@ final readonly class UserSettingsData
         $data['email'] = $this->email;
         $data['id'] = $this->id;
         $data['name'] = $this->name;
+        $data['pending_email'] = $this->pending_email === null ? null : $this->pending_email;
 
         return $data;
     }

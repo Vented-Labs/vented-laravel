@@ -10,6 +10,7 @@ use Vented\OptionalValue;
 final readonly class UpdateBuildConfigData
 {
     /**
+     * @param  list<string>|null|OptionalValue  $shared_directories
      * @param  list<string>|null|OptionalValue  $shared_paths
      */
     public function __construct(
@@ -17,6 +18,7 @@ final readonly class UpdateBuildConfigData
         public string|null|OptionalValue $build_command = OptionalValue::Missing,
         public string|null|OptionalValue $build_group_id = OptionalValue::Missing,
         public int|OptionalValue $builds_to_keep = OptionalValue::Missing,
+        public bool|OptionalValue $clean_node_modules = OptionalValue::Missing,
         public string|null|OptionalValue $deploy_path = OptionalValue::Missing,
         public DeployType|OptionalValue $deploy_type = OptionalValue::Missing,
         public string|null|OptionalValue $git_connection_id = OptionalValue::Missing,
@@ -30,6 +32,7 @@ final readonly class UpdateBuildConfigData
         public string|null|OptionalValue $repository = OptionalValue::Missing,
         public string|null|OptionalValue $repository_id = OptionalValue::Missing,
         public string|null|OptionalValue $root_directory = OptionalValue::Missing,
+        public array|null|OptionalValue $shared_directories = OptionalValue::Missing,
         public array|null|OptionalValue $shared_paths = OptionalValue::Missing,
         public string|null|OptionalValue $site_id = OptionalValue::Missing,
         public string|null|OptionalValue $storage_id = OptionalValue::Missing,
@@ -45,6 +48,7 @@ final readonly class UpdateBuildConfigData
             build_command: array_key_exists('build_command', $data) ? $data['build_command'] === null ? null : (string) $data['build_command'] : OptionalValue::Missing,
             build_group_id: array_key_exists('build_group_id', $data) ? $data['build_group_id'] === null ? null : (string) $data['build_group_id'] : OptionalValue::Missing,
             builds_to_keep: array_key_exists('builds_to_keep', $data) ? (int) $data['builds_to_keep'] : OptionalValue::Missing,
+            clean_node_modules: array_key_exists('clean_node_modules', $data) ? (bool) $data['clean_node_modules'] : OptionalValue::Missing,
             deploy_path: array_key_exists('deploy_path', $data) ? $data['deploy_path'] === null ? null : (string) $data['deploy_path'] : OptionalValue::Missing,
             deploy_type: array_key_exists('deploy_type', $data) ? DeployType::from((string) $data['deploy_type']) : OptionalValue::Missing,
             git_connection_id: array_key_exists('git_connection_id', $data) ? $data['git_connection_id'] === null ? null : (string) $data['git_connection_id'] : OptionalValue::Missing,
@@ -58,6 +62,7 @@ final readonly class UpdateBuildConfigData
             repository: array_key_exists('repository', $data) ? $data['repository'] === null ? null : (string) $data['repository'] : OptionalValue::Missing,
             repository_id: array_key_exists('repository_id', $data) ? $data['repository_id'] === null ? null : (string) $data['repository_id'] : OptionalValue::Missing,
             root_directory: array_key_exists('root_directory', $data) ? $data['root_directory'] === null ? null : (string) $data['root_directory'] : OptionalValue::Missing,
+            shared_directories: array_key_exists('shared_directories', $data) ? $data['shared_directories'] === null ? null : array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['shared_directories'])) : OptionalValue::Missing,
             shared_paths: array_key_exists('shared_paths', $data) ? $data['shared_paths'] === null ? null : array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['shared_paths'])) : OptionalValue::Missing,
             site_id: array_key_exists('site_id', $data) ? $data['site_id'] === null ? null : (string) $data['site_id'] : OptionalValue::Missing,
             storage_id: array_key_exists('storage_id', $data) ? $data['storage_id'] === null ? null : (string) $data['storage_id'] : OptionalValue::Missing,
@@ -81,6 +86,9 @@ final readonly class UpdateBuildConfigData
         }
         if ($this->builds_to_keep !== OptionalValue::Missing) {
             $data['builds_to_keep'] = $this->builds_to_keep;
+        }
+        if ($this->clean_node_modules !== OptionalValue::Missing) {
+            $data['clean_node_modules'] = $this->clean_node_modules;
         }
         if ($this->deploy_path !== OptionalValue::Missing) {
             $data['deploy_path'] = $this->deploy_path === null ? null : $this->deploy_path;
@@ -120,6 +128,9 @@ final readonly class UpdateBuildConfigData
         }
         if ($this->root_directory !== OptionalValue::Missing) {
             $data['root_directory'] = $this->root_directory === null ? null : $this->root_directory;
+        }
+        if ($this->shared_directories !== OptionalValue::Missing) {
+            $data['shared_directories'] = $this->shared_directories === null ? null : $this->shared_directories;
         }
         if ($this->shared_paths !== OptionalValue::Missing) {
             $data['shared_paths'] = $this->shared_paths === null ? null : $this->shared_paths;

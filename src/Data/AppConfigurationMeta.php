@@ -14,6 +14,7 @@ final readonly class AppConfigurationMeta
      * @param  array<string, mixed>  $secret_updated_at
      */
     public function __construct(
+        public bool $can_add_worker,
         public array $configured_secrets,
         public array $current_configuration,
         public ?FirewallCardData $firewall,
@@ -29,6 +30,7 @@ final readonly class AppConfigurationMeta
     public static function fromArray(array $data): self
     {
         return new self(
+            can_add_worker: (bool) $data['can_add_worker'],
             configured_secrets: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['configured_secrets'])),
             current_configuration: self::objectValue($data['current_configuration']),
             firewall: $data['firewall'] === null ? null : FirewallCardData::fromArray(self::objectValue($data['firewall'])),
@@ -45,6 +47,7 @@ final readonly class AppConfigurationMeta
     public function toArray(): array
     {
         $data = [];
+        $data['can_add_worker'] = $this->can_add_worker;
         $data['configured_secrets'] = $this->configured_secrets;
         $data['current_configuration'] = $this->current_configuration;
         $data['firewall'] = $this->firewall === null ? null : $this->firewall->toArray();

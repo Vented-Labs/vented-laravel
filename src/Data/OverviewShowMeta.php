@@ -9,10 +9,12 @@ final readonly class OverviewShowMeta
     /**
      * @param  list<AppData>  $apps
      * @param  list<DeployData>  $recent_deploys
+     * @param  list<ServiceData>  $static_sites
      */
     public function __construct(
         public array $apps,
         public array $recent_deploys,
+        public array $static_sites,
         public OverviewShowMetaStats $stats,
         public ?ResourceUsageData $usage,
     ) {}
@@ -25,6 +27,7 @@ final readonly class OverviewShowMeta
         return new self(
             apps: array_map(static fn (mixed $value): AppData => AppData::fromArray(self::objectValue($value)), self::listValue($data['apps'])),
             recent_deploys: array_map(static fn (mixed $value): DeployData => DeployData::fromArray(self::objectValue($value)), self::listValue($data['recent_deploys'])),
+            static_sites: array_map(static fn (mixed $value): ServiceData => ServiceData::fromArray(self::objectValue($value)), self::listValue($data['static_sites'])),
             stats: OverviewShowMetaStats::fromArray(self::objectValue($data['stats'])),
             usage: $data['usage'] === null ? null : ResourceUsageData::fromArray(self::objectValue($data['usage'])),
         );
@@ -38,6 +41,7 @@ final readonly class OverviewShowMeta
         $data = [];
         $data['apps'] = array_map(static fn (AppData $value) => $value->toArray(), $this->apps);
         $data['recent_deploys'] = array_map(static fn (DeployData $value) => $value->toArray(), $this->recent_deploys);
+        $data['static_sites'] = array_map(static fn (ServiceData $value) => $value->toArray(), $this->static_sites);
         $data['stats'] = $this->stats->toArray();
         $data['usage'] = $this->usage === null ? null : $this->usage->toArray();
 

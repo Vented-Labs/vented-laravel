@@ -17,6 +17,7 @@ final readonly class FirewallTargetData
         public FirewallPolicyData $policy,
         public bool $ready_to_block,
         public StatusData $status,
+        public bool $supports_php_protection,
         public FirewallTargetType $type,
         public string $url,
     ) {}
@@ -35,6 +36,7 @@ final readonly class FirewallTargetData
             policy: FirewallPolicyData::fromArray(self::objectValue($data['policy'])),
             ready_to_block: (bool) $data['ready_to_block'],
             status: StatusData::fromArray(self::objectValue($data['status'])),
+            supports_php_protection: (bool) $data['supports_php_protection'],
             type: FirewallTargetType::from((string) $data['type']),
             url: (string) $data['url'],
         );
@@ -54,6 +56,7 @@ final readonly class FirewallTargetData
         $data['policy'] = $this->policy->toArray();
         $data['ready_to_block'] = $this->ready_to_block;
         $data['status'] = $this->status->toArray();
+        $data['supports_php_protection'] = $this->supports_php_protection;
         $data['type'] = $this->type->value;
         $data['url'] = $this->url;
 

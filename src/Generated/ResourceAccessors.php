@@ -13,8 +13,10 @@ use Vented\Resources\AccountInvoicesResource;
 use Vented\Resources\AccountResource;
 use Vented\Resources\AccountSettingsResource;
 use Vented\Resources\AccountSshKeysResource;
+use Vented\Resources\ActivityResource;
 use Vented\Resources\AiAgentsResource;
 use Vented\Resources\ApiTokensResource;
+use Vented\Resources\AppActionRunsResource;
 use Vented\Resources\AppBindingsResource;
 use Vented\Resources\AppDeployResource;
 use Vented\Resources\AppDomainsResource;
@@ -79,6 +81,7 @@ use Vented\Resources\FirewallRuleChecksResource;
 use Vented\Resources\FirewallRulesetsResource;
 use Vented\Resources\FlowRunsResource;
 use Vented\Resources\FlowsResource;
+use Vented\Resources\FrameworkDetectionResource;
 use Vented\Resources\GettingStartedResource;
 use Vented\Resources\GitConnectionBranchesResource;
 use Vented\Resources\GitConnectionRepositoriesResource;
@@ -116,6 +119,7 @@ use Vented\Resources\StackOperationsResource;
 use Vented\Resources\StacksResource;
 use Vented\Resources\StaticSiteContentDeploymentsResource;
 use Vented\Resources\StaticSiteContentGrantsResource;
+use Vented\Resources\StaticSiteContentPublishesResource;
 use Vented\Resources\StaticSiteDeploymentsResource;
 use Vented\Resources\StaticSiteDomainsResource;
 use Vented\Resources\StaticSiteSettingsResource;
@@ -129,9 +133,9 @@ use Vented\Resources\StorageSettingsResource;
 use Vented\Resources\SupportKbResource;
 use Vented\Resources\SupportPlansResource;
 use Vented\Resources\SupportResource;
-use Vented\Resources\SupportTicketAccessResource;
 use Vented\Resources\SupportTicketRepliesResource;
 use Vented\Resources\SupportTicketsResource;
+use Vented\Resources\TrafficResource;
 use Vented\Resources\TunnelsResource;
 use Vented\Resources\TwoFactorResource;
 
@@ -182,6 +186,11 @@ trait ResourceAccessors
         return new AccountSshKeysResource($this);
     }
 
+    public function activity(): ActivityResource
+    {
+        return new ActivityResource($this);
+    }
+
     public function aiAgents(): AiAgentsResource
     {
         return new AiAgentsResource($this);
@@ -190,6 +199,11 @@ trait ResourceAccessors
     public function apiTokens(): ApiTokensResource
     {
         return new ApiTokensResource($this);
+    }
+
+    public function appActionRuns(): AppActionRunsResource
+    {
+        return new AppActionRunsResource($this);
     }
 
     public function appBindings(): AppBindingsResource
@@ -512,6 +526,11 @@ trait ResourceAccessors
         return new FlowsResource($this);
     }
 
+    public function frameworkDetection(): FrameworkDetectionResource
+    {
+        return new FrameworkDetectionResource($this);
+    }
+
     public function gettingStarted(): GettingStartedResource
     {
         return new GettingStartedResource($this);
@@ -697,6 +716,11 @@ trait ResourceAccessors
         return new StaticSiteContentGrantsResource($this);
     }
 
+    public function staticSiteContentPublishes(): StaticSiteContentPublishesResource
+    {
+        return new StaticSiteContentPublishesResource($this);
+    }
+
     public function staticSiteDeployments(): StaticSiteDeploymentsResource
     {
         return new StaticSiteDeploymentsResource($this);
@@ -762,11 +786,6 @@ trait ResourceAccessors
         return new SupportPlansResource($this);
     }
 
-    public function supportTicketAccess(): SupportTicketAccessResource
-    {
-        return new SupportTicketAccessResource($this);
-    }
-
     public function supportTicketReplies(): SupportTicketRepliesResource
     {
         return new SupportTicketRepliesResource($this);
@@ -775,6 +794,11 @@ trait ResourceAccessors
     public function supportTickets(): SupportTicketsResource
     {
         return new SupportTicketsResource($this);
+    }
+
+    public function traffic(): TrafficResource
+    {
+        return new TrafficResource($this);
     }
 
     public function tunnels(): TunnelsResource

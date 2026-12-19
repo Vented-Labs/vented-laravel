@@ -10,12 +10,14 @@ use Vented\Enums\DeployType;
 final readonly class StoreBuildConfigData
 {
     /**
+     * @param  list<string>|null  $shared_directories
      * @param  list<string>|null  $shared_paths
      */
     public function __construct(
         public string $branch,
         public ?string $build_command,
         public int $builds_to_keep,
+        public ?bool $clean_node_modules,
         public bool $deploy_on_push,
         public ?string $deploy_path,
         public DeployType $deploy_type,
@@ -31,6 +33,7 @@ final readonly class StoreBuildConfigData
         public ?string $repository,
         public ?string $repository_id,
         public ?string $root_directory,
+        public ?array $shared_directories,
         public ?array $shared_paths,
         public ?string $site_id,
         public ?string $storage_id,
@@ -45,6 +48,7 @@ final readonly class StoreBuildConfigData
             branch: (string) $data['branch'],
             build_command: $data['build_command'] === null ? null : (string) $data['build_command'],
             builds_to_keep: (int) $data['builds_to_keep'],
+            clean_node_modules: $data['clean_node_modules'] === null ? null : (bool) $data['clean_node_modules'],
             deploy_on_push: (bool) $data['deploy_on_push'],
             deploy_path: $data['deploy_path'] === null ? null : (string) $data['deploy_path'],
             deploy_type: DeployType::from((string) $data['deploy_type']),
@@ -60,6 +64,7 @@ final readonly class StoreBuildConfigData
             repository: $data['repository'] === null ? null : (string) $data['repository'],
             repository_id: $data['repository_id'] === null ? null : (string) $data['repository_id'],
             root_directory: $data['root_directory'] === null ? null : (string) $data['root_directory'],
+            shared_directories: $data['shared_directories'] === null ? null : array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['shared_directories'])),
             shared_paths: $data['shared_paths'] === null ? null : array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['shared_paths'])),
             site_id: $data['site_id'] === null ? null : (string) $data['site_id'],
             storage_id: $data['storage_id'] === null ? null : (string) $data['storage_id'],
@@ -75,6 +80,7 @@ final readonly class StoreBuildConfigData
         $data['branch'] = $this->branch;
         $data['build_command'] = $this->build_command === null ? null : $this->build_command;
         $data['builds_to_keep'] = $this->builds_to_keep;
+        $data['clean_node_modules'] = $this->clean_node_modules === null ? null : $this->clean_node_modules;
         $data['deploy_on_push'] = $this->deploy_on_push;
         $data['deploy_path'] = $this->deploy_path === null ? null : $this->deploy_path;
         $data['deploy_type'] = $this->deploy_type->value;
@@ -90,6 +96,7 @@ final readonly class StoreBuildConfigData
         $data['repository'] = $this->repository === null ? null : $this->repository;
         $data['repository_id'] = $this->repository_id === null ? null : $this->repository_id;
         $data['root_directory'] = $this->root_directory === null ? null : $this->root_directory;
+        $data['shared_directories'] = $this->shared_directories === null ? null : $this->shared_directories;
         $data['shared_paths'] = $this->shared_paths === null ? null : $this->shared_paths;
         $data['site_id'] = $this->site_id === null ? null : $this->site_id;
         $data['storage_id'] = $this->storage_id === null ? null : $this->storage_id;

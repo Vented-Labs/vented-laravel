@@ -10,6 +10,7 @@ use Vented\Enums\DeployType;
 final readonly class BuildPresetOption
 {
     /**
+     * @param  list<string>  $shared_directories
      * @param  list<string>  $shared_paths
      * @param  array<string, mixed>  $variables
      */
@@ -23,6 +24,7 @@ final readonly class BuildPresetOption
         public ?string $post_release_command,
         public ?string $publish_directory,
         public ?string $release_command,
+        public array $shared_directories,
         public array $shared_paths,
         public BuildPreset $value,
         public array $variables,
@@ -43,6 +45,7 @@ final readonly class BuildPresetOption
             post_release_command: $data['post_release_command'] === null ? null : (string) $data['post_release_command'],
             publish_directory: $data['publish_directory'] === null ? null : (string) $data['publish_directory'],
             release_command: $data['release_command'] === null ? null : (string) $data['release_command'],
+            shared_directories: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['shared_directories'])),
             shared_paths: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['shared_paths'])),
             value: BuildPreset::from((string) $data['value']),
             variables: self::objectValue($data['variables']),
@@ -64,6 +67,7 @@ final readonly class BuildPresetOption
         $data['post_release_command'] = $this->post_release_command === null ? null : $this->post_release_command;
         $data['publish_directory'] = $this->publish_directory === null ? null : $this->publish_directory;
         $data['release_command'] = $this->release_command === null ? null : $this->release_command;
+        $data['shared_directories'] = $this->shared_directories;
         $data['shared_paths'] = $this->shared_paths;
         $data['value'] = $this->value->value;
         $data['variables'] = $this->variables;

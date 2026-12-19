@@ -7,8 +7,10 @@ namespace Vented\Data;
 final readonly class BlockStorageStatistics
 {
     public function __construct(
+        public ?BlockStorageUsageBreakdown $breakdown,
         public ?string $filesystem,
         public ?int $iops,
+        public ?string $severity,
         public ?string $throughput,
         public ?int $total_bytes,
         public ?string $total_space,
@@ -23,8 +25,10 @@ final readonly class BlockStorageStatistics
     public static function fromArray(array $data): self
     {
         return new self(
+            breakdown: $data['breakdown'] === null ? null : BlockStorageUsageBreakdown::fromArray(self::objectValue($data['breakdown'])),
             filesystem: $data['filesystem'] === null ? null : (string) $data['filesystem'],
             iops: $data['iops'] === null ? null : (int) $data['iops'],
+            severity: $data['severity'] === null ? null : (string) $data['severity'],
             throughput: $data['throughput'] === null ? null : (string) $data['throughput'],
             total_bytes: $data['total_bytes'] === null ? null : (int) $data['total_bytes'],
             total_space: $data['total_space'] === null ? null : (string) $data['total_space'],
@@ -40,8 +44,10 @@ final readonly class BlockStorageStatistics
     public function toArray(): array
     {
         $data = [];
+        $data['breakdown'] = $this->breakdown === null ? null : $this->breakdown->toArray();
         $data['filesystem'] = $this->filesystem === null ? null : $this->filesystem;
         $data['iops'] = $this->iops === null ? null : $this->iops;
+        $data['severity'] = $this->severity === null ? null : $this->severity;
         $data['throughput'] = $this->throughput === null ? null : $this->throughput;
         $data['total_bytes'] = $this->total_bytes === null ? null : $this->total_bytes;
         $data['total_space'] = $this->total_space === null ? null : $this->total_space;
@@ -50,5 +56,18 @@ final readonly class BlockStorageStatistics
         $data['used_space'] = $this->used_space === null ? null : $this->used_space;
 
         return $data;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private static function objectValue(mixed $value): array
+    {
+        if (! is_array($value)) {
+            throw new \InvalidArgumentException('Expected an object value.');
+        }
+
+        /** @var array<string, mixed> $value */
+        return $value;
     }
 }

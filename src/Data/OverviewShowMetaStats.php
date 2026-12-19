@@ -10,6 +10,7 @@ final readonly class OverviewShowMetaStats
         public int $apps,
         public int $members,
         public int $services,
+        public int $static_sites,
         public int $storages,
     ) {}
 
@@ -22,6 +23,7 @@ final readonly class OverviewShowMetaStats
             apps: (int) $data['apps'],
             members: (int) $data['members'],
             services: (int) $data['services'],
+            static_sites: (int) $data['static_sites'],
             storages: (int) $data['storages'],
         );
     }
@@ -35,6 +37,7 @@ final readonly class OverviewShowMetaStats
         $data['apps'] = $this->apps;
         $data['members'] = $this->members;
         $data['services'] = $this->services;
+        $data['static_sites'] = $this->static_sites;
         $data['storages'] = $this->storages;
 
         return $data;

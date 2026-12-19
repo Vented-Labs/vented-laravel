@@ -11,6 +11,8 @@ final readonly class StoreAppData
     /**
      * @param  list<StoreAppBlockStorageAttachmentData>  $block_storage_attachments
      * @param  array<string, mixed>  $configuration
+     * @param  list<string>  $worker_bindings
+     * @param  list<string>  $worker_entries
      */
     public function __construct(
         public string $app_name,
@@ -19,6 +21,9 @@ final readonly class StoreAppData
         public string $installable,
         public InstallableType $installable_type,
         public string $version,
+        public array $worker_bindings,
+        public array $worker_entries,
+        public ?string $worker_from,
     ) {}
 
     /**
@@ -33,6 +38,9 @@ final readonly class StoreAppData
             installable: (string) $data['installable'],
             installable_type: InstallableType::from((string) $data['installable_type']),
             version: (string) $data['version'],
+            worker_bindings: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['worker_bindings'])),
+            worker_entries: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['worker_entries'])),
+            worker_from: $data['worker_from'] === null ? null : (string) $data['worker_from'],
         );
     }
 
@@ -48,6 +56,9 @@ final readonly class StoreAppData
         $data['installable'] = $this->installable;
         $data['installable_type'] = $this->installable_type->value;
         $data['version'] = $this->version;
+        $data['worker_bindings'] = $this->worker_bindings;
+        $data['worker_entries'] = $this->worker_entries;
+        $data['worker_from'] = $this->worker_from === null ? null : $this->worker_from;
 
         return $data;
     }

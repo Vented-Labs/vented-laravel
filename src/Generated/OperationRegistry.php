@@ -57,6 +57,11 @@ use Vented\Commands\ProjectsAccessShowCommand;
 use Vented\Commands\ProjectsAccessSignInsIndexCommand;
 use Vented\Commands\ProjectsAccessSignOutsStoreCommand;
 use Vented\Commands\ProjectsAccessUpdateCommand;
+use Vented\Commands\ProjectsActivityIndexCommand;
+use Vented\Commands\ProjectsAppsActionRunsDestroyCommand;
+use Vented\Commands\ProjectsAppsActionRunsIndexCommand;
+use Vented\Commands\ProjectsAppsActionRunsShowCommand;
+use Vented\Commands\ProjectsAppsActionRunsStoreCommand;
 use Vented\Commands\ProjectsAppsBindingsCommand;
 use Vented\Commands\ProjectsAppsBindingsDestroyCommand;
 use Vented\Commands\ProjectsAppsBindingsRotateCommand;
@@ -83,6 +88,7 @@ use Vented\Commands\ProjectsAppsStorageCommand;
 use Vented\Commands\ProjectsAppsStorageSlotsCommand;
 use Vented\Commands\ProjectsAppsStoreCommand;
 use Vented\Commands\ProjectsAppsTerminalCommand;
+use Vented\Commands\ProjectsAppsTrafficCommand;
 use Vented\Commands\ProjectsAppsUpdateCommand;
 use Vented\Commands\ProjectsAppsWakeCommand;
 use Vented\Commands\ProjectsBackupsDestroyCommand;
@@ -105,6 +111,7 @@ use Vented\Commands\ProjectsBlockStoragesEraseCommand;
 use Vented\Commands\ProjectsBlockStoragesIndexCommand;
 use Vented\Commands\ProjectsBlockStoragesShowCommand;
 use Vented\Commands\ProjectsBlockStoragesStoreCommand;
+use Vented\Commands\ProjectsBlockStoragesUpdateCommand;
 use Vented\Commands\ProjectsBucketsAccessCommand;
 use Vented\Commands\ProjectsBucketsDestroyCommand;
 use Vented\Commands\ProjectsBucketsIndexCommand;
@@ -189,6 +196,7 @@ use Vented\Commands\ProjectsFirewallRulesetsStoreCommand;
 use Vented\Commands\ProjectsFirewallRulesetsUpdateCommand;
 use Vented\Commands\ProjectsFirewallShowCommand;
 use Vented\Commands\ProjectsFirewallUpdateCommand;
+use Vented\Commands\ProjectsFrameworkDetectionShowCommand;
 use Vented\Commands\ProjectsGitConnectionsBranchesCommand;
 use Vented\Commands\ProjectsGitConnectionsFrameworkCommand;
 use Vented\Commands\ProjectsGitConnectionsRepositoriesCommand;
@@ -243,6 +251,7 @@ use Vented\Commands\ProjectsStacksStoreCommand;
 use Vented\Commands\ProjectsStacksUpdateCommand;
 use Vented\Commands\ProjectsStaticSitesContentDeploymentsStoreCommand;
 use Vented\Commands\ProjectsStaticSitesContentGrantsStoreCommand;
+use Vented\Commands\ProjectsStaticSitesContentPublishesStoreCommand;
 use Vented\Commands\ProjectsStaticSitesDeploymentsCommand;
 use Vented\Commands\ProjectsStaticSitesDestroyCommand;
 use Vented\Commands\ProjectsStaticSitesDomainsCommand;
@@ -268,6 +277,7 @@ use Vented\Commands\ProjectsStoragesFileUploadsShowCommand;
 use Vented\Commands\ProjectsStoragesFileUploadsStoreCommand;
 use Vented\Commands\ProjectsStoragesFileUploadsUpdateCommand;
 use Vented\Commands\ProjectsStoreCommand;
+use Vented\Commands\ProjectsTrafficShowCommand;
 use Vented\Commands\ProjectsTunnelsAgentSetupCommand;
 use Vented\Commands\ProjectsTunnelsDestroyCommand;
 use Vented\Commands\ProjectsTunnelsIndexCommand;
@@ -282,8 +292,6 @@ use Vented\Commands\SupportKbIndexCommand;
 use Vented\Commands\SupportKbShowCommand;
 use Vented\Commands\SupportOverviewCommand;
 use Vented\Commands\SupportPlansCommand;
-use Vented\Commands\SupportTicketsAccessDestroyCommand;
-use Vented\Commands\SupportTicketsAccessStoreCommand;
 use Vented\Commands\SupportTicketsCreateCommand;
 use Vented\Commands\SupportTicketsIndexCommand;
 use Vented\Commands\SupportTicketsRepliesDestroyCommand;
@@ -868,6 +876,61 @@ final class OperationRegistry
             'destructive' => false,
             'binary' => false,
         ],
+        'projects.activity.index' => [
+            'operationId' => 'projects.activity.index',
+            'resource' => 'activity',
+            'action' => 'list',
+            'commandName' => 'vented:activity:list',
+            'commandClass' => ProjectsActivityIndexCommand::class,
+            'pathParameters' => ['project'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.apps.action-runs.destroy' => [
+            'operationId' => 'projects.apps.action-runs.destroy',
+            'resource' => 'appActionRuns',
+            'action' => 'delete',
+            'commandName' => 'vented:app-action-runs:delete',
+            'commandClass' => ProjectsAppsActionRunsDestroyCommand::class,
+            'pathParameters' => ['project', 'environment', 'app', 'run'],
+            'hasBody' => false,
+            'destructive' => true,
+            'binary' => false,
+        ],
+        'projects.apps.action-runs.index' => [
+            'operationId' => 'projects.apps.action-runs.index',
+            'resource' => 'appActionRuns',
+            'action' => 'list',
+            'commandName' => 'vented:app-action-runs:list',
+            'commandClass' => ProjectsAppsActionRunsIndexCommand::class,
+            'pathParameters' => ['project', 'environment', 'app'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.apps.action-runs.show' => [
+            'operationId' => 'projects.apps.action-runs.show',
+            'resource' => 'appActionRuns',
+            'action' => 'find',
+            'commandName' => 'vented:app-action-runs:show',
+            'commandClass' => ProjectsAppsActionRunsShowCommand::class,
+            'pathParameters' => ['project', 'environment', 'app', 'run'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.apps.action-runs.store' => [
+            'operationId' => 'projects.apps.action-runs.store',
+            'resource' => 'appActionRuns',
+            'action' => 'create',
+            'commandName' => 'vented:app-action-runs:create',
+            'commandClass' => ProjectsAppsActionRunsStoreCommand::class,
+            'pathParameters' => ['project', 'environment', 'app'],
+            'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
         'projects.apps.bindings' => [
             'operationId' => 'projects.apps.bindings',
             'resource' => 'appBindings',
@@ -1154,6 +1217,17 @@ final class OperationRegistry
             'destructive' => false,
             'binary' => false,
         ],
+        'projects.apps.traffic' => [
+            'operationId' => 'projects.apps.traffic',
+            'resource' => 'apps',
+            'action' => 'traffic',
+            'commandName' => 'vented:apps:traffic',
+            'commandClass' => ProjectsAppsTrafficCommand::class,
+            'pathParameters' => ['project', 'environment', 'app'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
         'projects.apps.update' => [
             'operationId' => 'projects.apps.update',
             'resource' => 'apps',
@@ -1392,6 +1466,17 @@ final class OperationRegistry
             'commandName' => 'vented:block-storages:create',
             'commandClass' => ProjectsBlockStoragesStoreCommand::class,
             'pathParameters' => ['project', 'environment'],
+            'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.block-storages.update' => [
+            'operationId' => 'projects.block-storages.update',
+            'resource' => 'blockStorages',
+            'action' => 'update',
+            'commandName' => 'vented:block-storages:update',
+            'commandClass' => ProjectsBlockStoragesUpdateCommand::class,
+            'pathParameters' => ['project', 'environment', 'storage'],
             'hasBody' => true,
             'destructive' => false,
             'binary' => false,
@@ -2320,6 +2405,17 @@ final class OperationRegistry
             'destructive' => false,
             'binary' => false,
         ],
+        'projects.framework-detection.show' => [
+            'operationId' => 'projects.framework-detection.show',
+            'resource' => 'frameworkDetection',
+            'action' => 'find',
+            'commandName' => 'vented:framework-detection:show',
+            'commandClass' => ProjectsFrameworkDetectionShowCommand::class,
+            'pathParameters' => ['project'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
         'projects.git-connections.branches' => [
             'operationId' => 'projects.git-connections.branches',
             'resource' => 'gitConnectionBranches',
@@ -2914,6 +3010,17 @@ final class OperationRegistry
             'destructive' => false,
             'binary' => false,
         ],
+        'projects.static-sites.content.publishes.store' => [
+            'operationId' => 'projects.static-sites.content.publishes.store',
+            'resource' => 'staticSiteContentPublishes',
+            'action' => 'create',
+            'commandName' => 'vented:static-site-content-publishes:create',
+            'commandClass' => ProjectsStaticSitesContentPublishesStoreCommand::class,
+            'pathParameters' => ['project', 'environment', 'staticSite'],
+            'hasBody' => true,
+            'destructive' => false,
+            'binary' => false,
+        ],
         'projects.static-sites.deployments' => [
             'operationId' => 'projects.static-sites.deployments',
             'resource' => 'staticSiteDeployments',
@@ -3189,6 +3296,17 @@ final class OperationRegistry
             'destructive' => false,
             'binary' => false,
         ],
+        'projects.traffic.show' => [
+            'operationId' => 'projects.traffic.show',
+            'resource' => 'traffic',
+            'action' => 'find',
+            'commandName' => 'vented:traffic:show',
+            'commandClass' => ProjectsTrafficShowCommand::class,
+            'pathParameters' => ['project', 'environment'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
         'projects.tunnels.agent-setup' => [
             'operationId' => 'projects.tunnels.agent-setup',
             'resource' => 'tunnels',
@@ -3339,28 +3457,6 @@ final class OperationRegistry
             'commandName' => 'vented:support-plans:list',
             'commandClass' => SupportPlansCommand::class,
             'pathParameters' => [],
-            'hasBody' => false,
-            'destructive' => false,
-            'binary' => false,
-        ],
-        'support.tickets.access.destroy' => [
-            'operationId' => 'support.tickets.access.destroy',
-            'resource' => 'supportTicketAccess',
-            'action' => 'delete',
-            'commandName' => 'vented:support-ticket-access:delete',
-            'commandClass' => SupportTicketsAccessDestroyCommand::class,
-            'pathParameters' => ['ticket'],
-            'hasBody' => false,
-            'destructive' => true,
-            'binary' => false,
-        ],
-        'support.tickets.access.store' => [
-            'operationId' => 'support.tickets.access.store',
-            'resource' => 'supportTicketAccess',
-            'action' => 'create',
-            'commandName' => 'vented:support-ticket-access:create',
-            'commandClass' => SupportTicketsAccessStoreCommand::class,
-            'pathParameters' => ['ticket'],
             'hasBody' => false,
             'destructive' => false,
             'binary' => false,

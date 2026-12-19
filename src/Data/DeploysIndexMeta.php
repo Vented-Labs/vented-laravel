@@ -6,8 +6,12 @@ namespace Vented\Data;
 
 final readonly class DeploysIndexMeta
 {
+    /**
+     * @param  list<RecentSiteDeploymentData>  $site_deployments
+     */
     public function __construct(
         public DeploysIndexMetaFormOptions $form_options,
+        public array $site_deployments,
         public ?DeploysIndexMetaStats $stats,
     ) {}
 
@@ -18,6 +22,7 @@ final readonly class DeploysIndexMeta
     {
         return new self(
             form_options: DeploysIndexMetaFormOptions::fromArray(self::objectValue($data['form_options'])),
+            site_deployments: array_map(static fn (mixed $value): RecentSiteDeploymentData => RecentSiteDeploymentData::fromArray(self::objectValue($value)), self::listValue($data['site_deployments'])),
             stats: $data['stats'] === null ? null : DeploysIndexMetaStats::fromArray(self::objectValue($data['stats'])),
         );
     }
@@ -29,6 +34,7 @@ final readonly class DeploysIndexMeta
     {
         $data = [];
         $data['form_options'] = $this->form_options->toArray();
+        $data['site_deployments'] = array_map(static fn (RecentSiteDeploymentData $value) => $value->toArray(), $this->site_deployments);
         $data['stats'] = $this->stats === null ? null : $this->stats->toArray();
 
         return $data;
@@ -45,5 +51,17 @@ final readonly class DeploysIndexMeta
 
         /** @var array<string, mixed> $value */
         return $value;
+    }
+
+    /**
+     * @return list<mixed>
+     */
+    private static function listValue(mixed $value): array
+    {
+        if (! is_array($value)) {
+            throw new \InvalidArgumentException('Expected an array value.');
+        }
+
+        return array_values($value);
     }
 }

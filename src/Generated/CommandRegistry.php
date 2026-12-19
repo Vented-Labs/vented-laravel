@@ -57,6 +57,11 @@ use Vented\Commands\ProjectsAccessShowCommand;
 use Vented\Commands\ProjectsAccessSignInsIndexCommand;
 use Vented\Commands\ProjectsAccessSignOutsStoreCommand;
 use Vented\Commands\ProjectsAccessUpdateCommand;
+use Vented\Commands\ProjectsActivityIndexCommand;
+use Vented\Commands\ProjectsAppsActionRunsDestroyCommand;
+use Vented\Commands\ProjectsAppsActionRunsIndexCommand;
+use Vented\Commands\ProjectsAppsActionRunsShowCommand;
+use Vented\Commands\ProjectsAppsActionRunsStoreCommand;
 use Vented\Commands\ProjectsAppsBindingsCommand;
 use Vented\Commands\ProjectsAppsBindingsDestroyCommand;
 use Vented\Commands\ProjectsAppsBindingsRotateCommand;
@@ -83,6 +88,7 @@ use Vented\Commands\ProjectsAppsStorageCommand;
 use Vented\Commands\ProjectsAppsStorageSlotsCommand;
 use Vented\Commands\ProjectsAppsStoreCommand;
 use Vented\Commands\ProjectsAppsTerminalCommand;
+use Vented\Commands\ProjectsAppsTrafficCommand;
 use Vented\Commands\ProjectsAppsUpdateCommand;
 use Vented\Commands\ProjectsAppsWakeCommand;
 use Vented\Commands\ProjectsBackupsDestroyCommand;
@@ -105,6 +111,7 @@ use Vented\Commands\ProjectsBlockStoragesEraseCommand;
 use Vented\Commands\ProjectsBlockStoragesIndexCommand;
 use Vented\Commands\ProjectsBlockStoragesShowCommand;
 use Vented\Commands\ProjectsBlockStoragesStoreCommand;
+use Vented\Commands\ProjectsBlockStoragesUpdateCommand;
 use Vented\Commands\ProjectsBucketsAccessCommand;
 use Vented\Commands\ProjectsBucketsDestroyCommand;
 use Vented\Commands\ProjectsBucketsIndexCommand;
@@ -189,6 +196,7 @@ use Vented\Commands\ProjectsFirewallRulesetsStoreCommand;
 use Vented\Commands\ProjectsFirewallRulesetsUpdateCommand;
 use Vented\Commands\ProjectsFirewallShowCommand;
 use Vented\Commands\ProjectsFirewallUpdateCommand;
+use Vented\Commands\ProjectsFrameworkDetectionShowCommand;
 use Vented\Commands\ProjectsGitConnectionsBranchesCommand;
 use Vented\Commands\ProjectsGitConnectionsFrameworkCommand;
 use Vented\Commands\ProjectsGitConnectionsRepositoriesCommand;
@@ -243,6 +251,7 @@ use Vented\Commands\ProjectsStacksStoreCommand;
 use Vented\Commands\ProjectsStacksUpdateCommand;
 use Vented\Commands\ProjectsStaticSitesContentDeploymentsStoreCommand;
 use Vented\Commands\ProjectsStaticSitesContentGrantsStoreCommand;
+use Vented\Commands\ProjectsStaticSitesContentPublishesStoreCommand;
 use Vented\Commands\ProjectsStaticSitesDeploymentsCommand;
 use Vented\Commands\ProjectsStaticSitesDestroyCommand;
 use Vented\Commands\ProjectsStaticSitesDomainsCommand;
@@ -268,6 +277,7 @@ use Vented\Commands\ProjectsStoragesFileUploadsShowCommand;
 use Vented\Commands\ProjectsStoragesFileUploadsStoreCommand;
 use Vented\Commands\ProjectsStoragesFileUploadsUpdateCommand;
 use Vented\Commands\ProjectsStoreCommand;
+use Vented\Commands\ProjectsTrafficShowCommand;
 use Vented\Commands\ProjectsTunnelsAgentSetupCommand;
 use Vented\Commands\ProjectsTunnelsDestroyCommand;
 use Vented\Commands\ProjectsTunnelsIndexCommand;
@@ -282,8 +292,6 @@ use Vented\Commands\SupportKbIndexCommand;
 use Vented\Commands\SupportKbShowCommand;
 use Vented\Commands\SupportOverviewCommand;
 use Vented\Commands\SupportPlansCommand;
-use Vented\Commands\SupportTicketsAccessDestroyCommand;
-use Vented\Commands\SupportTicketsAccessStoreCommand;
 use Vented\Commands\SupportTicketsCreateCommand;
 use Vented\Commands\SupportTicketsIndexCommand;
 use Vented\Commands\SupportTicketsRepliesDestroyCommand;
@@ -348,6 +356,11 @@ final class CommandRegistry
         ProjectsAccessSignInsIndexCommand::class,
         ProjectsAccessSignOutsStoreCommand::class,
         ProjectsAccessUpdateCommand::class,
+        ProjectsActivityIndexCommand::class,
+        ProjectsAppsActionRunsDestroyCommand::class,
+        ProjectsAppsActionRunsIndexCommand::class,
+        ProjectsAppsActionRunsShowCommand::class,
+        ProjectsAppsActionRunsStoreCommand::class,
         ProjectsAppsBindingsCommand::class,
         ProjectsAppsBindingsDestroyCommand::class,
         ProjectsAppsBindingsRotateCommand::class,
@@ -374,6 +387,7 @@ final class CommandRegistry
         ProjectsAppsStorageSlotsCommand::class,
         ProjectsAppsStoreCommand::class,
         ProjectsAppsTerminalCommand::class,
+        ProjectsAppsTrafficCommand::class,
         ProjectsAppsUpdateCommand::class,
         ProjectsAppsWakeCommand::class,
         ProjectsBackupsDestroyCommand::class,
@@ -396,6 +410,7 @@ final class CommandRegistry
         ProjectsBlockStoragesIndexCommand::class,
         ProjectsBlockStoragesShowCommand::class,
         ProjectsBlockStoragesStoreCommand::class,
+        ProjectsBlockStoragesUpdateCommand::class,
         ProjectsBucketsAccessCommand::class,
         ProjectsBucketsDestroyCommand::class,
         ProjectsBucketsIndexCommand::class,
@@ -480,6 +495,7 @@ final class CommandRegistry
         ProjectsFirewallRulesetsUpdateCommand::class,
         ProjectsFirewallShowCommand::class,
         ProjectsFirewallUpdateCommand::class,
+        ProjectsFrameworkDetectionShowCommand::class,
         ProjectsGitConnectionsBranchesCommand::class,
         ProjectsGitConnectionsFrameworkCommand::class,
         ProjectsGitConnectionsRepositoriesCommand::class,
@@ -534,6 +550,7 @@ final class CommandRegistry
         ProjectsStacksUpdateCommand::class,
         ProjectsStaticSitesContentDeploymentsStoreCommand::class,
         ProjectsStaticSitesContentGrantsStoreCommand::class,
+        ProjectsStaticSitesContentPublishesStoreCommand::class,
         ProjectsStaticSitesDeploymentsCommand::class,
         ProjectsStaticSitesDestroyCommand::class,
         ProjectsStaticSitesDomainsCommand::class,
@@ -559,6 +576,7 @@ final class CommandRegistry
         ProjectsStoragesFilesStoreCommand::class,
         ProjectsStoragesFilesUpdateCommand::class,
         ProjectsStoreCommand::class,
+        ProjectsTrafficShowCommand::class,
         ProjectsTunnelsAgentSetupCommand::class,
         ProjectsTunnelsDestroyCommand::class,
         ProjectsTunnelsIndexCommand::class,
@@ -573,8 +591,6 @@ final class CommandRegistry
         SupportKbShowCommand::class,
         SupportOverviewCommand::class,
         SupportPlansCommand::class,
-        SupportTicketsAccessDestroyCommand::class,
-        SupportTicketsAccessStoreCommand::class,
         SupportTicketsCreateCommand::class,
         SupportTicketsIndexCommand::class,
         SupportTicketsRepliesDestroyCommand::class,

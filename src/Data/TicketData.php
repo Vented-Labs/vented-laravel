@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Vented\Data;
 
+use Vented\Enums\SupportTicketPriority;
 use Vented\Enums\SupportTicketType;
 
 final readonly class TicketData
@@ -18,6 +19,8 @@ final readonly class TicketData
         public string $description,
         public string $description_html,
         public string $id,
+        public SupportTicketPriority $priority,
+        public ?string $priority_label,
         public ?string $project_id,
         public ?string $project_name,
         public array $replies,
@@ -43,6 +46,8 @@ final readonly class TicketData
             description: (string) $data['description'],
             description_html: (string) $data['description_html'],
             id: (string) $data['id'],
+            priority: SupportTicketPriority::from((string) $data['priority']),
+            priority_label: $data['priority_label'] === null ? null : (string) $data['priority_label'],
             project_id: $data['project_id'] === null ? null : (string) $data['project_id'],
             project_name: $data['project_name'] === null ? null : (string) $data['project_name'],
             replies: array_map(static fn (mixed $value): TicketReplyData => TicketReplyData::fromArray(self::objectValue($value)), self::listValue($data['replies'])),
@@ -69,6 +74,8 @@ final readonly class TicketData
         $data['description'] = $this->description;
         $data['description_html'] = $this->description_html;
         $data['id'] = $this->id;
+        $data['priority'] = $this->priority->value;
+        $data['priority_label'] = $this->priority_label === null ? null : $this->priority_label;
         $data['project_id'] = $this->project_id === null ? null : $this->project_id;
         $data['project_name'] = $this->project_name === null ? null : $this->project_name;
         $data['replies'] = array_map(static fn (TicketReplyData $value) => $value->toArray(), $this->replies);

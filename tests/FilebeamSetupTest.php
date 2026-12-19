@@ -50,6 +50,7 @@ it('preserves nullable generic setup fields when hydrating and serializing', fun
 
 it('hydrates configured credential paths without mistaking null placeholders for secrets', function (): void {
     $meta = AppConfigurationMeta::fromArray([
+        'can_add_worker' => false,
         'form_options' => ['versions' => ['0.3.3'], 'schema' => [], 'version_options' => [
             ['version' => '0.3.3', 'schema' => [], 'minimum_volumes' => 2, 'slots' => [
                 ['slot' => 'data', 'path' => '/data', 'label' => 'Data', 'hint' => '', 'required' => true, 'application' => false, 'data' => null, 'data_label' => null, 'condition' => null, 'suggested_gb' => 10],
@@ -65,6 +66,7 @@ it('hydrates configured credential paths without mistaking null placeholders for
     ]);
 
     expect($meta->configured_secrets)->toBe(['policy.database.password'])
+        ->and($meta->can_add_worker)->toBeFalse()
         ->and($meta->current_configuration)->toBe(['policy' => ['database' => ['password' => null]]])
         ->and($meta->form_options->version_options[0]->version)->toBe('0.3.3')
         ->and($meta->form_options->version_options[0]->minimum_volumes)->toBe(2)

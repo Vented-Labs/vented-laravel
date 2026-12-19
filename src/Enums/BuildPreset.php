@@ -15,6 +15,7 @@ enum BuildPreset: string
     case Phoenix = 'phoenix';
     case Nextjs = 'nextjs';
     case Nuxt = 'nuxt';
+    case TanstackStart = 'tanstack_start';
     case Node = 'node';
     case StaticSite = 'static_site';
 }

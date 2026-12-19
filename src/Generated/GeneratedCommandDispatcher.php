@@ -13,8 +13,10 @@ use Vented\Data\CheckFirewallRulesData;
 use Vented\Data\CommitQuoteData;
 use Vented\Data\CreateQuoteData;
 use Vented\Data\InstallOriginCertificateData;
+use Vented\Data\PublishSiteFilesData;
 use Vented\Data\RequestEnvironmentMoveData;
 use Vented\Data\RestoreServiceData;
+use Vented\Data\StoreActionRunData;
 use Vented\Data\StoreApiTokenData;
 use Vented\Data\StoreAppBindingData;
 use Vented\Data\StoreAppData;
@@ -60,6 +62,7 @@ use Vented\Data\UpdateAppData;
 use Vented\Data\UpdateBindingProxyData;
 use Vented\Data\UpdateBindingPurposeData;
 use Vented\Data\UpdateBindingTlsData;
+use Vented\Data\UpdateBlockStorageData;
 use Vented\Data\UpdateBuildConfigData;
 use Vented\Data\UpdateBuildGroupData;
 use Vented\Data\UpdateBuildTriggerData;
@@ -312,6 +315,37 @@ final class GeneratedCommandDispatcher
                 data: UpdateAccessData::fromArray($data),
                 query: $query,
             ),
+            'projects.activity.index' => $client->activity()->list(
+                project: self::stringPath($path, 'project'),
+                query: $query,
+            ),
+            'projects.apps.action-runs.destroy' => $client->appActionRuns()->delete(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                app: self::stringPath($path, 'app'),
+                run: self::stringPath($path, 'run'),
+                query: $query,
+            ),
+            'projects.apps.action-runs.index' => $client->appActionRuns()->list(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                app: self::stringPath($path, 'app'),
+                query: $query,
+            ),
+            'projects.apps.action-runs.show' => $client->appActionRuns()->find(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                app: self::stringPath($path, 'app'),
+                run: self::stringPath($path, 'run'),
+                query: $query,
+            ),
+            'projects.apps.action-runs.store' => $client->appActionRuns()->create(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                app: self::stringPath($path, 'app'),
+                data: StoreActionRunData::fromArray($data),
+                query: $query,
+            ),
             'projects.apps.bindings' => $client->appBindings()->list(
                 project: self::stringPath($path, 'project'),
                 environment: self::stringPath($path, 'environment'),
@@ -478,6 +512,12 @@ final class GeneratedCommandDispatcher
                 app: self::stringPath($path, 'app'),
                 query: $query,
             ),
+            'projects.apps.traffic' => $client->apps()->traffic(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                app: self::stringPath($path, 'app'),
+                query: $query,
+            ),
             'projects.apps.update' => $client->apps()->update(
                 project: self::stringPath($path, 'project'),
                 environment: self::stringPath($path, 'environment'),
@@ -594,6 +634,13 @@ final class GeneratedCommandDispatcher
                 project: self::stringPath($path, 'project'),
                 environment: self::stringPath($path, 'environment'),
                 data: StoreBlockStorageData::fromArray($data),
+                query: $query,
+            ),
+            'projects.block-storages.update' => $client->blockStorages()->update(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                storage: self::stringPath($path, 'storage'),
+                data: UpdateBlockStorageData::fromArray($data),
                 query: $query,
             ),
             'projects.buckets.access' => $client->bucketAccess()->list(
@@ -1068,6 +1115,10 @@ final class GeneratedCommandDispatcher
                 data: UpdateFirewallData::fromArray($data),
                 query: $query,
             ),
+            'projects.framework-detection.show' => $client->frameworkDetection()->find(
+                project: self::stringPath($path, 'project'),
+                query: $query,
+            ),
             'projects.git-connections.branches' => $client->gitConnectionBranches()->list(
                 project: self::stringPath($path, 'project'),
                 gitConnection: self::stringPath($path, 'gitConnection'),
@@ -1372,6 +1423,13 @@ final class GeneratedCommandDispatcher
                 data: StoreSiteContentGrantData::fromArray($data),
                 query: $query,
             ),
+            'projects.static-sites.content.publishes.store' => $client->staticSiteContentPublishes()->create(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                staticSite: self::stringPath($path, 'staticSite'),
+                data: PublishSiteFilesData::fromArray($data),
+                query: $query,
+            ),
             'projects.static-sites.deployments' => $client->staticSiteDeployments()->list(
                 project: self::stringPath($path, 'project'),
                 environment: self::stringPath($path, 'environment'),
@@ -1535,6 +1593,11 @@ final class GeneratedCommandDispatcher
                 data: StoreProjectData::fromArray($data),
                 query: $query,
             ),
+            'projects.traffic.show' => $client->traffic()->find(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                query: $query,
+            ),
             'projects.tunnels.agent-setup' => $client->tunnels()->agentSetup(
                 project: self::stringPath($path, 'project'),
                 environment: self::stringPath($path, 'environment'),
@@ -1598,14 +1661,6 @@ final class GeneratedCommandDispatcher
                 query: $query,
             ),
             'support.plans' => $client->supportPlans()->list(
-                query: $query,
-            ),
-            'support.tickets.access.destroy' => $client->supportTicketAccess()->delete(
-                ticket: self::stringPath($path, 'ticket'),
-                query: $query,
-            ),
-            'support.tickets.access.store' => $client->supportTicketAccess()->create(
-                ticket: self::stringPath($path, 'ticket'),
                 query: $query,
             ),
             'support.tickets.create' => $client->supportTickets()->formOptions(

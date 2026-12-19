@@ -13,6 +13,7 @@ final readonly class AppsIndexMeta
         public AppsIndexMetaFormOptions $form_options,
         public string $location_id,
         public ?string $location_name,
+        public ?WorkerSourceData $worker_source,
     ) {}
 
     /**
@@ -27,6 +28,7 @@ final readonly class AppsIndexMeta
             form_options: AppsIndexMetaFormOptions::fromArray(self::objectValue($data['form_options'])),
             location_id: (string) $data['location_id'],
             location_name: $data['location_name'] === null ? null : (string) $data['location_name'],
+            worker_source: $data['worker_source'] === null ? null : WorkerSourceData::fromArray(self::objectValue($data['worker_source'])),
         );
     }
 
@@ -42,6 +44,7 @@ final readonly class AppsIndexMeta
         $data['form_options'] = $this->form_options->toArray();
         $data['location_id'] = $this->location_id;
         $data['location_name'] = $this->location_name === null ? null : $this->location_name;
+        $data['worker_source'] = $this->worker_source === null ? null : $this->worker_source->toArray();
 
         return $data;
     }

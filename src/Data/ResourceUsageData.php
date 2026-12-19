@@ -8,6 +8,7 @@ final readonly class ResourceUsageData
 {
     /**
      * @param  list<ServiceMeterUsageData>  $services
+     * @param  list<TransferBreakdownItemData>  $transfer_breakdown
      */
     public function __construct(
         public ResourceUsageMetricData $capacity,
@@ -19,6 +20,8 @@ final readonly class ResourceUsageData
         public array $services,
         public string $source,
         public ResourceUsageMetricData $transfer,
+        public array $transfer_breakdown,
+        public ?int $transfer_bytes,
         public ResourceUsageMetricData $tunnels,
     ) {}
 
@@ -37,6 +40,8 @@ final readonly class ResourceUsageData
             services: array_map(static fn (mixed $value): ServiceMeterUsageData => ServiceMeterUsageData::fromArray(self::objectValue($value)), self::listValue($data['services'])),
             source: (string) $data['source'],
             transfer: ResourceUsageMetricData::fromArray(self::objectValue($data['transfer'])),
+            transfer_breakdown: array_map(static fn (mixed $value): TransferBreakdownItemData => TransferBreakdownItemData::fromArray(self::objectValue($value)), self::listValue($data['transfer_breakdown'])),
+            transfer_bytes: $data['transfer_bytes'] === null ? null : (int) $data['transfer_bytes'],
             tunnels: ResourceUsageMetricData::fromArray(self::objectValue($data['tunnels'])),
         );
     }
@@ -56,6 +61,8 @@ final readonly class ResourceUsageData
         $data['services'] = array_map(static fn (ServiceMeterUsageData $value) => $value->toArray(), $this->services);
         $data['source'] = $this->source;
         $data['transfer'] = $this->transfer->toArray();
+        $data['transfer_breakdown'] = array_map(static fn (TransferBreakdownItemData $value) => $value->toArray(), $this->transfer_breakdown);
+        $data['transfer_bytes'] = $this->transfer_bytes === null ? null : $this->transfer_bytes;
         $data['tunnels'] = $this->tunnels->toArray();
 
         return $data;

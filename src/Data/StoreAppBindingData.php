@@ -11,6 +11,7 @@ use Vented\Enums\TlsMode;
 final readonly class StoreAppBindingData
 {
     public function __construct(
+        public ?bool $add_router,
         public string $bindable_id,
         public BindableType $bindable_type,
         public ?string $certificate_id,
@@ -28,6 +29,7 @@ final readonly class StoreAppBindingData
     public static function fromArray(array $data): self
     {
         return new self(
+            add_router: $data['add_router'] === null ? null : (bool) $data['add_router'],
             bindable_id: (string) $data['bindable_id'],
             bindable_type: BindableType::from((string) $data['bindable_type']),
             certificate_id: $data['certificate_id'] === null ? null : (string) $data['certificate_id'],
@@ -46,6 +48,7 @@ final readonly class StoreAppBindingData
     public function toArray(): array
     {
         $data = [];
+        $data['add_router'] = $this->add_router === null ? null : $this->add_router;
         $data['bindable_id'] = $this->bindable_id;
         $data['bindable_type'] = $this->bindable_type->value;
         $data['certificate_id'] = $this->certificate_id === null ? null : $this->certificate_id;

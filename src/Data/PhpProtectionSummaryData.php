@@ -13,6 +13,9 @@ final readonly class PhpProtectionSummaryData
      */
     public function __construct(
         public array $counts_24h,
+        public FirewallMode $default_mode,
+        public bool $follows_default,
+        public bool $has_other_firewall_overrides,
         public FirewallMode $mode,
         public StatusData $status,
         public bool $supported,
@@ -25,6 +28,9 @@ final readonly class PhpProtectionSummaryData
     {
         return new self(
             counts_24h: array_map(static fn (mixed $value): PhpProtectionCategoryCountData => PhpProtectionCategoryCountData::fromArray(self::objectValue($value)), self::listValue($data['counts_24h'])),
+            default_mode: FirewallMode::from((string) $data['default_mode']),
+            follows_default: (bool) $data['follows_default'],
+            has_other_firewall_overrides: (bool) $data['has_other_firewall_overrides'],
             mode: FirewallMode::from((string) $data['mode']),
             status: StatusData::fromArray(self::objectValue($data['status'])),
             supported: (bool) $data['supported'],
@@ -38,6 +44,9 @@ final readonly class PhpProtectionSummaryData
     {
         $data = [];
         $data['counts_24h'] = array_map(static fn (PhpProtectionCategoryCountData $value) => $value->toArray(), $this->counts_24h);
+        $data['default_mode'] = $this->default_mode->value;
+        $data['follows_default'] = $this->follows_default;
+        $data['has_other_firewall_overrides'] = $this->has_other_firewall_overrides;
         $data['mode'] = $this->mode->value;
         $data['status'] = $this->status->toArray();
         $data['supported'] = $this->supported;

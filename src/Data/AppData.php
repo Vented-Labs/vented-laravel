@@ -22,6 +22,7 @@ final readonly class AppData
         public array $domains,
         public int $generation,
         public string $id,
+        public bool $inhibits_idle_sleep,
         public ?InstallableRef $installable,
         public string $installable_identifier,
         public InstallableType $installable_type,
@@ -47,6 +48,7 @@ final readonly class AppData
             domains: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['domains'])),
             generation: (int) $data['generation'],
             id: (string) $data['id'],
+            inhibits_idle_sleep: (bool) $data['inhibits_idle_sleep'],
             installable: $data['installable'] === null ? null : InstallableRef::fromArray(self::objectValue($data['installable'])),
             installable_identifier: (string) $data['installable_identifier'],
             installable_type: InstallableType::from((string) $data['installable_type']),
@@ -73,6 +75,7 @@ final readonly class AppData
         $data['domains'] = $this->domains;
         $data['generation'] = $this->generation;
         $data['id'] = $this->id;
+        $data['inhibits_idle_sleep'] = $this->inhibits_idle_sleep;
         $data['installable'] = $this->installable === null ? null : $this->installable->toArray();
         $data['installable_identifier'] = $this->installable_identifier;
         $data['installable_type'] = $this->installable_type->value;
