@@ -2,6 +2,10 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.122.0 - 2026-12-19
+
+- `GitFrameworkDetectionData` gains `install_command` and `build_command`: the detected preset's commands for the package manager the repository's lockfile names.
+
 ## 0.121.0 - 2026-12-19
 
 - Traffic per app and per environment. `TrafficResource::find()` and `AppsResource::traffic()` return `EnvironmentTrafficData` and `AppTrafficData` (summary, series, domains and top request paths), and `ResourceUsageData` gains `transfer_bytes` and `transfer_breakdown` (`TransferBreakdownItemData`).

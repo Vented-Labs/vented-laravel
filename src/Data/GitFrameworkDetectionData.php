@@ -12,7 +12,9 @@ final readonly class GitFrameworkDetectionData
      * @param  array<string, mixed>  $suggestions
      */
     public function __construct(
+        public ?string $build_command,
         public string $id,
+        public ?string $install_command,
         public ?BuildPreset $preset,
         public array $suggestions,
     ) {}
@@ -23,7 +25,9 @@ final readonly class GitFrameworkDetectionData
     public static function fromArray(array $data): self
     {
         return new self(
+            build_command: $data['build_command'] === null ? null : (string) $data['build_command'],
             id: (string) $data['id'],
+            install_command: $data['install_command'] === null ? null : (string) $data['install_command'],
             preset: $data['preset'] === null ? null : BuildPreset::from((string) $data['preset']),
             suggestions: self::objectValue($data['suggestions']),
         );
@@ -35,7 +39,9 @@ final readonly class GitFrameworkDetectionData
     public function toArray(): array
     {
         $data = [];
+        $data['build_command'] = $this->build_command === null ? null : $this->build_command;
         $data['id'] = $this->id;
+        $data['install_command'] = $this->install_command === null ? null : $this->install_command;
         $data['preset'] = $this->preset === null ? null : $this->preset->value;
         $data['suggestions'] = $this->suggestions;
 
