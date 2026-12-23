@@ -39,6 +39,8 @@ use Vented\Commands\AccountOrganizationsTransferCancelCommand;
 use Vented\Commands\AccountOrganizationsTransferCommand;
 use Vented\Commands\AccountOrganizationsUpdateCommand;
 use Vented\Commands\AccountOverviewCommand;
+use Vented\Commands\AccountPushDevicesDestroyCommand;
+use Vented\Commands\AccountPushDevicesStoreCommand;
 use Vented\Commands\AccountSettingsShowCommand;
 use Vented\Commands\AccountSettingsUpdateCommand;
 use Vented\Commands\AccountSshKeysDestroyCommand;
@@ -341,6 +343,8 @@ final class CommandRegistry
         AccountOrganizationsTransferCancelCommand::class,
         AccountOrganizationsUpdateCommand::class,
         AccountOverviewCommand::class,
+        AccountPushDevicesDestroyCommand::class,
+        AccountPushDevicesStoreCommand::class,
         AccountSettingsShowCommand::class,
         AccountSettingsUpdateCommand::class,
         AccountSshKeysDestroyCommand::class,

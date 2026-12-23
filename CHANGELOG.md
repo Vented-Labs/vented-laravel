@@ -2,6 +2,10 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.129.0 - 2026-12-23
+
+- New `pushDevices` resource: register a phone for push notifications (`StorePushDeviceData`) and remove it.
+
 ## 0.128.0 - 2026-12-22
 
 - `ZoneProviderMeta` gains `serving_locked_reason`: why you can't change the domain's DNS provider, SSL mode and Authenticated Origin Pulls, or null when you can.

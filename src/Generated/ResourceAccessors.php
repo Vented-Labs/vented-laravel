@@ -106,6 +106,7 @@ use Vented\Resources\PlatformLocationsResource;
 use Vented\Resources\PrivateNetworkResource;
 use Vented\Resources\ProjectPinsResource;
 use Vented\Resources\ProjectsResource;
+use Vented\Resources\PushDevicesResource;
 use Vented\Resources\RealtimeResource;
 use Vented\Resources\SearchResource;
 use Vented\Resources\SecurityResource;
@@ -650,6 +651,11 @@ trait ResourceAccessors
     public function projects(): ProjectsResource
     {
         return new ProjectsResource($this);
+    }
+
+    public function pushDevices(): PushDevicesResource
+    {
+        return new PushDevicesResource($this);
     }
 
     public function realtime(): RealtimeResource

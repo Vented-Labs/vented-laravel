@@ -43,6 +43,7 @@ use Vented\Data\StoreObjectStorageData;
 use Vented\Data\StoreOrganizationData;
 use Vented\Data\StoreOrganizationInviteData;
 use Vented\Data\StoreProjectData;
+use Vented\Data\StorePushDeviceData;
 use Vented\Data\StoreRecordData;
 use Vented\Data\StoreReplyData;
 use Vented\Data\StoreServiceData;
@@ -248,6 +249,14 @@ final class GeneratedCommandDispatcher
                 query: $query,
             ),
             'account.overview' => $client->account()->find(
+                query: $query,
+            ),
+            'account.push-devices.destroy' => $client->pushDevices()->delete(
+                device: self::stringPath($path, 'device'),
+                query: $query,
+            ),
+            'account.push-devices.store' => $client->pushDevices()->create(
+                data: StorePushDeviceData::fromArray($data),
                 query: $query,
             ),
             'account.settings.show' => $client->accountSettings()->get(

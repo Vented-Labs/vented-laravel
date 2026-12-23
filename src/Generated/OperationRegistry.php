@@ -39,6 +39,8 @@ use Vented\Commands\AccountOrganizationsTransferCancelCommand;
 use Vented\Commands\AccountOrganizationsTransferCommand;
 use Vented\Commands\AccountOrganizationsUpdateCommand;
 use Vented\Commands\AccountOverviewCommand;
+use Vented\Commands\AccountPushDevicesDestroyCommand;
+use Vented\Commands\AccountPushDevicesStoreCommand;
 use Vented\Commands\AccountSettingsShowCommand;
 use Vented\Commands\AccountSettingsUpdateCommand;
 use Vented\Commands\AccountSshKeysDestroyCommand;
@@ -678,6 +680,28 @@ final class OperationRegistry
             'commandClass' => AccountOverviewCommand::class,
             'pathParameters' => [],
             'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'account.push-devices.destroy' => [
+            'operationId' => 'account.push-devices.destroy',
+            'resource' => 'pushDevices',
+            'action' => 'delete',
+            'commandName' => 'vented:push-devices:delete',
+            'commandClass' => AccountPushDevicesDestroyCommand::class,
+            'pathParameters' => ['device'],
+            'hasBody' => false,
+            'destructive' => true,
+            'binary' => false,
+        ],
+        'account.push-devices.store' => [
+            'operationId' => 'account.push-devices.store',
+            'resource' => 'pushDevices',
+            'action' => 'create',
+            'commandName' => 'vented:push-devices:create',
+            'commandClass' => AccountPushDevicesStoreCommand::class,
+            'pathParameters' => [],
+            'hasBody' => true,
             'destructive' => false,
             'binary' => false,
         ],
