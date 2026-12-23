@@ -11,6 +11,8 @@ final readonly class AccessDomainsData
      */
     public function __construct(
         public bool $can_update,
+        public bool $edge_routed,
+        public ?string $edge_unavailable_reason,
         public bool $protected,
         public StatusData $status,
         public bool $supported,
@@ -26,6 +28,8 @@ final readonly class AccessDomainsData
     {
         return new self(
             can_update: (bool) $data['can_update'],
+            edge_routed: (bool) $data['edge_routed'],
+            edge_unavailable_reason: $data['edge_unavailable_reason'] === null ? null : (string) $data['edge_unavailable_reason'],
             protected: (bool) $data['protected'],
             status: StatusData::fromArray(self::objectValue($data['status'])),
             supported: (bool) $data['supported'],
@@ -42,6 +46,8 @@ final readonly class AccessDomainsData
     {
         $data = [];
         $data['can_update'] = $this->can_update;
+        $data['edge_routed'] = $this->edge_routed;
+        $data['edge_unavailable_reason'] = $this->edge_unavailable_reason === null ? null : $this->edge_unavailable_reason;
         $data['protected'] = $this->protected;
         $data['status'] = $this->status->toArray();
         $data['supported'] = $this->supported;

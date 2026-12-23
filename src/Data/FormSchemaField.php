@@ -28,6 +28,7 @@ final readonly class FormSchemaField
         public array $hidden_on,
         public array $hidden_options,
         public ?string $hint,
+        public bool $immutable,
         public bool $inline,
         public string $label,
         public ?int $max,
@@ -71,6 +72,7 @@ final readonly class FormSchemaField
             hidden_on: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['hidden_on'])),
             hidden_options: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['hidden_options'])),
             hint: $data['hint'] === null ? null : (string) $data['hint'],
+            immutable: (bool) $data['immutable'],
             inline: (bool) $data['inline'],
             label: (string) $data['label'],
             max: $data['max'] === null ? null : (int) $data['max'],
@@ -115,6 +117,7 @@ final readonly class FormSchemaField
         $data['hidden_on'] = $this->hidden_on;
         $data['hidden_options'] = $this->hidden_options;
         $data['hint'] = $this->hint === null ? null : $this->hint;
+        $data['immutable'] = $this->immutable;
         $data['inline'] = $this->inline;
         $data['label'] = $this->label;
         $data['max'] = $this->max === null ? null : $this->max;

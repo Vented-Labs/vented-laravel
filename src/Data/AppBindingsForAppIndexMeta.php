@@ -7,12 +7,14 @@ namespace Vented\Data;
 final readonly class AppBindingsForAppIndexMeta
 {
     /**
+     * @param  list<PrivateNetworkIngressRouteData>  $private_network_routes
      * @param  list<TelemetryRequestDomain>|null  $requests
      */
     public function __construct(
         public ?AccessDomainsData $access,
         public ?FormOption $current_app,
         public AppBindingsForAppIndexMetaFormOptions $form_options,
+        public array $private_network_routes,
         public ?array $requests,
         public ?AppDomainRoutingMeta $routing,
     ) {}
@@ -26,6 +28,7 @@ final readonly class AppBindingsForAppIndexMeta
             access: $data['access'] === null ? null : AccessDomainsData::fromArray(self::objectValue($data['access'])),
             current_app: $data['current_app'] === null ? null : FormOption::fromArray(self::objectValue($data['current_app'])),
             form_options: AppBindingsForAppIndexMetaFormOptions::fromArray(self::objectValue($data['form_options'])),
+            private_network_routes: array_map(static fn (mixed $value): PrivateNetworkIngressRouteData => PrivateNetworkIngressRouteData::fromArray(self::objectValue($value)), self::listValue($data['private_network_routes'])),
             requests: $data['requests'] === null ? null : array_map(static fn (mixed $value): TelemetryRequestDomain => TelemetryRequestDomain::fromArray(self::objectValue($value)), self::listValue($data['requests'])),
             routing: $data['routing'] === null ? null : AppDomainRoutingMeta::fromArray(self::objectValue($data['routing'])),
         );
@@ -40,6 +43,7 @@ final readonly class AppBindingsForAppIndexMeta
         $data['access'] = $this->access === null ? null : $this->access->toArray();
         $data['current_app'] = $this->current_app === null ? null : $this->current_app->toArray();
         $data['form_options'] = $this->form_options->toArray();
+        $data['private_network_routes'] = array_map(static fn (PrivateNetworkIngressRouteData $value) => $value->toArray(), $this->private_network_routes);
         $data['requests'] = $this->requests === null ? null : array_map(static fn (TelemetryRequestDomain $value) => $value->toArray(), $this->requests);
         $data['routing'] = $this->routing === null ? null : $this->routing->toArray();
 

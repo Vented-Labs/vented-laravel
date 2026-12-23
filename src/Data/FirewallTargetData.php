@@ -10,6 +10,8 @@ final readonly class FirewallTargetData
 {
     public function __construct(
         public ?FirewallCountsData $counts,
+        public bool $edge_routed,
+        public ?string $edge_unavailable_reason,
         public bool $follows_default,
         public string $id,
         public string $name,
@@ -29,6 +31,8 @@ final readonly class FirewallTargetData
     {
         return new self(
             counts: $data['counts'] === null ? null : FirewallCountsData::fromArray(self::objectValue($data['counts'])),
+            edge_routed: (bool) $data['edge_routed'],
+            edge_unavailable_reason: $data['edge_unavailable_reason'] === null ? null : (string) $data['edge_unavailable_reason'],
             follows_default: (bool) $data['follows_default'],
             id: (string) $data['id'],
             name: (string) $data['name'],
@@ -49,6 +53,8 @@ final readonly class FirewallTargetData
     {
         $data = [];
         $data['counts'] = $this->counts === null ? null : $this->counts->toArray();
+        $data['edge_routed'] = $this->edge_routed;
+        $data['edge_unavailable_reason'] = $this->edge_unavailable_reason === null ? null : $this->edge_unavailable_reason;
         $data['follows_default'] = $this->follows_default;
         $data['id'] = $this->id;
         $data['name'] = $this->name;

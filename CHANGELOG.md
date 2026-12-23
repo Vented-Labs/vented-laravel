@@ -2,6 +2,33 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.128.0 - 2026-12-22
+
+- `ZoneProviderMeta` gains `serving_locked_reason`: why you can't change the domain's DNS provider, SSL mode and Authenticated Origin Pulls, or null when you can.
+- Changing a binding's edge proxy answers with `AppBindingProxyMeta`: `warning` says what was left off, such as Authenticated Origin Pulls.
+
+## 0.127.0 - 2026-12-22
+
+- DNS record updates take only the fields to change; `UpdateRecordData` fields are optional.
+- Search hits carry `resource_id`, and service backups meta carries the service `status` and `setting_up`.
+- Granting an SSH key that is already granted answers 200 with the existing grant.
+
+## 0.126.0 - 2026-12-22
+
+- `StaticSitesIndexMeta` gains `hostnames` (`StaticSiteHostnamesData`): the hostnames each listed static site is served on.
+
+## 0.125.0 - 2026-12-22
+
+- `FormSchemaField` gains `immutable`: marks fields that can only be set at creation and stay read-only afterwards.
+
+## 0.124.0 - 2026-12-22
+
+- `UpdateAccountSettingsData` takes `email` and `name` as optional, so an update sends only the fields you set. `StoreBlockStorageData::$storage_class_id` is nullable and Portal picks the default class when it is null.
+
+## 0.123.0 - 2026-12-19
+
+- Private Networks. `PrivateNetworkResource` shows, updates and disconnects an environment's Private Network (`PrivateNetworkConnectionData`, `UpdatePrivateNetworkData`, `PrivateNetworkShowMeta`). `AppData` gains `edge_features` (`AppEdgeFeaturesData`), `FirewallTargetData`, `AccessTargetData` and `AccessDomainsData` gain `edge_routed` and `edge_unavailable_reason`, and `AppBindingsForAppIndexMeta` gains `private_network_routes`.
+
 ## 0.122.0 - 2026-12-19
 
 - `GitFrameworkDetectionData` gains `install_command` and `build_command`: the detected preset's commands for the package manager the repository's lockfile names.

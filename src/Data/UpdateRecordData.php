@@ -5,16 +5,17 @@ declare(strict_types=1);
 namespace Vented\Data;
 
 use Vented\Enums\DnsRecordType;
+use Vented\OptionalValue;
 
 final readonly class UpdateRecordData
 {
     public function __construct(
-        public string $name,
-        public ?int $priority,
-        public ?string $status,
-        public ?int $ttl,
-        public DnsRecordType $type,
-        public string $value,
+        public string|OptionalValue $name = OptionalValue::Missing,
+        public int|null|OptionalValue $priority = OptionalValue::Missing,
+        public string|null|OptionalValue $status = OptionalValue::Missing,
+        public int|null|OptionalValue $ttl = OptionalValue::Missing,
+        public DnsRecordType|OptionalValue $type = OptionalValue::Missing,
+        public string|OptionalValue $value = OptionalValue::Missing,
     ) {}
 
     /**
@@ -23,12 +24,12 @@ final readonly class UpdateRecordData
     public static function fromArray(array $data): self
     {
         return new self(
-            name: (string) $data['name'],
-            priority: $data['priority'] === null ? null : (int) $data['priority'],
-            status: $data['status'] === null ? null : (string) $data['status'],
-            ttl: $data['ttl'] === null ? null : (int) $data['ttl'],
-            type: DnsRecordType::from((string) $data['type']),
-            value: (string) $data['value'],
+            name: array_key_exists('name', $data) ? (string) $data['name'] : OptionalValue::Missing,
+            priority: array_key_exists('priority', $data) ? $data['priority'] === null ? null : (int) $data['priority'] : OptionalValue::Missing,
+            status: array_key_exists('status', $data) ? $data['status'] === null ? null : (string) $data['status'] : OptionalValue::Missing,
+            ttl: array_key_exists('ttl', $data) ? $data['ttl'] === null ? null : (int) $data['ttl'] : OptionalValue::Missing,
+            type: array_key_exists('type', $data) ? DnsRecordType::from((string) $data['type']) : OptionalValue::Missing,
+            value: array_key_exists('value', $data) ? (string) $data['value'] : OptionalValue::Missing,
         );
     }
 
@@ -38,12 +39,24 @@ final readonly class UpdateRecordData
     public function toArray(): array
     {
         $data = [];
-        $data['name'] = $this->name;
-        $data['priority'] = $this->priority === null ? null : $this->priority;
-        $data['status'] = $this->status === null ? null : $this->status;
-        $data['ttl'] = $this->ttl === null ? null : $this->ttl;
-        $data['type'] = $this->type->value;
-        $data['value'] = $this->value;
+        if ($this->name !== OptionalValue::Missing) {
+            $data['name'] = $this->name;
+        }
+        if ($this->priority !== OptionalValue::Missing) {
+            $data['priority'] = $this->priority === null ? null : $this->priority;
+        }
+        if ($this->status !== OptionalValue::Missing) {
+            $data['status'] = $this->status === null ? null : $this->status;
+        }
+        if ($this->ttl !== OptionalValue::Missing) {
+            $data['ttl'] = $this->ttl === null ? null : $this->ttl;
+        }
+        if ($this->type !== OptionalValue::Missing) {
+            $data['type'] = $this->type->value;
+        }
+        if ($this->value !== OptionalValue::Missing) {
+            $data['value'] = $this->value;
+        }
 
         return $data;
     }

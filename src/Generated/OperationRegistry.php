@@ -219,6 +219,9 @@ use Vented\Commands\ProjectsObjectStoragesStoreCommand;
 use Vented\Commands\ProjectsOverviewCommand;
 use Vented\Commands\ProjectsPinDestroyCommand;
 use Vented\Commands\ProjectsPinStoreCommand;
+use Vented\Commands\ProjectsPrivateNetworkDestroyCommand;
+use Vented\Commands\ProjectsPrivateNetworkShowCommand;
+use Vented\Commands\ProjectsPrivateNetworkUpdateCommand;
 use Vented\Commands\ProjectsSecurityRefreshCommand;
 use Vented\Commands\ProjectsSecurityShowCommand;
 use Vented\Commands\ProjectsServicesBackupsCommand;
@@ -2655,6 +2658,39 @@ final class OperationRegistry
             'commandClass' => ProjectsPinStoreCommand::class,
             'pathParameters' => ['project'],
             'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.private-network.destroy' => [
+            'operationId' => 'projects.private-network.destroy',
+            'resource' => 'privateNetwork',
+            'action' => 'delete',
+            'commandName' => 'vented:private-network:delete',
+            'commandClass' => ProjectsPrivateNetworkDestroyCommand::class,
+            'pathParameters' => ['project', 'environment'],
+            'hasBody' => false,
+            'destructive' => true,
+            'binary' => false,
+        ],
+        'projects.private-network.show' => [
+            'operationId' => 'projects.private-network.show',
+            'resource' => 'privateNetwork',
+            'action' => 'find',
+            'commandName' => 'vented:private-network:show',
+            'commandClass' => ProjectsPrivateNetworkShowCommand::class,
+            'pathParameters' => ['project', 'environment'],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'projects.private-network.update' => [
+            'operationId' => 'projects.private-network.update',
+            'resource' => 'privateNetwork',
+            'action' => 'update',
+            'commandName' => 'vented:private-network:update',
+            'commandClass' => ProjectsPrivateNetworkUpdateCommand::class,
+            'pathParameters' => ['project', 'environment'],
+            'hasBody' => true,
             'destructive' => false,
             'binary' => false,
         ],

@@ -219,6 +219,9 @@ use Vented\Commands\ProjectsObjectStoragesStoreCommand;
 use Vented\Commands\ProjectsOverviewCommand;
 use Vented\Commands\ProjectsPinDestroyCommand;
 use Vented\Commands\ProjectsPinStoreCommand;
+use Vented\Commands\ProjectsPrivateNetworkDestroyCommand;
+use Vented\Commands\ProjectsPrivateNetworkShowCommand;
+use Vented\Commands\ProjectsPrivateNetworkUpdateCommand;
 use Vented\Commands\ProjectsSecurityRefreshCommand;
 use Vented\Commands\ProjectsSecurityShowCommand;
 use Vented\Commands\ProjectsServicesBackupsCommand;
@@ -518,6 +521,9 @@ final class CommandRegistry
         ProjectsOverviewCommand::class,
         ProjectsPinDestroyCommand::class,
         ProjectsPinStoreCommand::class,
+        ProjectsPrivateNetworkDestroyCommand::class,
+        ProjectsPrivateNetworkShowCommand::class,
+        ProjectsPrivateNetworkUpdateCommand::class,
         ProjectsSecurityRefreshCommand::class,
         ProjectsSecurityShowCommand::class,
         ProjectsServicesBackupsCommand::class,

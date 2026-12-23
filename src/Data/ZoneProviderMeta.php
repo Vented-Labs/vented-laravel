@@ -28,6 +28,7 @@ final readonly class ZoneProviderMeta
         public ?string $org_providers_url,
         public ?OriginCertificateSummaryData $origin_certificate,
         public bool $purge_cache_on_deploy,
+        public ?string $serving_locked_reason,
         public ?string $ssl_mode,
         public ?string $ssl_mode_warning,
     ) {}
@@ -56,6 +57,7 @@ final readonly class ZoneProviderMeta
             org_providers_url: $data['org_providers_url'] === null ? null : (string) $data['org_providers_url'],
             origin_certificate: $data['origin_certificate'] === null ? null : OriginCertificateSummaryData::fromArray(self::objectValue($data['origin_certificate'])),
             purge_cache_on_deploy: (bool) $data['purge_cache_on_deploy'],
+            serving_locked_reason: $data['serving_locked_reason'] === null ? null : (string) $data['serving_locked_reason'],
             ssl_mode: $data['ssl_mode'] === null ? null : (string) $data['ssl_mode'],
             ssl_mode_warning: $data['ssl_mode_warning'] === null ? null : (string) $data['ssl_mode_warning'],
         );
@@ -85,6 +87,7 @@ final readonly class ZoneProviderMeta
         $data['org_providers_url'] = $this->org_providers_url === null ? null : $this->org_providers_url;
         $data['origin_certificate'] = $this->origin_certificate === null ? null : $this->origin_certificate->toArray();
         $data['purge_cache_on_deploy'] = $this->purge_cache_on_deploy;
+        $data['serving_locked_reason'] = $this->serving_locked_reason === null ? null : $this->serving_locked_reason;
         $data['ssl_mode'] = $this->ssl_mode === null ? null : $this->ssl_mode;
         $data['ssl_mode_warning'] = $this->ssl_mode_warning === null ? null : $this->ssl_mode_warning;
 

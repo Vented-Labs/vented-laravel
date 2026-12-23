@@ -103,6 +103,7 @@ use Vented\Resources\OrganizationSettingsResource;
 use Vented\Resources\OrganizationsResource;
 use Vented\Resources\OrganizationTransferResource;
 use Vented\Resources\PlatformLocationsResource;
+use Vented\Resources\PrivateNetworkResource;
 use Vented\Resources\ProjectPinsResource;
 use Vented\Resources\ProjectsResource;
 use Vented\Resources\RealtimeResource;
@@ -634,6 +635,11 @@ trait ResourceAccessors
     public function platformLocations(): PlatformLocationsResource
     {
         return new PlatformLocationsResource($this);
+    }
+
+    public function privateNetwork(): PrivateNetworkResource
+    {
+        return new PrivateNetworkResource($this);
     }
 
     public function projectPins(): ProjectPinsResource

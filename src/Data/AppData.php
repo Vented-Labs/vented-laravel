@@ -20,6 +20,7 @@ final readonly class AppData
         public string $created_at,
         public ?AppDesiredStatus $desired_status,
         public array $domains,
+        public ?AppEdgeFeaturesData $edge_features,
         public int $generation,
         public string $id,
         public bool $inhibits_idle_sleep,
@@ -46,6 +47,7 @@ final readonly class AppData
             created_at: (string) $data['created_at'],
             desired_status: $data['desired_status'] === null ? null : AppDesiredStatus::from((string) $data['desired_status']),
             domains: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['domains'])),
+            edge_features: $data['edge_features'] === null ? null : AppEdgeFeaturesData::fromArray(self::objectValue($data['edge_features'])),
             generation: (int) $data['generation'],
             id: (string) $data['id'],
             inhibits_idle_sleep: (bool) $data['inhibits_idle_sleep'],
@@ -73,6 +75,7 @@ final readonly class AppData
         $data['created_at'] = $this->created_at;
         $data['desired_status'] = $this->desired_status === null ? null : $this->desired_status->value;
         $data['domains'] = $this->domains;
+        $data['edge_features'] = $this->edge_features === null ? null : $this->edge_features->toArray();
         $data['generation'] = $this->generation;
         $data['id'] = $this->id;
         $data['inhibits_idle_sleep'] = $this->inhibits_idle_sleep;

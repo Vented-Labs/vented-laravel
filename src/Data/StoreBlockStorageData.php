@@ -9,7 +9,7 @@ final readonly class StoreBlockStorageData
     public function __construct(
         public string $name,
         public int $size_gb,
-        public string $storage_class_id,
+        public ?string $storage_class_id,
     ) {}
 
     /**
@@ -20,7 +20,7 @@ final readonly class StoreBlockStorageData
         return new self(
             name: (string) $data['name'],
             size_gb: (int) $data['size_gb'],
-            storage_class_id: (string) $data['storage_class_id'],
+            storage_class_id: $data['storage_class_id'] === null ? null : (string) $data['storage_class_id'],
         );
     }
 
@@ -32,7 +32,7 @@ final readonly class StoreBlockStorageData
         $data = [];
         $data['name'] = $this->name;
         $data['size_gb'] = $this->size_gb;
-        $data['storage_class_id'] = $this->storage_class_id;
+        $data['storage_class_id'] = $this->storage_class_id === null ? null : $this->storage_class_id;
 
         return $data;
     }

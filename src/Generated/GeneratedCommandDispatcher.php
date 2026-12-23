@@ -81,6 +81,7 @@ use Vented\Data\UpdateManagedStackOperationData;
 use Vented\Data\UpdateOnboardingData;
 use Vented\Data\UpdateOrganizationData;
 use Vented\Data\UpdateOrganizationMemberData;
+use Vented\Data\UpdatePrivateNetworkData;
 use Vented\Data\UpdateProjectMemberData;
 use Vented\Data\UpdateProjectSettingsData;
 use Vented\Data\UpdateRecordData;
@@ -1227,6 +1228,22 @@ final class GeneratedCommandDispatcher
             ),
             'projects.pin.store' => $client->projectPins()->create(
                 project: self::stringPath($path, 'project'),
+                query: $query,
+            ),
+            'projects.private-network.destroy' => $client->privateNetwork()->delete(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                query: $query,
+            ),
+            'projects.private-network.show' => $client->privateNetwork()->find(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                query: $query,
+            ),
+            'projects.private-network.update' => $client->privateNetwork()->update(
+                project: self::stringPath($path, 'project'),
+                environment: self::stringPath($path, 'environment'),
+                data: UpdatePrivateNetworkData::fromArray($data),
                 query: $query,
             ),
             'projects.security.refresh' => $client->security()->refresh(
