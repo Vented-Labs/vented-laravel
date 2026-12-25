@@ -12,6 +12,7 @@ final readonly class AppDomainData
      * @param  list<AppDomainRecordData>  $dns_records
      */
     public function __construct(
+        public ?string $alias_of,
         public bool $dns_managed,
         public array $dns_records,
         public ?string $dns_target,
@@ -30,6 +31,7 @@ final readonly class AppDomainData
     public static function fromArray(array $data): self
     {
         return new self(
+            alias_of: $data['alias_of'] === null ? null : (string) $data['alias_of'],
             dns_managed: (bool) $data['dns_managed'],
             dns_records: array_map(static fn (mixed $value): AppDomainRecordData => AppDomainRecordData::fromArray(self::objectValue($value)), self::listValue($data['dns_records'])),
             dns_target: $data['dns_target'] === null ? null : (string) $data['dns_target'],
@@ -49,6 +51,7 @@ final readonly class AppDomainData
     public function toArray(): array
     {
         $data = [];
+        $data['alias_of'] = $this->alias_of === null ? null : $this->alias_of;
         $data['dns_managed'] = $this->dns_managed;
         $data['dns_records'] = array_map(static fn (AppDomainRecordData $value) => $value->toArray(), $this->dns_records);
         $data['dns_target'] = $this->dns_target === null ? null : $this->dns_target;

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Vented\Resources;
 
 use Vented\Data\AppBindingData;
+use Vented\Data\BindingConflictsData;
 use Vented\Data\DnsZoneData;
 use Vented\Data\StoreAppBindingData;
 use Vented\Data\UpdateAppBindingData;
@@ -15,6 +16,23 @@ use Vented\Vented;
 final readonly class DnsZoneBindingsResource
 {
     public function __construct(private Vented $client) {}
+
+    /**
+     * Check existing DNS records for a binding hostname
+     *
+     * Operation: projects.dns.zones.bindings.conflicts
+     *
+     * @param  array<string, mixed>  $query
+     * @return ResourceResult<BindingConflictsData>
+     */
+    public function conflicts(string $project, string $zone, array $query = []): ResourceResult
+    {
+        $operation = $this->client->operation('GET', '/projects/{project}/dns/zones/{zone}/bindings/conflicts')
+            ->withPathParameters(['project' => $project, 'zone' => $zone])
+            ->withQuery($query);
+
+        return $operation->resource(static fn (array $resource): BindingConflictsData => BindingConflictsData::fromArray(self::attributes($resource, false)));
+    }
 
     /**
      * Create an app binding

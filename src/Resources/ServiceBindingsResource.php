@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Vented\Resources;
 
 use Vented\Data\BindingData;
+use Vented\Data\ServiceOutputsData;
 use Vented\Data\StoreBindingData;
 use Vented\Data\UpdateBindingPurposeData;
 use Vented\Results\CollectionResult;
@@ -70,6 +71,23 @@ final readonly class ServiceBindingsResource
             ->withQuery($query);
 
         return $operation->collection(static fn (array $resource): BindingData => BindingData::fromArray(self::attributes($resource, true)));
+    }
+
+    /**
+     * Show a binding's connection details
+     *
+     * Operation: projects.services.bindings.outputs
+     *
+     * @param  array<string, mixed>  $query
+     * @return ResourceResult<ServiceOutputsData>
+     */
+    public function outputs(string $project, string $environment, string $service, string $binding, array $query = []): ResourceResult
+    {
+        $operation = $this->client->operation('GET', '/projects/{project}/{environment}/services/{service}/bindings/{binding}/outputs')
+            ->withPathParameters(['project' => $project, 'environment' => $environment, 'service' => $service, 'binding' => $binding])
+            ->withQuery($query);
+
+        return $operation->resource(static fn (array $resource): ServiceOutputsData => ServiceOutputsData::fromArray(self::attributes($resource, true)));
     }
 
     /**

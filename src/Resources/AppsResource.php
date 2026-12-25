@@ -8,6 +8,8 @@ use Vented\Data\AppData;
 use Vented\Data\AppLifecycleData;
 use Vented\Data\AppSecurityData;
 use Vented\Data\AppSetupData;
+use Vented\Data\AppStorageSlotsData;
+use Vented\Data\AppStorageSlotsQueryData;
 use Vented\Data\AppTrafficData;
 use Vented\Data\StoreAppData;
 use Vented\Data\UpdateAppData;
@@ -245,6 +247,29 @@ final readonly class AppsResource
             ->withQuery($query);
 
         return $operation->resource(static fn (array $resource): AppData => AppData::fromArray(self::attributes($resource, true)));
+    }
+
+    /**
+     * Evaluate storage slots for a draft configuration
+     *
+     * Operation: projects.apps.storage-slots
+     *
+     * @param  array<string, mixed>  $query
+     * @return ResourceResult<AppStorageSlotsData>
+     */
+    public function storageSlots(string $project, string $environment, AppStorageSlotsQueryData $data, array $query = []): ResourceResult
+    {
+        $operation = $this->client->operation('GET', '/projects/{project}/{environment}/apps/storage-slots')
+            ->withPathParameters(['project' => $project, 'environment' => $environment])
+            ->withBody([
+                'data' => [
+                    'type' => 'app_storage_slots',
+                    'attributes' => $data->toArray(),
+                ],
+            ])
+            ->withQuery($query);
+
+        return $operation->resource(static fn (array $resource): AppStorageSlotsData => AppStorageSlotsData::fromArray(self::attributes($resource, true)));
     }
 
     /**

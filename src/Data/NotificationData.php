@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Vented\Data;
 
+use Vented\Enums\NotificationTopic;
+
 final readonly class NotificationData
 {
     public function __construct(
@@ -16,6 +18,7 @@ final readonly class NotificationData
         public bool $read,
         public string $title,
         public string $tone,
+        public NotificationTopic $topic,
         public ?string $url,
     ) {}
 
@@ -34,6 +37,7 @@ final readonly class NotificationData
             read: (bool) $data['read'],
             title: (string) $data['title'],
             tone: (string) $data['tone'],
+            topic: NotificationTopic::from((string) $data['topic']),
             url: $data['url'] === null ? null : (string) $data['url'],
         );
     }
@@ -53,6 +57,7 @@ final readonly class NotificationData
         $data['read'] = $this->read;
         $data['title'] = $this->title;
         $data['tone'] = $this->tone;
+        $data['topic'] = $this->topic->value;
         $data['url'] = $this->url === null ? null : $this->url;
 
         return $data;

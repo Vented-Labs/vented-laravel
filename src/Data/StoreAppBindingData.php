@@ -7,6 +7,7 @@ namespace Vented\Data;
 use Vented\Enums\BindableType;
 use Vented\Enums\PortType;
 use Vented\Enums\TlsMode;
+use Vented\OptionalValue;
 
 final readonly class StoreAppBindingData
 {
@@ -21,6 +22,7 @@ final readonly class StoreAppBindingData
         public ?int $port,
         public PortType $port_type,
         public TlsMode $tls_mode,
+        public string|null|OptionalValue $confirmed_records = OptionalValue::Missing,
     ) {}
 
     /**
@@ -39,6 +41,7 @@ final readonly class StoreAppBindingData
             port: $data['port'] === null ? null : (int) $data['port'],
             port_type: PortType::from((string) $data['port_type']),
             tls_mode: TlsMode::from((string) $data['tls_mode']),
+            confirmed_records: array_key_exists('confirmed_records', $data) ? $data['confirmed_records'] === null ? null : (string) $data['confirmed_records'] : OptionalValue::Missing,
         );
     }
 
@@ -58,6 +61,9 @@ final readonly class StoreAppBindingData
         $data['port'] = $this->port === null ? null : $this->port;
         $data['port_type'] = $this->port_type->value;
         $data['tls_mode'] = $this->tls_mode->value;
+        if ($this->confirmed_records !== OptionalValue::Missing) {
+            $data['confirmed_records'] = $this->confirmed_records === null ? null : $this->confirmed_records;
+        }
 
         return $data;
     }

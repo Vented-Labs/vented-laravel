@@ -89,6 +89,23 @@ final readonly class OrganizationsResource
     }
 
     /**
+     * Show organization settings
+     *
+     * Operation: account.organizations.settings
+     *
+     * @param  array<string, mixed>  $query
+     * @return ResourceResult<OrganizationData>
+     */
+    public function settings(string $organization, array $query = []): ResourceResult
+    {
+        $operation = $this->client->operation('GET', '/organizations/{organization}/settings')
+            ->withPathParameters(['organization' => $organization])
+            ->withQuery($query);
+
+        return $operation->resource(static fn (array $resource): OrganizationData => OrganizationData::fromArray(self::attributes($resource, true)));
+    }
+
+    /**
      * Offer an organization to another member
      *
      * Operation: account.organizations.transfer

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Vented\Resources;
 
 use Vented\Data\EnvironmentMoveData;
+use Vented\Data\EnvironmentMovePreflightData;
 use Vented\Data\RequestEnvironmentMoveData;
 use Vented\Results\ResourceResult;
 use Vented\Vented;
@@ -51,6 +52,23 @@ final readonly class LocationMovesResource
             ->withQuery($query);
 
         return $operation->resource(static fn (array $resource): EnvironmentMoveData => EnvironmentMoveData::fromArray(self::attributes($resource, true)));
+    }
+
+    /**
+     * Preflight an environment region move
+     *
+     * Operation: projects.location-moves.preflight
+     *
+     * @param  array<string, mixed>  $query
+     * @return ResourceResult<EnvironmentMovePreflightData>
+     */
+    public function preflight(string $project, string $environment, array $query = []): ResourceResult
+    {
+        $operation = $this->client->operation('GET', '/projects/{project}/{environment}/location-moves/preflight')
+            ->withPathParameters(['project' => $project, 'environment' => $environment])
+            ->withQuery($query);
+
+        return $operation->resource(static fn (array $resource): EnvironmentMovePreflightData => EnvironmentMovePreflightData::fromArray(self::attributes($resource, true)));
     }
 
     /**

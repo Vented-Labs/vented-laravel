@@ -218,7 +218,7 @@ final class GeneratedCommandDispatcher
                 data: UpdateOrganizationMemberData::fromArray($data),
                 query: $query,
             ),
-            'account.organizations.settings' => $client->organizationSettings()->list(
+            'account.organizations.settings' => $client->organizations()->settings(
                 organization: self::stringPath($path, 'organization'),
                 query: $query,
             ),
@@ -504,7 +504,7 @@ final class GeneratedCommandDispatcher
                 app: self::stringPath($path, 'app'),
                 query: $query,
             ),
-            'projects.apps.storage-slots' => $client->appStorageSlots()->list(
+            'projects.apps.storage-slots' => $client->apps()->storageSlots(
                 project: self::stringPath($path, 'project'),
                 environment: self::stringPath($path, 'environment'),
                 data: AppStorageSlotsQueryData::fromArray($data),
@@ -897,7 +897,7 @@ final class GeneratedCommandDispatcher
                 data: UpdateZoneAopData::fromArray($data),
                 query: $query,
             ),
-            'projects.dns.zones.bindings.conflicts' => $client->dnsZoneBindingConflicts()->list(
+            'projects.dns.zones.bindings.conflicts' => $client->dnsZoneBindings()->conflicts(
                 project: self::stringPath($path, 'project'),
                 zone: self::stringPath($path, 'zone'),
                 query: $query,
@@ -1158,7 +1158,7 @@ final class GeneratedCommandDispatcher
                 move: self::stringPath($path, 'move'),
                 query: $query,
             ),
-            'projects.location-moves.preflight' => $client->locationMovePreflight()->list(
+            'projects.location-moves.preflight' => $client->locationMoves()->preflight(
                 project: self::stringPath($path, 'project'),
                 environment: self::stringPath($path, 'environment'),
                 query: $query,
@@ -1282,7 +1282,7 @@ final class GeneratedCommandDispatcher
                 binding: self::stringPath($path, 'binding'),
                 query: $query,
             ),
-            'projects.services.bindings.outputs' => $client->serviceBindingOutputs()->list(
+            'projects.services.bindings.outputs' => $client->serviceBindings()->outputs(
                 project: self::stringPath($path, 'project'),
                 environment: self::stringPath($path, 'environment'),
                 service: self::stringPath($path, 'service'),
@@ -1479,7 +1479,7 @@ final class GeneratedCommandDispatcher
                 environment: self::stringPath($path, 'environment'),
                 query: $query,
             ),
-            'projects.static-sites.settings' => $client->staticSiteSettings()->list(
+            'projects.static-sites.settings' => $client->staticSites()->settings(
                 project: self::stringPath($path, 'project'),
                 environment: self::stringPath($path, 'environment'),
                 staticSite: self::stringPath($path, 'staticSite'),

@@ -11,6 +11,7 @@ use Vented\Enums\TlsMode;
 final readonly class AppBindingMeta
 {
     public function __construct(
+        public ?string $alias_of,
         public bool $aop_protected,
         public string $bindable_id,
         public string $bindable_name,
@@ -33,6 +34,7 @@ final readonly class AppBindingMeta
     public static function fromArray(array $data): self
     {
         return new self(
+            alias_of: $data['alias_of'] === null ? null : (string) $data['alias_of'],
             aop_protected: (bool) $data['aop_protected'],
             bindable_id: (string) $data['bindable_id'],
             bindable_name: (string) $data['bindable_name'],
@@ -56,6 +58,7 @@ final readonly class AppBindingMeta
     public function toArray(): array
     {
         $data = [];
+        $data['alias_of'] = $this->alias_of === null ? null : $this->alias_of;
         $data['aop_protected'] = $this->aop_protected;
         $data['bindable_id'] = $this->bindable_id;
         $data['bindable_name'] = $this->bindable_name;

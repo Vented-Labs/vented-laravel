@@ -7,10 +7,11 @@ namespace Vented\Data;
 final readonly class DnsRecordSchemaField
 {
     /**
+     * @param  mixed  $default  unsupported multi-type OpenAPI schema
      * @param  list<DnsRecordSchemaFieldOption>  $options
      */
     public function __construct(
-        public ?string $default,
+        public mixed $default,
         public ?string $help,
         public bool $hostname,
         public string $label,
@@ -31,7 +32,7 @@ final readonly class DnsRecordSchemaField
     public static function fromArray(array $data): self
     {
         return new self(
-            default: $data['default'] === null ? null : (string) $data['default'],
+            default: $data['default'] === null ? null : $data['default'],
             help: $data['help'] === null ? null : (string) $data['help'],
             hostname: (bool) $data['hostname'],
             label: (string) $data['label'],

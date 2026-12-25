@@ -90,6 +90,23 @@ final readonly class StaticSitesResource
     }
 
     /**
+     * Show static site settings
+     *
+     * Operation: projects.static-sites.settings
+     *
+     * @param  array<string, mixed>  $query
+     * @return ResourceResult<ServiceData>
+     */
+    public function settings(string $project, string $environment, string $staticSite, array $query = []): ResourceResult
+    {
+        $operation = $this->client->operation('GET', '/projects/{project}/{environment}/static-sites/{staticSite}/settings')
+            ->withPathParameters(['project' => $project, 'environment' => $environment, 'staticSite' => $staticSite])
+            ->withQuery($query);
+
+        return $operation->resource(static fn (array $resource): ServiceData => ServiceData::fromArray(self::attributes($resource, true)));
+    }
+
+    /**
      * Update a static site
      *
      * Operation: projects.static-sites.update

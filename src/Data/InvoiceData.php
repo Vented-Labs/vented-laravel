@@ -13,6 +13,7 @@ final readonly class InvoiceData
         public string $download_url,
         public string $id,
         public ?string $number,
+        public ?string $project_name,
         public string $status,
         public int $total,
     ) {}
@@ -29,6 +30,7 @@ final readonly class InvoiceData
             download_url: (string) $data['download_url'],
             id: (string) $data['id'],
             number: $data['number'] === null ? null : (string) $data['number'],
+            project_name: $data['project_name'] === null ? null : (string) $data['project_name'],
             status: (string) $data['status'],
             total: (int) $data['total'],
         );
@@ -46,6 +48,7 @@ final readonly class InvoiceData
         $data['download_url'] = $this->download_url;
         $data['id'] = $this->id;
         $data['number'] = $this->number === null ? null : $this->number;
+        $data['project_name'] = $this->project_name === null ? null : $this->project_name;
         $data['status'] = $this->status;
         $data['total'] = $this->total;
 

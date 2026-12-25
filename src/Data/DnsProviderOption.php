@@ -11,7 +11,7 @@ final readonly class DnsProviderOption
 {
     /**
      * @param  list<string>  $capabilities
-     * @param  list<string>  $permissions
+     * @param  list<array<string, mixed>>  $permissions
      */
     public function __construct(
         public array $capabilities,
@@ -43,7 +43,7 @@ final readonly class DnsProviderOption
             link_action_label: (string) $data['link_action_label'],
             link_instructions: (string) $data['link_instructions'],
             oauth_connect_url: $data['oauth_connect_url'] === null ? null : (string) $data['oauth_connect_url'],
-            permissions: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['permissions'])),
+            permissions: array_map(static fn (mixed $value): array => self::objectValue($value), self::listValue($data['permissions'])),
             token_guide_url: (string) $data['token_guide_url'],
             token_label: (string) $data['token_label'],
             token_prefilled: (bool) $data['token_prefilled'],
@@ -72,6 +72,19 @@ final readonly class DnsProviderOption
         $data['value'] = $this->value->value;
 
         return $data;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private static function objectValue(mixed $value): array
+    {
+        if (! is_array($value)) {
+            throw new \InvalidArgumentException('Expected an object value.');
+        }
+
+        /** @var array<string, mixed> $value */
+        return $value;
     }
 
     /**

@@ -10,6 +10,7 @@ final readonly class ProjectHitData
 {
     public function __construct(
         public ?string $environment_id,
+        public ?string $environment_name,
         public string $icon,
         public SearchableType $kind,
         public string $project_name,
@@ -26,6 +27,7 @@ final readonly class ProjectHitData
     {
         return new self(
             environment_id: $data['environment_id'] === null ? null : (string) $data['environment_id'],
+            environment_name: $data['environment_name'] === null ? null : (string) $data['environment_name'],
             icon: (string) $data['icon'],
             kind: SearchableType::from((string) $data['kind']),
             project_name: (string) $data['project_name'],
@@ -43,6 +45,7 @@ final readonly class ProjectHitData
     {
         $data = [];
         $data['environment_id'] = $this->environment_id === null ? null : $this->environment_id;
+        $data['environment_name'] = $this->environment_name === null ? null : $this->environment_name;
         $data['icon'] = $this->icon;
         $data['kind'] = $this->kind->value;
         $data['project_name'] = $this->project_name;

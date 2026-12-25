@@ -8,11 +8,13 @@ final readonly class OverviewShowMeta
 {
     /**
      * @param  list<AppData>  $apps
+     * @param  list<PortfolioEnvironmentRef>|null  $environments
      * @param  list<DeployData>  $recent_deploys
      * @param  list<ServiceData>  $static_sites
      */
     public function __construct(
         public array $apps,
+        public ?array $environments,
         public array $recent_deploys,
         public array $static_sites,
         public OverviewShowMetaStats $stats,
@@ -26,6 +28,7 @@ final readonly class OverviewShowMeta
     {
         return new self(
             apps: array_map(static fn (mixed $value): AppData => AppData::fromArray(self::objectValue($value)), self::listValue($data['apps'])),
+            environments: $data['environments'] === null ? null : array_map(static fn (mixed $value): PortfolioEnvironmentRef => PortfolioEnvironmentRef::fromArray(self::objectValue($value)), self::listValue($data['environments'])),
             recent_deploys: array_map(static fn (mixed $value): DeployData => DeployData::fromArray(self::objectValue($value)), self::listValue($data['recent_deploys'])),
             static_sites: array_map(static fn (mixed $value): ServiceData => ServiceData::fromArray(self::objectValue($value)), self::listValue($data['static_sites'])),
             stats: OverviewShowMetaStats::fromArray(self::objectValue($data['stats'])),
@@ -40,6 +43,7 @@ final readonly class OverviewShowMeta
     {
         $data = [];
         $data['apps'] = array_map(static fn (AppData $value) => $value->toArray(), $this->apps);
+        $data['environments'] = $this->environments === null ? null : array_map(static fn (PortfolioEnvironmentRef $value) => $value->toArray(), $this->environments);
         $data['recent_deploys'] = array_map(static fn (DeployData $value) => $value->toArray(), $this->recent_deploys);
         $data['static_sites'] = array_map(static fn (ServiceData $value) => $value->toArray(), $this->static_sites);
         $data['stats'] = $this->stats->toArray();

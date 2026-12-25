@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Vented\Resources;
 
 use Vented\Data\DetectedDnsProviderData;
-use Vented\Results\CollectionResult;
+use Vented\Results\ResourceResult;
 use Vented\Vented;
 
 final readonly class DnsProviderDetectResource
@@ -18,15 +18,15 @@ final readonly class DnsProviderDetectResource
      * Operation: projects.dns.provider-detect.index
      *
      * @param  array<string, mixed>  $query
-     * @return CollectionResult<DetectedDnsProviderData>
+     * @return ResourceResult<DetectedDnsProviderData>
      */
-    public function list(string $project, array $query = []): CollectionResult
+    public function list(string $project, array $query = []): ResourceResult
     {
         $operation = $this->client->operation('GET', '/projects/{project}/dns/provider-detect')
             ->withPathParameters(['project' => $project])
             ->withQuery($query);
 
-        return $operation->collection(static fn (array $resource): DetectedDnsProviderData => DetectedDnsProviderData::fromArray(self::attributes($resource, false)));
+        return $operation->resource(static fn (array $resource): DetectedDnsProviderData => DetectedDnsProviderData::fromArray(self::attributes($resource, false)));
     }
 
     /**

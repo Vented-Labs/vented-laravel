@@ -9,6 +9,7 @@ use Vented\OptionalValue;
 final readonly class SyncZoneDnsRecordsData
 {
     public function __construct(
+        public string|null|OptionalValue $confirmed_records = OptionalValue::Missing,
         public bool|OptionalValue $include_acme_delegation = OptionalValue::Missing,
         public bool|OptionalValue $include_email = OptionalValue::Missing,
         public string|null|OptionalValue $name = OptionalValue::Missing,
@@ -22,6 +23,7 @@ final readonly class SyncZoneDnsRecordsData
     public static function fromArray(array $data): self
     {
         return new self(
+            confirmed_records: array_key_exists('confirmed_records', $data) ? $data['confirmed_records'] === null ? null : (string) $data['confirmed_records'] : OptionalValue::Missing,
             include_acme_delegation: array_key_exists('include_acme_delegation', $data) ? (bool) $data['include_acme_delegation'] : OptionalValue::Missing,
             include_email: array_key_exists('include_email', $data) ? (bool) $data['include_email'] : OptionalValue::Missing,
             name: array_key_exists('name', $data) ? $data['name'] === null ? null : (string) $data['name'] : OptionalValue::Missing,
@@ -36,6 +38,9 @@ final readonly class SyncZoneDnsRecordsData
     public function toArray(): array
     {
         $data = [];
+        if ($this->confirmed_records !== OptionalValue::Missing) {
+            $data['confirmed_records'] = $this->confirmed_records === null ? null : $this->confirmed_records;
+        }
         if ($this->include_acme_delegation !== OptionalValue::Missing) {
             $data['include_acme_delegation'] = $this->include_acme_delegation;
         }

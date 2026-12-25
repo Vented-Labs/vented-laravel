@@ -15,6 +15,7 @@ final readonly class BackupData
         public ?int $size,
         public ?string $size_for_humans,
         public StatusData $status,
+        public ?string $status_error,
         public ?string $storage_id,
         public ?string $storage_name,
         public string $storage_type,
@@ -33,6 +34,7 @@ final readonly class BackupData
             size: $data['size'] === null ? null : (int) $data['size'],
             size_for_humans: $data['size_for_humans'] === null ? null : (string) $data['size_for_humans'],
             status: StatusData::fromArray(self::objectValue($data['status'])),
+            status_error: $data['status_error'] === null ? null : (string) $data['status_error'],
             storage_id: $data['storage_id'] === null ? null : (string) $data['storage_id'],
             storage_name: $data['storage_name'] === null ? null : (string) $data['storage_name'],
             storage_type: (string) $data['storage_type'],
@@ -52,6 +54,7 @@ final readonly class BackupData
         $data['size'] = $this->size === null ? null : $this->size;
         $data['size_for_humans'] = $this->size_for_humans === null ? null : $this->size_for_humans;
         $data['status'] = $this->status->toArray();
+        $data['status_error'] = $this->status_error === null ? null : $this->status_error;
         $data['storage_id'] = $this->storage_id === null ? null : $this->storage_id;
         $data['storage_name'] = $this->storage_name === null ? null : $this->storage_name;
         $data['storage_type'] = $this->storage_type;

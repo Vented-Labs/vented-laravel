@@ -7,11 +7,12 @@ namespace Vented\Data;
 final readonly class DnsSyncPlanData
 {
     /**
-     * @param  list<string>  $counts
+     * @param  array<string, mixed>  $counts
      * @param  list<DnsSyncPlanItemData>  $items
      */
     public function __construct(
         public array $counts,
+        public string $fingerprint,
         public bool $has_changes,
         public bool $has_conflicts,
         public array $items,
@@ -26,7 +27,8 @@ final readonly class DnsSyncPlanData
     public static function fromArray(array $data): self
     {
         return new self(
-            counts: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['counts'])),
+            counts: self::objectValue($data['counts']),
+            fingerprint: (string) $data['fingerprint'],
             has_changes: (bool) $data['has_changes'],
             has_conflicts: (bool) $data['has_conflicts'],
             items: array_map(static fn (mixed $value): DnsSyncPlanItemData => DnsSyncPlanItemData::fromArray(self::objectValue($value)), self::listValue($data['items'])),
@@ -43,6 +45,7 @@ final readonly class DnsSyncPlanData
     {
         $data = [];
         $data['counts'] = $this->counts;
+        $data['fingerprint'] = $this->fingerprint;
         $data['has_changes'] = $this->has_changes;
         $data['has_conflicts'] = $this->has_conflicts;
         $data['items'] = array_map(static fn (DnsSyncPlanItemData $value) => $value->toArray(), $this->items);

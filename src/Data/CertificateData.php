@@ -42,6 +42,7 @@ final readonly class CertificateData
         public bool $publicly_trusted,
         public ?string $serial_number,
         public ?string $signature_algorithm,
+        public StatusData $status,
         public ?string $subject_organization,
     ) {}
 
@@ -78,6 +79,7 @@ final readonly class CertificateData
             publicly_trusted: (bool) $data['publicly_trusted'],
             serial_number: $data['serial_number'] === null ? null : (string) $data['serial_number'],
             signature_algorithm: $data['signature_algorithm'] === null ? null : (string) $data['signature_algorithm'],
+            status: StatusData::fromArray(self::objectValue($data['status'])),
             subject_organization: $data['subject_organization'] === null ? null : (string) $data['subject_organization'],
         );
     }
@@ -115,6 +117,7 @@ final readonly class CertificateData
         $data['publicly_trusted'] = $this->publicly_trusted;
         $data['serial_number'] = $this->serial_number === null ? null : $this->serial_number;
         $data['signature_algorithm'] = $this->signature_algorithm === null ? null : $this->signature_algorithm;
+        $data['status'] = $this->status->toArray();
         $data['subject_organization'] = $this->subject_organization === null ? null : $this->subject_organization;
 
         return $data;

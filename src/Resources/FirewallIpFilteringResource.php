@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Vented\Resources;
 
 use Vented\Data\FirewallData;
-use Vented\Results\CollectionResult;
+use Vented\Results\ResourceResult;
 use Vented\Vented;
 
 final readonly class FirewallIpFilteringResource
@@ -18,15 +18,15 @@ final readonly class FirewallIpFilteringResource
      * Operation: projects.firewall.ip-filtering.show
      *
      * @param  array<string, mixed>  $query
-     * @return CollectionResult<FirewallData>
+     * @return ResourceResult<FirewallData>
      */
-    public function find(string $project, array $query = []): CollectionResult
+    public function find(string $project, array $query = []): ResourceResult
     {
         $operation = $this->client->operation('GET', '/projects/{project}/firewall/ip-filtering')
             ->withPathParameters(['project' => $project])
             ->withQuery($query);
 
-        return $operation->collection(static fn (array $resource): FirewallData => FirewallData::fromArray(self::attributes($resource, true)));
+        return $operation->resource(static fn (array $resource): FirewallData => FirewallData::fromArray(self::attributes($resource, true)));
     }
 
     /**

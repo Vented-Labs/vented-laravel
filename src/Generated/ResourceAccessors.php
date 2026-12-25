@@ -26,7 +26,6 @@ use Vented\Resources\ApprovalDevicesResource;
 use Vented\Resources\AppSecurityFindingsResource;
 use Vented\Resources\AppSecurityResource;
 use Vented\Resources\AppsResource;
-use Vented\Resources\AppStorageSlotsResource;
 use Vented\Resources\BackupsResource;
 use Vented\Resources\BillingCancellationsResource;
 use Vented\Resources\BillingChangesResource;
@@ -59,7 +58,6 @@ use Vented\Resources\DnsCertificatesResource;
 use Vented\Resources\DnsProviderDetectResource;
 use Vented\Resources\DnsSubdomainsResource;
 use Vented\Resources\DnsZoneAopResource;
-use Vented\Resources\DnsZoneBindingConflictsResource;
 use Vented\Resources\DnsZoneBindingProxyResource;
 use Vented\Resources\DnsZoneBindingsResource;
 use Vented\Resources\DnsZoneBindingTlsResource;
@@ -88,7 +86,6 @@ use Vented\Resources\GitConnectionRepositoriesResource;
 use Vented\Resources\GitConnectionsResource;
 use Vented\Resources\GitRepositoryHostKeyResource;
 use Vented\Resources\KbSearchResource;
-use Vented\Resources\LocationMovePreflightResource;
 use Vented\Resources\LocationMovesResource;
 use Vented\Resources\MemberInvitationsResource;
 use Vented\Resources\MembersResource;
@@ -99,7 +96,6 @@ use Vented\Resources\OrganizationDnsProvidersResource;
 use Vented\Resources\OrganizationGitConnectionsResource;
 use Vented\Resources\OrganizationInvitationsResource;
 use Vented\Resources\OrganizationMembersResource;
-use Vented\Resources\OrganizationSettingsResource;
 use Vented\Resources\OrganizationsResource;
 use Vented\Resources\OrganizationTransferResource;
 use Vented\Resources\PlatformLocationsResource;
@@ -111,7 +107,6 @@ use Vented\Resources\RealtimeResource;
 use Vented\Resources\SearchResource;
 use Vented\Resources\SecurityResource;
 use Vented\Resources\ServiceBackupsResource;
-use Vented\Resources\ServiceBindingOutputsResource;
 use Vented\Resources\ServiceBindingsResource;
 use Vented\Resources\ServicesResource;
 use Vented\Resources\SettingsResource;
@@ -124,7 +119,6 @@ use Vented\Resources\StaticSiteContentGrantsResource;
 use Vented\Resources\StaticSiteContentPublishesResource;
 use Vented\Resources\StaticSiteDeploymentsResource;
 use Vented\Resources\StaticSiteDomainsResource;
-use Vented\Resources\StaticSiteSettingsResource;
 use Vented\Resources\StaticSitesResource;
 use Vented\Resources\StorageFileContentsResource;
 use Vented\Resources\StorageFilesResource;
@@ -236,11 +230,6 @@ trait ResourceAccessors
     public function appSecurityFindings(): AppSecurityFindingsResource
     {
         return new AppSecurityFindingsResource($this);
-    }
-
-    public function appStorageSlots(): AppStorageSlotsResource
-    {
-        return new AppStorageSlotsResource($this);
     }
 
     public function approvalDeviceDecisions(): ApprovalDeviceDecisionsResource
@@ -418,11 +407,6 @@ trait ResourceAccessors
         return new DnsZoneAopResource($this);
     }
 
-    public function dnsZoneBindingConflicts(): DnsZoneBindingConflictsResource
-    {
-        return new DnsZoneBindingConflictsResource($this);
-    }
-
     public function dnsZoneBindingProxy(): DnsZoneBindingProxyResource
     {
         return new DnsZoneBindingProxyResource($this);
@@ -563,11 +547,6 @@ trait ResourceAccessors
         return new KbSearchResource($this);
     }
 
-    public function locationMovePreflight(): LocationMovePreflightResource
-    {
-        return new LocationMovePreflightResource($this);
-    }
-
     public function locationMoves(): LocationMovesResource
     {
         return new LocationMovesResource($this);
@@ -616,11 +595,6 @@ trait ResourceAccessors
     public function organizationMembers(): OrganizationMembersResource
     {
         return new OrganizationMembersResource($this);
-    }
-
-    public function organizationSettings(): OrganizationSettingsResource
-    {
-        return new OrganizationSettingsResource($this);
     }
 
     public function organizationTransfer(): OrganizationTransferResource
@@ -676,11 +650,6 @@ trait ResourceAccessors
     public function serviceBackups(): ServiceBackupsResource
     {
         return new ServiceBackupsResource($this);
-    }
-
-    public function serviceBindingOutputs(): ServiceBindingOutputsResource
-    {
-        return new ServiceBindingOutputsResource($this);
     }
 
     public function serviceBindings(): ServiceBindingsResource
@@ -741,11 +710,6 @@ trait ResourceAccessors
     public function staticSiteDomains(): StaticSiteDomainsResource
     {
         return new StaticSiteDomainsResource($this);
-    }
-
-    public function staticSiteSettings(): StaticSiteSettingsResource
-    {
-        return new StaticSiteSettingsResource($this);
     }
 
     public function staticSites(): StaticSitesResource

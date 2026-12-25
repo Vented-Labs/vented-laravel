@@ -7,18 +7,21 @@ namespace Vented\Data;
 final readonly class FormSchemaField
 {
     /**
+     * @param  mixed  $const  unsupported OpenAPI anyOf union
+     * @param  mixed  $default  unsupported OpenAPI anyOf union
      * @param  list<FormSchemaField>  $fields
-     * @param  list<string>|null  $group
+     * @param  array<string, mixed>|null  $group
      * @param  list<string>  $hidden_on
      * @param  list<string>  $hidden_options
      * @param  array<string, mixed>  $options
-     * @param  list<string>|null  $visible_when
+     * @param  mixed  $system_default  unsupported OpenAPI anyOf union
+     * @param  array<string, mixed>|null  $visible_when
      */
     public function __construct(
         public bool $additional_properties,
         public ?string $confirm_for,
-        public ?string $const,
-        public ?string $default,
+        public mixed $const,
+        public mixed $default,
         public bool $dehydrated,
         public bool $encrypted,
         public array $fields,
@@ -45,7 +48,7 @@ final readonly class FormSchemaField
         public ?string $options_provider,
         public ?string $placeholder,
         public bool $required,
-        public ?string $system_default,
+        public mixed $system_default,
         public string $type,
         public string $value_type,
         public ?array $visible_when,
@@ -61,12 +64,12 @@ final readonly class FormSchemaField
         return new self(
             additional_properties: (bool) $data['additional_properties'],
             confirm_for: $data['confirm_for'] === null ? null : (string) $data['confirm_for'],
-            const: $data['const'] === null ? null : (string) $data['const'],
-            default: $data['default'] === null ? null : (string) $data['default'],
+            const: $data['const'] === null ? null : $data['const'],
+            default: $data['default'] === null ? null : $data['default'],
             dehydrated: (bool) $data['dehydrated'],
             encrypted: (bool) $data['encrypted'],
             fields: array_map(static fn (mixed $value): FormSchemaField => FormSchemaField::fromArray(self::objectValue($value)), self::listValue($data['fields'])),
-            group: $data['group'] === null ? null : array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['group'])),
+            group: $data['group'] === null ? null : self::objectValue($data['group']),
             has_const: (bool) $data['has_const'],
             has_default: (bool) $data['has_default'],
             hidden_on: array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['hidden_on'])),
@@ -89,10 +92,10 @@ final readonly class FormSchemaField
             options_provider: $data['options_provider'] === null ? null : (string) $data['options_provider'],
             placeholder: $data['placeholder'] === null ? null : (string) $data['placeholder'],
             required: (bool) $data['required'],
-            system_default: $data['system_default'] === null ? null : (string) $data['system_default'],
+            system_default: $data['system_default'] === null ? null : $data['system_default'],
             type: (string) $data['type'],
             value_type: (string) $data['value_type'],
-            visible_when: $data['visible_when'] === null ? null : array_map(static fn (mixed $value): string => (string) $value, self::listValue($data['visible_when'])),
+            visible_when: $data['visible_when'] === null ? null : self::objectValue($data['visible_when']),
             width: $data['width'] === null ? null : (int) $data['width'],
             write_only: (bool) $data['write_only'],
         );

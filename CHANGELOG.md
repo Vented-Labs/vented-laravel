@@ -2,6 +2,35 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.135.0 - 2026-12-24
+
+- `BackupData` gains `status_error`: why a failed backup failed, or null.
+
+## 0.134.0 - 2026-12-24
+
+- `SearchableType` gains the kinds search now finds: services, static sites, stacks, environments, buckets, sending domains, build configurations, cron jobs, certificates, tunnels and firewall rulesets. Earlier versions throw on a search result of a kind they don't know.
+- `ProjectHitData` gains `environment_name`, `InvoiceData` gains `project_name`, `ProjectBillingSummaryData` gains `organization_name` and `period_end`, and an open ticket in the support overview gains `ticket_type_label`, `priority_label` and `last_reply_from_you`.
+
+## 0.133.0 - 2026-12-24
+
+- `BindingConflictsData` and `DnsSyncPlanData` gain `fingerprint`, and `DnsSyncPlanItemData` gains `replaces`: every DNS record a change deletes. Send the fingerprint back as `confirmed_records` in `StoreAppBindingData`, `UpdateAppBindingData` or `SyncZoneDnsRecordsData` to delete exactly those.
+
+## 0.132.0 - 2026-12-23
+
+- `AppBindingData`, `AppBindingMeta` and `AppDomainData` gain `alias_of`: the domain Vented serves this name with, as a root domain and its `www` name, or null for a name a person added.
+
+## 0.131.0 - 2026-12-23
+
+- `CertificateData` gains `status`: `ready`, `replacing` while a replacement whose answer got lost is being confirmed, or `needs_upload`.
+- Deleting a certificate no longer fails when it can't be deleted everywhere at once. It is gone right away.
+
+## 0.130.0 - 2026-12-23
+
+- Eight reads answer with the single resource Portal sends. They expected a list, so every call threw. `dnsProviderDetect()->list()` and `firewallIpFiltering()->find()` keep their names; the others move to the resource they are about, and so do their commands (`vented:organizations:settings`): `organizations()->settings()`, `apps()->storageSlots()`, `dnsZoneBindings()->conflicts()`, `locationMoves()->preflight()`, `serviceBindings()->outputs()` and `staticSites()->settings()`.
+- Removed: `organizationSettings()`, `appStorageSlots()`, `dnsZoneBindingConflicts()`, `locationMovePreflight()`, `serviceBindingOutputs()` and `staticSiteSettings()`, which those six replace.
+- `NotificationData` gains `topic` (`NotificationTopic`): approvals, deploys, security or activity. `OverviewShowMeta` gains `environments`.
+- Values that were turned into text keep the shape Portal sends: `DnsProviderOption::$permissions`, `DnsSyncPlanData::$counts`, `DnsRecordSchemaField::$default`, `SettingsGroupField::$options`, and `const`, `default`, `group`, `system_default` and `visible_when` of `FormSchemaField`.
+
 ## 0.129.0 - 2026-12-23
 
 - New `pushDevices` resource: register a phone for push notifications (`StorePushDeviceData`) and remove it.
