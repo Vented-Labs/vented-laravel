@@ -9,6 +9,7 @@ use Vented\Commands\AccountAiAgentsIndexCommand;
 use Vented\Commands\AccountApiTokensCurrentCommand;
 use Vented\Commands\AccountApiTokensDestroyCommand;
 use Vented\Commands\AccountApiTokensIndexCommand;
+use Vented\Commands\AccountApiTokensRotateCommand;
 use Vented\Commands\AccountApiTokensStoreCommand;
 use Vented\Commands\AccountApiTokensUpdateCommand;
 use Vented\Commands\AccountApprovalDevicesDecisionsStoreCommand;
@@ -313,6 +314,7 @@ final class CommandRegistry
         AccountApiTokensCurrentCommand::class,
         AccountApiTokensDestroyCommand::class,
         AccountApiTokensIndexCommand::class,
+        AccountApiTokensRotateCommand::class,
         AccountApiTokensStoreCommand::class,
         AccountApiTokensUpdateCommand::class,
         AccountApprovalDevicesDecisionsStoreCommand::class,

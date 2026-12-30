@@ -125,6 +125,10 @@ final class GeneratedCommandDispatcher
             'account.api-tokens.index' => $client->apiTokens()->list(
                 query: $query,
             ),
+            'account.api-tokens.rotate' => $client->apiTokens()->rotate(
+                token: self::stringPath($path, 'token'),
+                query: $query,
+            ),
             'account.api-tokens.store' => $client->apiTokens()->create(
                 data: StoreApiTokenData::fromArray($data),
                 query: $query,

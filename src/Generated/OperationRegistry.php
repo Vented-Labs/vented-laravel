@@ -9,6 +9,7 @@ use Vented\Commands\AccountAiAgentsIndexCommand;
 use Vented\Commands\AccountApiTokensCurrentCommand;
 use Vented\Commands\AccountApiTokensDestroyCommand;
 use Vented\Commands\AccountApiTokensIndexCommand;
+use Vented\Commands\AccountApiTokensRotateCommand;
 use Vented\Commands\AccountApiTokensStoreCommand;
 use Vented\Commands\AccountApiTokensUpdateCommand;
 use Vented\Commands\AccountApprovalDevicesDecisionsStoreCommand;
@@ -349,6 +350,17 @@ final class OperationRegistry
             'commandName' => 'vented:api-tokens:list',
             'commandClass' => AccountApiTokensIndexCommand::class,
             'pathParameters' => [],
+            'hasBody' => false,
+            'destructive' => false,
+            'binary' => false,
+        ],
+        'account.api-tokens.rotate' => [
+            'operationId' => 'account.api-tokens.rotate',
+            'resource' => 'apiTokens',
+            'action' => 'rotate',
+            'commandName' => 'vented:api-tokens:rotate',
+            'commandClass' => AccountApiTokensRotateCommand::class,
+            'pathParameters' => ['token'],
             'hasBody' => false,
             'destructive' => false,
             'binary' => false,

@@ -2,6 +2,10 @@
 
 All notable changes to `vented/vented-laravel` will be documented in this file.
 
+## 0.136.0 - 2026-12-29
+
+- `apiTokens()->rotate()` and its Artisan command give an API token a new value, returned once in `meta`. The old value stops working right away.
+
 ## 0.135.0 - 2026-12-24
 
 - `BackupData` gains `status_error`: why a failed backup failed, or null.

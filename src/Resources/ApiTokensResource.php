@@ -87,6 +87,23 @@ final readonly class ApiTokensResource
     }
 
     /**
+     * Rotate an API token
+     *
+     * Operation: account.api-tokens.rotate
+     *
+     * @param  array<string, mixed>  $query
+     * @return ResourceResult<ApiTokenData>
+     */
+    public function rotate(string $token, array $query = []): ResourceResult
+    {
+        $operation = $this->client->operation('POST', '/account/api-tokens/{token}/rotate')
+            ->withPathParameters(['token' => $token])
+            ->withQuery($query);
+
+        return $operation->resource(static fn (array $resource): ApiTokenData => ApiTokenData::fromArray(self::attributes($resource, true)));
+    }
+
+    /**
      * Change an API token's permissions or reach
      *
      * Operation: account.api-tokens.update
